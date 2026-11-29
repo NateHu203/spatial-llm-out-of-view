@@ -577,7 +577,8 @@ def run(arm, seed, n_train, n_eval, lr, out, sample='uniform', tag='', tracks='n
                     o = opt_ids(proc, q)
                     pred = int(lg[k, o[1]] > lg[k, o[0]])
                     rows.append(dict(mode=mode, scene=i, pair=sc.get('pair'), twin=sc.get('twin'), t=q['t'], qtype=q['qtype'], label=q['label'], correct=int(pred == q['label']),
-                                     static_ok=q['static_ok'], differs=q.get('differs'), hidden_end=any(sc['hidden_end'])))
+                                     static_ok=q['static_ok'], differs=q.get('differs'), hidden_end=any(sc['hidden_end']),
+                                     margin=round(float(lg[k, o[1]] - lg[k, o[0]]), 4)))   # logit of option 1 minus option 0
                 continue
             for mode in modes:
               frames = sc['frames'] if mode == 'video' else np.repeat(sc['frames'][-1:], len(sc['frames']), 0)
@@ -589,7 +590,8 @@ def run(arm, seed, n_train, n_eval, lr, out, sample='uniform', tag='', tracks='n
                       o = opt_ids(proc, q)
                       pred = int(lg[k, o[1]] > lg[k, o[0]])
                       rows.append(dict(mode=mode, scene=i, pair=sc.get('pair'), twin=sc.get('twin'), t=q['t'], qtype=q['qtype'], label=q['label'], correct=int(pred == q['label']),
-                                       static_ok=q['static_ok'], differs=q.get('differs'), hidden_end=any(sc['hidden_end'])))
+                                       static_ok=q['static_ok'], differs=q.get('differs'), hidden_end=any(sc['hidden_end']),
+                                     margin=round(float(lg[k, o[1]] - lg[k, o[0]]), 4)))   # logit of option 1 minus option 0
       acc = float(np.mean([r['correct'] for r in rows if r['mode'] == 'video']))
       res = dict(arm=arm + tag, seed=seed, input=INPUT, tracks=tracks, split=ev_split, n_train=n_train, pair=pair, sample=sample, acc=acc, train_sec=round(train_sec), rows=rows)
       with open(out, 'a') as fh:

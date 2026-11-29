@@ -560,6 +560,7 @@ def run(a):
                              label=q['label'], correct=int(pred == q['label']), differs=q.get('differs'),
                              static_ok=q['static_ok'], teacher_ok=int(y_t == q['label']), agree=int(pred == y_t),
                              no_answer=int(pred is None), text=texts[k],
+                             margin=None if ans[k] is None else round(ans[k][1] - ans[k][0], 4),   # option 1 minus option 0
                              written_ok=int(w is not None and relation(w, q) == q['label']),
                              follows=None if (w is None or pred is None) else int(pred == relation(w, q)),
                              err=None if w is None else float(np.linalg.norm(w - np.array(q['r']), axis=1).mean())))
