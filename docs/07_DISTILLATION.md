@@ -145,6 +145,41 @@ or below the 25% of guessing. Nothing here shows tracking.
 **Known unfairness.** The students train on train9 (same kind of twins as eval9) for 3000 steps; model W saw train3
 only, 1000 steps. The `answer` arm exists to absorb exactly this.
 
+## Does model W know when it is wrong? (confidence, 2026-11-29)
+
+Model W on eval9, test only, with the answer margin saved for every question (logit of option 1 minus option 0).
+Confidence = sigmoid(|margin|), from 0.5 to 1. The right/wrong flags are identical, question by question, to the
+earlier `res_m_w.jsonl`, and twin accuracy is again 4.9%.
+
+    cd workspace
+    python ../src/sts.py run --arm lora --seed 1 --n_eval 600 --eval_split eval9 --n_train 0 --init_lora w1k_s0.pt --out res_m_w_conf.jsonl
+    python ../src/confidence_report.py res_m_w_conf.jsonl
+
+| | Twin questions (the answer differs between the twins) | Other questions |
+|---|---|---|
+| Answers | 1390 | 3410 |
+| Accuracy per answer | 51.1% | 78.5% |
+| Mean confidence when right | 0.900 | 0.957 |
+| Mean confidence when wrong | 0.902 | 0.867 |
+| AUROC (does confidence separate right from wrong; 0.5 = no) | **0.507** | **0.776** |
+| Accuracy by quarter of confidence, lowest to highest | 51.1 / 47.7 / 53.0 / 52.4 | 53.6 / 75.7 / 88.4 / 96.4 |
+
+Twin pairs (695): both twins get the same answer in 92.4% of the pairs. The margins of the two twins differ by 0.50
+(median), against a typical margin size of 3.25.
+
+**Reading.**
+- On ordinary questions the confidence is informative: the most confident quarter is 96.4% right, the least 53.6%.
+- On twin questions it carries nothing. W is as confident when wrong as when right. It is not unsure and then wrong;
+  it is sure and wrong.
+- The reason is visible in the pairs: the two twins share the last frame and differ before it, and W's output barely
+  moves between them. Giving both twins the same answer makes one of them wrong by construction, which is how 51% per
+  answer becomes 4.9% per pair.
+- Consequence: a scheme that calls the calculator only when the model is unsure would not fire on the questions where
+  it is needed.
+
+**Limits.** One model, one seed, eval9. The distilled students have not been tested this way: their result files were
+written before the margin was saved, so their tests would have to be run again.
+
 ## Running on 16 GB without losing work
 
 - `--mem_cap_gb` (default 14): the process may not take more GPU memory than this. Going over is an error, and a test
@@ -171,3 +206,4 @@ only, 1000 steps. The `answer` arm exists to absorb exactly this.
 | Nov 22 | Local queue stopped at step 200 of `record_from_locate_s0` (the desktop GPU was needed for something else). Workspace without the feature cache packed into `workspace/_colab/spatial_llm_distill_backup.tar`; notebook 07 runs the two open experiments from it | to be run on Colab (L4), from step 0 |
 | Nov 23 | `record_from_locate_s0` on Colab (L4), resumed after a disconnect from the step-3000 checkpoint and the 82 scenes already tested | 21.2% [17.1, 25.4]; positions at the asked time 1.49 m off: no better than `record_s0`, fails |
 | Nov 23 | `locate_long_s0` on Colab (L4), 9000 steps | 0.151 m on eval3, 0.147 m on eval9 (measuring part 0.140 / 0.119 m): under the 0.20 m line with one seed. Peak GPU memory 10.5 GB |
+| Nov 29 | Model W on eval9 with the answer margin saved; `confidence_report.py` (desktop, 4.5 min) | Confidence separates right from wrong on ordinary questions (AUROC 0.776) and not at all on twin questions (0.507); same answer on both twins in 92.4% of pairs |

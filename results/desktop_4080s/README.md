@@ -12,6 +12,7 @@ rebuilt by `run.py` and `tools/distill_queue.py`. Local paths in the logs were r
 |---|---|
 | `my_results.md`, `my_results.json` | the 12 ladder numbers next to the reference ranges (all inside) |
 | `res_m_w.jsonl` | model only (W): 4.9% |
+| `res_m_w_conf.jsonl` | the same run repeated on Nov 29 with the answer margin in every row (for `src/confidence_report.py`); identical right/wrong flags |
 | `res_m_r_lsq.jsonl`, `res_flow_lsq_est_dist.jsonl`, `res_m_r_ca.jsonl`, `res_m_r_ca_dist.jsonl` | A 51.4, A+B 54.2, A+C 61.2, A+B+C 64.7 |
 | `res_m_r_ca_orc_dist.jsonl` | A+B+C with exact positions: 97.3 |
 | `res_r_est.jsonl`, `res_w1k_local.jsonl` | training-time tests of the record LoRA and of W |

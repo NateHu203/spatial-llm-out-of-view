@@ -5,6 +5,7 @@ reports, for the twin questions (differs) and for the other questions separately
   - accuracy, and the mean confidence of right and of wrong answers (confidence = sigmoid(|margin|), 0.5 to 1)
   - AUROC of confidence as a detector of right answers (0.5 = confidence carries no information)
   - accuracy in each quarter of the questions ordered by confidence
+and, for the twin pairs, how often both twins get the same answer and how far apart their margins are.
 
     python confidence_report.py res_m_w_conf.jsonl
 """
@@ -40,6 +41,23 @@ def report(name, rows):
         print(f'  quarter {j + 1} by confidence ({conf[part].min():.3f} to {conf[part].max():.3f}): accuracy {100 * ok[part].mean():.1f}')
 
 
+def twin_pairs(rows):
+    """How much the answer depends on what differs between the twins (everything but the last frame)."""
+    by = {}
+    for r in rows:
+        if r.get('differs') and r.get('pair') is not None and r.get('margin') is not None:
+            by.setdefault((r['pair'], r['t'], r['qtype']), []).append(r)
+    pairs = [v for v in by.values() if len(v) == 2]
+    if not pairs:
+        return
+    same = np.mean([(a['margin'] > 0) == (b['margin'] > 0) for a, b in pairs])
+    both = np.mean([a['correct'] and b['correct'] for a, b in pairs])
+    gap = np.median([abs(a['margin'] - b['margin']) for a, b in pairs])
+    size = np.median([abs(r['margin']) for v in pairs for r in v])
+    print(f'\ntwin pairs: {len(pairs)}, both right {100 * both:.1f}, same answer on both twins {100 * same:.1f}')
+    print(f'  median |margin of twin 0 - margin of twin 1| {gap:.3f}; median |margin| {size:.3f}')
+
+
 if __name__ == '__main__':
     for line in open(sys.argv[1]):
         res = json.loads(line)
@@ -47,3 +65,4 @@ if __name__ == '__main__':
         print(f"== {res.get('arm')} on {res.get('split')}")
         report('twin questions (labels differ between the twins)', [r for r in rows if r.get('differs')])
         report('other questions', [r for r in rows if not r.get('differs')])
+        twin_pairs(rows)
