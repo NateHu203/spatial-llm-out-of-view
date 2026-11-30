@@ -77,3 +77,25 @@ def test_e6a_scoring_rules():
     m, ci = e6a.boot({'a': [1, 0], 'b': [1], 'c': [0, 0, 1]}, B=200)
     assert m == 50.0 and ci[0] <= m <= ci[1]
     assert download.select('e6a') == manifest.GROUPS['e6a']
+
+
+def test_e6e_audit_rules():
+    """Audit 2026-11-29: blindness check, full cost of the triggered method, tie-aware credit, leak rule."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+    import e6e
+    it = dict(id='x', question='Is the cup left of the plate?', kind='yn', label=1, options=None)
+    q = 'Where is the cup?'
+    assert e6e.blind_violations(e6e.step_prompt('d2', q), 'd2', q, it) == []
+    assert e6e.blind_violations(e6e.step_prompt('d2', q) + ' The student said yes.', 'd2', q, it)
+    assert e6e.blind_violations(e6e.step_prompt('d2', it['question']), 'd2', it['question'], it)   # restates
+    assert e6e.blind_violations(e6e.step_prompt('d2', q + ' red mug'), 'd2', q, it, student=['red mug'])
+    # cost: not called = first pass only; called = split + every step answer + 7B alone + locate + final
+    h = dict(split_ms=100.0, A_ms=[10.0, 20.0, 30.0])
+    r0, r1 = dict(S=(1, 5.0), called=False), dict(S=(1, 5.0), called=True)
+    x = dict(parse_ok=True, loc_ms=[1.0, 1.0, 1.0], N2_weak=dict(ms=7.0))
+    assert e6e.full_cost_ms(r0, x, h, dict(alone_ms=50.0), dict(f_ms=40.0)) == 5.0
+    assert e6e.full_cost_ms(r1, x, h, dict(alone_ms=50.0), dict(f_ms=40.0)) == 5 + 100 + 60 + 50 + 3 + 7
+    fb = dict(parse_ok=False, fallback=dict(ms=8.0))
+    assert e6e.full_cost_ms(r1, fb, h, dict(alone_ms=50.0), dict(f_ms=40.0)) == 5 + 100 + 40 + 8
+    assert e6e.tie_hit([0.1, 0.3, 0.3], 1) == 0.5 and e6e.tie_hit([0.1, 0.3], 0) == 0.0
+    assert e6e.leak('d2', it, 'Yes, on the left', 1) and not e6e.leak('d2', it, 'On the left side', 1)

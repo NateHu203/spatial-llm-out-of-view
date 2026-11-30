@@ -118,3 +118,15 @@ Time per question is measured as in E6a: CUDA-synchronised, note time plus stude
   "Small Models Struggle to Learn from Strong Reasoners" (Li et al., 2502.12143; ID to re-check before the slide).
 - **E1 and E6a here:** plain statements are followed by the student (E1); on video, the untrained note already helps
   (E6a). E6b tries to raise how often the note helps (39) and lower how often it misleads (26).
+
+## Result (full run, 2026-11-27, 11:49-15:15)
+
+**G6b-v: MISS. G6b-sel: MISS.** Stop rules all pass. Table `pilot/e6b/E6B_table.md`; write-up
+`pilot/e6b/E6B_RESULTS.md`.
+- 400 test items: S 43.0, 7B alone 42.5, S + untrained note (E6a) 48.0, S + LoRA_sel 47.5, S + LoRA_rand 49.5.
+- G6b-v: +4.5 [-0.8, 9.8] vs S, +5.0 [0.0, 10.2] vs 7B alone (lower bounds not > 0).
+- G6b-sel: -2.0 [-5.8, 1.8] vs LoRA_rand.
+- 7B + LoRA_sel alone vs 7B alone: +0.5 [-1.2, 2.2], so by the rule above the adapter taught neither answering nor
+  better note-writing.
+- T0: 768 notes kept. T1: dev format 97.5%. T2: 16.84 GB. T3: 3 h 26 min; median note 30 tokens (untrained 34).
+- By the outcome rule, the one-LoRA-per-task plan does not go on to the next domain.

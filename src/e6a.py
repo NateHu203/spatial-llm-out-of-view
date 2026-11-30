@@ -26,7 +26,8 @@ import argparse, io, json, os, re, string, sys, time, zipfile
 import numpy as np, torch
 from PIL import Image
 
-HERE = os.environ.get('SPATIAL_LLM_WORK') or os.path.dirname(os.path.abspath(__file__))
+# same default as pipeline/config.py: <repo>/workspace, or SPATIAL_LLM_WORK (audit 2026-11-29, 4.12)
+HERE = os.environ.get('SPATIAL_LLM_WORK') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'workspace')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 DATA = os.environ.get('SPATIAL_LLM_DATA') or os.path.join(ROOT, 'data', 'public')

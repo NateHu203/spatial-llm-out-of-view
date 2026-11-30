@@ -27,6 +27,10 @@ prompt length.
 | `src/e1_d2.py` | E1 domain 2 (VSR photos): tools, stop rule, seven note formats, untrained and trained, report |
 | `src/e1_d2_extra.py` | E1 domain 2, analysis written after the run: tool-right vs tool-wrong split, note-only gaps |
 | `src/e6a.py` | E6a: helper notes (3B self, 7B) for the 3B student on four domains; calibration threshold, frontier, G6a |
+| `src/e4lite.py` | E4-lite: router for the untrained 3B, learned from the E6a records; per-domain rule, confidence threshold, oracle, G4L |
+| `src/e6d.py` | E6d: a helper note aimed at the student's doubt (its draft) vs a general and a focused note, four domains |
+| `src/e6e.py` | E6e: the 7B splits the question, the 3B finds its least-sure step, the 7B answers only that step blind, four domains |
+| `src/e6b.py` | E6b: LoRA on the 7B helper trained on notes that made the 3B right (video), random-note control, G6b |
 | `docs/gates/` | Pass rules, each written before its experiment ran |
 | `tests/test_agent.py` | Fast CPU checks of the above |
 
@@ -177,3 +181,108 @@ its own is worse: writing the facts down from the frames is what helps.
 **Technical.** The note's own `Answer:` line is about as accurate as the 7B alone, so the losses on d2 and d4 come
 from the student over-weighting wrong facts, not from a worse helper. The prompted note is not optimised for the
 student; E6b trains the helper (one LoRA) on notes that make the student right, starting with video.
+
+### E6b, training the helper on the student's signal (video, 2026-11-27; gates `docs/gates/e6b_gates.md`)
+
+The 7B wrote 4 notes for each of 1,520 Perception Test *valid* questions; the frozen 3B scored each; 768 notes that
+made the 3B right (and at least 0.10 more sure) were kept and a rank-16 LoRA was trained on them. A second LoRA was
+trained on 768 random notes as a control. Test: the 400 E6a video items (other videos). Run from `src/`:
+`python e6b.py items`, then `sample`, `score`, `select`, `train --set sel`, `train --set rand`, `dev --set sel`,
+`test --set sel`, `test --set rand`, `student`, `report` (about 3.5 h on a 24 GB GPU).
+
+| % right on 400 (s per question) | value |
+|---|---|
+| 3B alone | 43.0 (0.32) |
+| 7B alone | 42.5 (0.43) |
+| 3B + untrained 7B note (E6a) | 48.0 (1.64) |
+| 3B + note, LoRA on kept notes | 47.5 (1.52) |
+| 3B + note, LoRA on random notes | 49.5 (1.51) |
+
+- **G6b-v MISS:** +4.5 [-0.8, 9.8] vs the 3B, +5.0 [0.0, 10.2] vs the 7B. **G6b-sel MISS:** -2.0 [-5.8, 1.8] vs
+  the random-note LoRA.
+- Stop rules pass: 768 kept, format 97.5%, 16.8 GB, median note 30 tokens.
+
+**Plain.** Teaching the helper with the notes the student liked did not make its notes better; notes picked at
+random did as well. On video, the help comes from writing the scene down at all.
+
+**Technical.** The targets are the 7B's own samples (loss 0.77 to 0.72 in 96 steps), and the selection keys on the
+student being right, which mostly rewards the Answer line, while the facts carry the gain. One round of
+rejection-sampling fine-tuning was not enough; the one-LoRA-per-task plan is not extended to other domains.
+
+### E4-lite, a router for today's student (2026-11-28; gates `docs/gates/e4lite_gates.md`)
+
+Run from `src/`: `python e4lite.py run` (CPU, seconds; needs the E6a outputs). For each of the 1,600 E6a questions,
+choose: 3B answers, 7B note then 3B, hand to the 7B, or (photos) tools note; 5-fold cross-validation by video/image.
+
+| policy | % right | s per question |
+|---|---|---|
+| 3B always answers | 61.2 | 0.20 |
+| always hand to the 7B | 63.4 | 0.25 |
+| per-domain rule (B*) | 64.1 | 0.55 |
+| learned router, student-aware | 63.9 | 0.65 |
+| oracle | 74.5 | 0.24 |
+
+- **All three gates MISS:** -0.2 [-1.3, 1.0] vs B*; the cost-matched point lost 2.5 points; the 3B's confidence added
+  nothing over the question (-0.1).
+- The 3B's confidence predicts when to call on photos (AUC 0.84) and charts (0.72), not on video (0.61) or small
+  details (0.64).
+
+**Plain.** For today's small model, choosing per question is no better than choosing per kind of task. A perfect
+chooser would gain 10 points, but nothing cheap we can observe tells us which questions to pass on.
+
+**Technical.** Logistic regression per action on question features (+ 3B confidence), cost-penalised argmax; matched
+lambda chosen on in-sample training accuracy, which was optimistic; the full E4 uses inner cross-validation.
+
+### E6d, a note written for the student's doubt (2026-11-28; gates `docs/gates/e6d_gates.md`)
+
+Run from `src/`: `python e6d.py draft --domain d1`, then for each domain `notes`, `check`, `student`, then `report`
+(about 1 h on a 24 GB GPU; needs the E6a outputs).
+
+| % right (400 each) | video | photo | chart | small detail |
+|---|---|---|---|---|
+| 3B alone | 43.0 | 86.5 | 74.2 | 41.0 |
+| 7B alone | 42.5 | 89.8 | 79.8 | 41.8 |
+| 3B + general note (E6a) | 48.0 | 84.2 | 76.0 | 33.2 |
+| 3B + note aimed at its doubt | 47.2 | 83.8 | 77.5 | 38.5 |
+| 3B + short focused note | 49.8 | 83.0 | 76.0 | 37.5 |
+
+- **G6d MISS** (beats the general note in 1 of 4 domains: small details +5.2 [0.8, 9.8]); **G6d-s MISS** (never
+  beats the focused note).
+- The helper anchors on the student's draft: with a wrong draft, the student keeps it more often (small details 51%
+  vs 16%).
+- On video, the focused note gives +6.8 [0.8, 12.5] over the 3B alone at 18 tokens (general note: 34).
+
+**Plain.** Telling the helper what the student thinks makes it agree with the student, so the note protects right
+answers but rarely corrects wrong ones. A short note on the deciding fact works as well, and on video it keeps the
+gain with half the words.
+
+**Technical.** Conditioning on the student's answer induces agreement with it, so coupling should pass the student's
+uncertainty or sub-question without its answer.
+
+### E6e, help only the step the student is stuck on (2026-11-29; gates `docs/gates/e6e_gates.md`)
+
+Run from `src/`: for each domain `python e6e.py helper --domain d1 --part cal`, `check`, `student --part cal`,
+`helper --part score`, `student --part score`, then `report` (about 2 h 45 min on a 24 GB GPU; needs the E6a and E6d
+outputs).
+
+| % right (400 each) | video | photo | chart | small detail |
+|---|---|---|---|---|
+| 3B alone | 43.0 | 86.5 | 74.2 | 41.0 |
+| 7B alone | 42.5 | 89.8 | 79.8 | 41.8 |
+| 3B + short focused note (E6d) | 49.8 | 83.0 | 76.0 | 37.5 |
+| 3B + 7B's answer to its least-sure step, only when unsure | 42.0 | 88.2 | 77.0 | 40.5 |
+| same, least-sure step, every question | 41.2 | 84.0 | 76.2 | 35.2 |
+| same, random step, every question | 38.8 | 84.5 | 76.5 | 38.0 |
+
+- **All gates MISS:** beats the focused note in 1 of 4 (photos +5.2 [1.7, 9.0]); least-sure beats random step in 1
+  of 4 (video); least-sure step = most helpful step no more often than chance in 0 of 4 (AUC 0.50-0.51); never beats
+  the 7B alone.
+- Only-when-unsure beats the 3B alone on photos (+1.8 [0.0, 3.7]) and charts (+2.8 [0.5, 5.2]).
+- A note from another question scores about the same as the real one.
+
+**Plain.** The student's sureness about each small step does not show where help is needed: help works on about
+half the steps whether the student was sure or not. Some step's help would often fix the answer, but nothing cheap
+tells us which.
+
+**Technical.** Mean answer-token probability (and SSR-style sample agreement) on perception sub-questions carries
+almost no information about the per-step value Delta_k; a learned locator would be needed.
