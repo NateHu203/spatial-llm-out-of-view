@@ -121,8 +121,12 @@ option logits, as in E6a (`src/notes_to_student.py run`). All 100 questions; ran
 - The 3B alone is 36% here and 43.0% in E6a. Both ranges overlap ([26.5, 45.5] on 100 questions); the 100 are a part
   of E6a's 300 scoring questions as far as the copied selection code reproduces them.
 
-Limits: one run, 100 questions, an untrained student. The tables are copied from the Colab output
-(`d1_student_3b_report.md`); the file with every answer is on the Colab user's Drive and still has to be added here.
+- Paired with the hosted 8B on the same 100 questions: the 3B alone is 18 points below the 8B alone
+  (-18.0 [-28.7, -7.1]); the 3B with the timeline note is level with it (+3.0 [-7.1, +13.1]). So the note closes the
+  gap to the larger small model; it does not establish that the 3B passes it.
+
+Limits: one run, 100 questions, an untrained student. Files: `d1_student_3b.json` (every answer, downloaded from the
+Colab run) and `d1_student_3b_report.md`; the tables recomputed from the JSON on another machine are identical.
 
 ## Qwen3-VL-8B reading Sonnet's notes (hosted model, 2026-12-01)
 

@@ -1,7 +1,8 @@
 # 3B with Sonnet's notes, Perception Test video (100 questions)
 
 Copied from the Colab output on 2026-12-01 (`notes_to_student.py run --n 100`, 5,094 s on a T4). The file with every
-answer (`student_notes.json`, 73,294 bytes) is on the Colab user's Google Drive and is not in this folder yet.
+answer is `d1_student_3b.json` (73,294 bytes); the tables below are reproduced exactly by
+`notes_to_student.py report` on it.
 
 Models and versions: {"Qwen/Qwen2.5-VL-3B-Instruct": {"transformers": "5.19.0", "torch": "2.14.1+cu130", "gpu": "Tesla T4", "peak_gb": 7.6}}
 
