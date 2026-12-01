@@ -146,7 +146,7 @@ def ask_api(a, key, frames, text):
         b = io.BytesIO(); Image.fromarray(f).save(b, 'JPEG', quality=92)
         content.append({'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()}})
     content.append({'type': 'text', 'text': text})
-    body = dict(model=a.api_model, max_tokens=8, temperature=0, messages=[{'role': 'user', 'content': content}])
+    body = dict(model=a.api_model, max_tokens=a.max_tokens, temperature=0, messages=[{'role': 'user', 'content': content}])
     req = urllib.request.Request(a.base_url.rstrip('/') + '/chat/completions', data=json.dumps(body).encode(),
                                  headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
     for attempt in range(6):
@@ -162,6 +162,19 @@ def ask_api(a, key, frames, text):
             if attempt == 5:
                 raise RuntimeError('no usable reply')
         time.sleep(min(60, 2 ** attempt))
+
+
+def parse_long(text):
+    """The option letter a reply ends on, when the model wrote out its reasoning first: the last 'answer ... X', else the
+    last '(X)', else a lone letter on the last line. None if there is none."""
+    import re
+    t = text.replace('*', '')
+    m = re.findall(r'answer[^A-Za-z]{0,6}(?:is|:)?[^A-Za-z]{0,6}\(?([ABC])\)?(?![A-Za-z])', t, re.I) or re.findall(r'\(([ABC])\)', t)
+    if m:
+        return 'ABC'.index(m[-1])
+    last = ([l.strip() for l in t.splitlines() if l.strip()] or [''])[-1]
+    m = re.fullmatch(r'\(?([ABC])\)?\.?', last)
+    return 'ABC'.index(m.group(1)) if m else None
 
 
 def cmd_api(a):
@@ -185,7 +198,8 @@ def cmd_api(a):
         return with_note(notes[src['id']][keys[lev]], it)
 
     for arm in a.arms.split(','):
-        todo = [k for k, it in enumerate(its) if arm not in res['rows'].get(it['id'], {})]
+        todo = [k for k, it in enumerate(its) if arm not in res['rows'].get(it['id'], {})
+                or (a.retry_unparsed and res['rows'][it['id']][arm]['pred'] is None)]   # cut-off replies, asked again with more room
         print(f'{arm}: {len(todo)} to do, spent so far ${res["usd"]:.3f}', flush=True)
 
         def one(k):
@@ -199,9 +213,10 @@ def cmd_api(a):
                 text, pt, ct = ask_api(a, key, frames, lead + text_for(arm, k))
             except RuntimeError as e:
                 print(f'  failed {it["id"]} {arm}: {str(e)[:160]}', flush=True); return
-            pred = S.parse(it, text)
+            pred = S.parse(it, text) if a.max_tokens <= 8 else parse_long(text)
             with lock:
-                res['rows'].setdefault(it['id'], {})[arm] = dict(pred=pred, conf=None, tokens=pt, text=text[:80], correct=int(pred == it['label']))
+                res['rows'].setdefault(it['id'], {})[arm] = dict(pred=pred, conf=None, tokens=pt, text=text[:80] if a.max_tokens <= 8 else text[-600:],
+                                                                 correct=int(pred == it['label']), max_tokens=a.max_tokens)
                 res['usd'] += (pt * a.price_in + ct * a.price_out) / 1e6
 
         with ThreadPoolExecutor(a.workers) as ex:
@@ -263,6 +278,7 @@ if __name__ == '__main__':
     ap.add_argument('--api_model', default='qwen/qwen3-vl-8b-instruct'); ap.add_argument('--base_url', default='https://openrouter.ai/api/v1')
     ap.add_argument('--key_env', default='OPENROUTER_API_KEY'); ap.add_argument('--workers', type=int, default=6)
     ap.add_argument('--arms', default='none,fact,timeline,obs,fact:shuf,timeline:shuf,obs:shuf,fact:novideo,timeline:novideo,obs:novideo')
+    ap.add_argument('--max_tokens', type=int, default=8); ap.add_argument('--retry_unparsed', action='store_true')
     ap.add_argument('--max_usd', type=float, default=0.25); ap.add_argument('--price_in', type=float, default=0.25); ap.add_argument('--price_out', type=float, default=0.75)
     ap.add_argument('--n', type=int, default=100); ap.add_argument('--student', default=STUDENT)
     ap.add_argument('--also', default='', help='a second model that answers alone on the same questions, e.g. Qwen/Qwen2.5-VL-7B-Instruct')

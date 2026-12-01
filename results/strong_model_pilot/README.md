@@ -78,24 +78,35 @@ questions; ranges from resampling videos.
 | What the 8B gets | Right % | Minus the question alone |
 |---|---|---|
 | frames + question | 54.0 [44.6, 63.6] | |
-| + `observations` note | 63.0 | +9.0 [-1.0, +19.2] |
-| + `timeline` note | 69.0 | **+15.0 [+6.0, +24.2]** |
-| + `fact` note | 68.0 | **+14.0 [+4.0, +24.0]** |
-| + `fact` note of another video | 52.0 | -2.0 [-10.0, +5.9] |
-| `observations` / `timeline` / `fact` note, no frames | 51.0 / 48.0 / 56.0 | -3.0 / -6.0 / +2.0 |
+| frames + `observations` note | 63.0 | +9.0 [-1.0, +19.2] |
+| frames + `timeline` note | 69.0 | **+15.0 [+6.0, +24.2]** |
+| frames + `fact` note | 68.0 | **+14.0 [+4.0, +24.0]** |
+| frames + `fact` note of another video | 52.0 | -2.0 [-10.0, +5.9] |
+| `fact` note, no frames | 68.0 | +14.0 [+3.0, +25.3] |
+| `timeline` note, no frames | 65.0 or more (10 replies without an answer) | +11.0 [+0.0, +22.0] |
+| `observations` note, no frames | 56.0 or more (13 replies without an answer) | +2.0 [-9.0, +12.9] |
 
 - `fact` passes both parts of the rule fixed before the run (above the question alone, and above its shuffled note:
   +16.0 [+5.1, +27.0]).
 - `timeline` is as good as `fact` although it does not state the conclusion. Its shuffled control was not finished
   (the API credit ran out after 14 of 100), so by the rule it is not yet established. `observations` is not: its range
   includes 0.
-- The notes alone, without the frames, do not help (48 to 56%). The gain needs both the note and the frames.
+- **The 8B mostly reads the note; the frames add little.** With the `fact` note it scores 68.0 with the frames and
+  68.0 without them; with the `timeline` note 69.0 and at least 65.0.
 - A wrong note hurts: on the 35 questions where Sonnet was not right in both runs, `fact` takes the 8B from 40.0% to
   28.6% (8 answers broken, 4 fixed). On the other 65 it goes from 61.5% to 89.2% with no answer broken.
 - With the `timeline` note the 8B (69%) is within reach of Sonnet answering alone (74%).
 
-Limits: one model, one run, 100 questions; not the 3B; `timeline:shuf` and `obs:shuf` missing; cost $0.26 of API
-credit. Files: `d1_student_api_qwen3_vl_8b.json` (every answer), `..._report.md` (all three tables).
+**Correction (same day).** The first version of this section said the notes without the frames do not help (48 to
+56%). That was wrong. Without frames the 8B often starts to reason in text instead of giving a letter, and the reply
+was cut at 8 tokens: 84 of 300 no-frame replies had no answer and were counted as wrong. Those 84 were asked again
+with room for 220 tokens and the final letter was read; 24 still end without an answer (counted as wrong, hence "or
+more" above). Among the replies that do give an answer, the no-frame scores are 68.7 (`fact`), 72.2 (`timeline`) and
+64.4 (`observations`). The arms with frames were not affected: all 500 of their replies were read.
+
+Limits: one model, one run, 100 questions; not the 3B; `timeline:shuf` and `obs:shuf` missing; the no-frame arms mix
+two reply lengths; cost $0.28 of API credit. Files: `d1_student_api_qwen3_vl_8b.json` (every answer),
+`..._report.md` (all three tables).
 
 ## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
 
