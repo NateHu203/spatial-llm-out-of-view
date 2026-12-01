@@ -1,0 +1,202 @@
+[
+{
+"id": "chartqa_val:954",
+"group": "multi_col_73.png",
+"kind": "open",
+"question": "Which sector has the tallest bars in all years?",
+"label": "Services",
+"imgname": "multi_col_73.png",
+"row": 954,
+"part": "score"
+},
+{
+"id": "chartqa_val:104",
+"group": "30689454000026.png",
+"kind": "open",
+"question": "Which country is indicated by the middle bar?",
+"label": "Namibia",
+"imgname": "30689454000026.png",
+"row": 104,
+"part": "score"
+},
+{
+"id": "chartqa_val:335",
+"group": "6114.png",
+"kind": "open",
+"question": "How many times good is more than bad in General Public?",
+"label": "2.62",
+"imgname": "6114.png",
+"row": 335,
+"part": "score"
+},
+{
+"id": "chartqa_val:758",
+"group": "multi_col_1346.png",
+"kind": "open",
+"question": "which age group had the highest number of yes",
+"label": "18-34 years",
+"imgname": "multi_col_1346.png",
+"row": 758,
+"part": "score"
+},
+{
+"id": "chartqa_val:261",
+"group": "1261.png",
+"kind": "open",
+"question": "What's the average of all the bars in Germany?",
+"label": "24.25",
+"imgname": "1261.png",
+"row": 261,
+"part": "score"
+},
+{
+"id": "chartqa_val:78",
+"group": "13704496008944.png",
+"kind": "open",
+"question": "What is color of the Age-standardized?",
+"label": "cyan",
+"imgname": "13704496008944.png",
+"row": 78,
+"part": "score"
+},
+{
+"id": "chartqa_val:830",
+"group": "multi_col_40134.png",
+"kind": "open",
+"question": "In which year the white members were maximum?",
+"label": "1995",
+"imgname": "multi_col_40134.png",
+"row": 830,
+"part": "score"
+},
+{
+"id": "chartqa_val:318",
+"group": "4211.png",
+"kind": "open",
+"question": "What's the color of the Rightmost bar?",
+"label": "Green",
+"imgname": "4211.png",
+"row": 318,
+"part": "score"
+},
+{
+"id": "chartqa_val:860",
+"group": "multi_col_60204.png",
+"kind": "open",
+"question": "Which device has the least traffic?",
+"label": "Tablet",
+"imgname": "multi_col_60204.png",
+"row": 860,
+"part": "score"
+},
+{
+"id": "chartqa_val:211",
+"group": "41586287014477.png",
+"kind": "open",
+"question": "Which of the following sex recorded the higher suicide rates over the years, male or female?",
+"label": "Male",
+"imgname": "41586287014477.png",
+"row": 211,
+"part": "score"
+},
+{
+"id": "chartqa_val:895",
+"group": "multi_col_60811.png",
+"kind": "open",
+"question": "What is the total value of fresh and shelf-stable vegetables?",
+"label": "42",
+"imgname": "multi_col_60811.png",
+"row": 895,
+"part": "score"
+},
+{
+"id": "chartqa_val:917",
+"group": "multi_col_80249.png",
+"kind": "open",
+"question": "What is the average all grey bar (2 to 5 hours data)?",
+"label": "12.4",
+"imgname": "multi_col_80249.png",
+"row": 917,
+"part": "score"
+},
+{
+"id": "chartqa_val:319",
+"group": "4211.png",
+"kind": "open",
+"question": "Is the add-up the value of all Green segments is greater than the sum of all Dark blue segments?",
+"label": "Yes",
+"imgname": "4211.png",
+"row": 319,
+"part": "score"
+},
+{
+"id": "chartqa_val:114",
+"group": "35422616009087.png",
+"kind": "open",
+"question": "What denotes the green color bar ??",
+"label": "Sub-Saharan Africa",
+"imgname": "35422616009087.png",
+"row": 114,
+"part": "score"
+},
+{
+"id": "chartqa_val:862",
+"group": "multi_col_60278.png",
+"kind": "open",
+"question": "How many millennial are Aware(net)?",
+"label": "91",
+"imgname": "multi_col_60278.png",
+"row": 862,
+"part": "score"
+},
+{
+"id": "chartqa_val:403",
+"group": "10223.png",
+"kind": "open",
+"question": "What is the difference between maximum and minimum values of trust and distrust respectively?",
+"label": "41",
+"imgname": "10223.png",
+"row": 403,
+"part": "score"
+},
+{
+"id": "chartqa_val:820",
+"group": "multi_col_20895.png",
+"kind": "open",
+"question": "What is the value of the highest bar in the chart ?",
+"label": "5.9",
+"imgname": "multi_col_20895.png",
+"row": 820,
+"part": "score"
+},
+{
+"id": "chartqa_val:67",
+"group": "10187447002633.png",
+"kind": "open",
+"question": "How many bars have value less then 1?",
+"label": "5",
+"imgname": "10187447002633.png",
+"row": 67,
+"part": "score"
+},
+{
+"id": "chartqa_val:171",
+"group": "08760254021671.png",
+"kind": "open",
+"question": "During which period does the line have the greatest increase?",
+"label": "1998",
+"imgname": "08760254021671.png",
+"row": 171,
+"part": "score"
+},
+{
+"id": "chartqa_val:915",
+"group": "multi_col_80183.png",
+"kind": "open",
+"question": "How much percentage points increased in services from 2014 to 2020?",
+"label": "3.4",
+"imgname": "multi_col_80183.png",
+"row": 915,
+"part": "score"
+}
+]

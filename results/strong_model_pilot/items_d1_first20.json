@@ -1,0 +1,405 @@
+[
+{
+"id": "video_7978:4",
+"group": "video_7978",
+"kind": "mc",
+"question": "Was the hidden object moved while being occluded?",
+"options": [
+"no",
+"I don't know",
+"yes"
+],
+"label": 2,
+"video": "video_7978",
+"n_frames": 746,
+"tags": [
+"occlusion",
+"motion",
+"solidity",
+"object permanence"
+],
+"part": "score"
+},
+{
+"id": "video_2753:1",
+"group": "video_2753",
+"kind": "mc",
+"question": "How many objects were put in the backpack throughout the video?",
+"options": [
+"3",
+"5",
+"7"
+],
+"label": 2,
+"video": "video_2753",
+"n_frames": 834,
+"tags": [
+"object counting",
+"containment"
+],
+"part": "score"
+},
+{
+"id": "video_2299:0",
+"group": "video_2299",
+"kind": "mc",
+"question": "The person plays an occlusion game with an occluder object and a small occluded object. What happened to the small occluded object while it was occluded?",
+"options": [
+"The position or orientation of the object changed, the person probably moved it with the hand.",
+"Nothing happened to the object while it was occluded.",
+"The object disappeared, the person probably pushed it off the table using the occluder object."
+],
+"label": 0,
+"video": "video_2299",
+"n_frames": 885,
+"tags": [
+"spatial relations",
+"occlusion",
+"motion",
+"object permanence"
+],
+"part": "score"
+},
+{
+"id": "video_3275:0",
+"group": "video_3275",
+"kind": "mc",
+"question": "Which of the following describes better the actions done by the person?",
+"options": [
+"Putting one or more banknotes or a bookmark in a book, then putting another book in a bag",
+"Putting one or more banknotes or a bookmark in a book, then putting that book in a bag",
+"Putting banknotes and/or coins in a wallet, then putting the wallet in a bag or in a pocket"
+],
+"label": 1,
+"video": "video_3275",
+"n_frames": 562,
+"tags": [
+"containment",
+"distractor object"
+],
+"part": "score"
+},
+{
+"id": "video_5499:1",
+"group": "video_5499",
+"kind": "mc",
+"question": "Are the letters that the person shuffled in the same order at the end of the video compared to the beginning of the video?",
+"options": [
+"No",
+"Yes",
+"I don't know"
+],
+"label": 0,
+"video": "video_5499",
+"n_frames": 1049,
+"tags": [
+"change detection",
+"spatial relations"
+],
+"part": "score"
+},
+{
+"id": "video_3985:0",
+"group": "video_3985",
+"kind": "mc",
+"question": "The person plays an occlusion game with an occluder object and a small occluded object. What happened to the small occluded object while it was occluded?",
+"options": [
+"The object disappeared, the person probably pushed it off the table using the occluder object.",
+"The position or orientation of the object changed, the person probably moved it with the hand.",
+"Nothing happened to the object while it was occluded."
+],
+"label": 1,
+"video": "video_3985",
+"n_frames": 610,
+"tags": [
+"spatial relations",
+"occlusion",
+"motion",
+"object permanence"
+],
+"part": "score"
+},
+{
+"id": "video_10886:4",
+"group": "video_10886",
+"kind": "mc",
+"question": "Was the hidden object moved while being occluded?",
+"options": [
+"yes",
+"no",
+"I don't know"
+],
+"label": 0,
+"video": "video_10886",
+"n_frames": 880,
+"tags": [
+"occlusion",
+"motion",
+"solidity",
+"object permanence"
+],
+"part": "score"
+},
+{
+"id": "video_6252:2",
+"group": "video_6252",
+"kind": "mc",
+"question": "How many objects have changed location or orientation while the camera was looking away?",
+"options": [
+"1",
+"0",
+"2"
+],
+"label": 0,
+"video": "video_6252",
+"n_frames": 543,
+"tags": [
+"object counting",
+"change detection"
+],
+"part": "score"
+},
+{
+"id": "video_9885:0",
+"group": "video_9885",
+"kind": "mc",
+"question": "Which of the following describes better the actions done by the person?",
+"options": [
+"Putting banknotes and/or coins in a wallet, then putting the wallet in a bag or in a pocket",
+"Putting one or more banknotes or a bookmark in a book, then putting that book in a bag",
+"Putting one or more banknotes or a bookmark in a book, then putting another book in a bag"
+],
+"label": 0,
+"video": "video_9885",
+"n_frames": 676,
+"tags": [
+"containment",
+"distractor object"
+],
+"part": "score"
+},
+{
+"id": "video_1570:1",
+"group": "video_1570",
+"kind": "mc",
+"question": "How many objects were put in the backpack throughout the video?",
+"options": [
+"3",
+"2",
+"5"
+],
+"label": 0,
+"video": "video_1570",
+"n_frames": 498,
+"tags": [
+"object counting",
+"containment"
+],
+"part": "score"
+},
+{
+"id": "video_6680:1",
+"group": "video_6680",
+"kind": "mc",
+"question": "What changed on the table while the camera was looking away?",
+"options": [
+"The white cable was removed.",
+"Nothing changed visibly on the table while the camera was looking away.",
+"The white cup was rotated by 180 degrees."
+],
+"label": 0,
+"video": "video_6680",
+"n_frames": 380,
+"tags": [
+"change detection",
+"spatial relations"
+],
+"part": "score"
+},
+{
+"id": "video_8158:5",
+"group": "video_8158",
+"kind": "mc",
+"question": "Was the hidden object moved while being occluded?",
+"options": [
+"no",
+"yes",
+"I don't know"
+],
+"label": 0,
+"video": "video_8158",
+"n_frames": 650,
+"tags": [
+"occlusion",
+"motion",
+"solidity",
+"object permanence"
+],
+"part": "score"
+},
+{
+"id": "video_9964:5",
+"group": "video_9964",
+"kind": "mc",
+"question": "The person uses multiple similar objects to play an occlusion game. Where is the hidden object at the end of the game from the person's point of view?",
+"options": [
+"Under the first object from the left.",
+"Under the third object from the left.",
+"Under the second object from the left."
+],
+"label": 2,
+"video": "video_9964",
+"n_frames": 462,
+"tags": [
+"object permanence",
+"spatial relations",
+"motion",
+"occlusion",
+"solidity"
+],
+"part": "score"
+},
+{
+"id": "video_6583:2",
+"group": "video_6583",
+"kind": "mc",
+"question": "How many objects were put in the backpack throughout the video?",
+"options": [
+"4",
+"3",
+"6"
+],
+"label": 1,
+"video": "video_6583",
+"n_frames": 469,
+"tags": [
+"object counting",
+"containment"
+],
+"part": "score"
+},
+{
+"id": "video_6076:1",
+"group": "video_6076",
+"kind": "mc",
+"question": "Which of the following describes better the actions done by the person?",
+"options": [
+"Putting one or more banknotes or a bookmark in a book, then putting another book in a bag",
+"Putting banknotes and/or coins in a wallet, then putting the wallet in a bag or in a pocket",
+"Putting one or more banknotes or a bookmark in a book, then putting that book in a bag"
+],
+"label": 0,
+"video": "video_6076",
+"n_frames": 307,
+"tags": [
+"containment",
+"distractor object"
+],
+"part": "score"
+},
+{
+"id": "video_9557:2",
+"group": "video_9557",
+"kind": "mc",
+"question": "How many objects have changed location or orientation while the camera was looking away?",
+"options": [
+"0",
+"2",
+"1"
+],
+"label": 2,
+"video": "video_9557",
+"n_frames": 477,
+"tags": [
+"object counting",
+"change detection"
+],
+"part": "score"
+},
+{
+"id": "video_853:6",
+"group": "video_853",
+"kind": "mc",
+"question": "The person uses multiple similar objects to play an occlusion game. Where is the hidden object at the end of the game from the person's point of view?",
+"options": [
+"Under the first object from the left.",
+"Under the second object from the left.",
+"Under the third object from the left."
+],
+"label": 2,
+"video": "video_853",
+"n_frames": 1021,
+"tags": [
+"object permanence",
+"spatial relations",
+"motion",
+"occlusion",
+"solidity"
+],
+"part": "score"
+},
+{
+"id": "video_2425:0",
+"group": "video_2425",
+"kind": "mc",
+"question": "The person plays an occlusion game with an occluder object and a small occluded object. What happened to the small occluded object while it was occluded?",
+"options": [
+"The object disappeared, the person probably pushed it off the table using the occluder object.",
+"The position or orientation of the object changed, the person probably moved it with the hand.",
+"Nothing happened to the object while it was occluded."
+],
+"label": 0,
+"video": "video_2425",
+"n_frames": 507,
+"tags": [
+"spatial relations",
+"occlusion",
+"motion",
+"object permanence"
+],
+"part": "score"
+},
+{
+"id": "video_10212:5",
+"group": "video_10212",
+"kind": "mc",
+"question": "The person uses multiple similar objects to play an occlusion game. Where is the hidden object at the end of the game from the person's point of view?",
+"options": [
+"Under the third object from the left.",
+"Under the second object from the left.",
+"Under the first object from the left."
+],
+"label": 1,
+"video": "video_10212",
+"n_frames": 1051,
+"tags": [
+"object permanence",
+"spatial relations",
+"motion",
+"occlusion",
+"solidity"
+],
+"part": "score"
+},
+{
+"id": "video_11439:5",
+"group": "video_11439",
+"kind": "mc",
+"question": "Was the hidden object moved while being occluded?",
+"options": [
+"no",
+"I don't know",
+"yes"
+],
+"label": 2,
+"video": "video_11439",
+"n_frames": 612,
+"tags": [
+"occlusion",
+"motion",
+"solidity",
+"object permanence"
+],
+"part": "score"
+}
+]

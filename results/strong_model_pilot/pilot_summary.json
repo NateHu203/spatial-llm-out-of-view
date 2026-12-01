@@ -1,0 +1,114 @@
+{
+ "d1/haiku": {
+  "model": "claude-haiku-5-5",
+  "acc": 55.0,
+  "ci": [
+   35.0,
+   75.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 5.6,
+  "think": 557,
+  "chance": 33.3,
+  "loose": null
+ },
+ "d1/sonnet": {
+  "model": "claude-sonnet-5-5",
+  "acc": 80.0,
+  "ci": [
+   60.0,
+   95.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 5.5,
+  "think": 331,
+  "chance": 33.3,
+  "loose": null
+ },
+ "d2/haiku": {
+  "model": "claude-haiku-5-5",
+  "acc": 60.0,
+  "ci": [
+   40.0,
+   80.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 3.2,
+  "think": 54,
+  "chance": 50.0,
+  "loose": null
+ },
+ "d2/sonnet": {
+  "model": "claude-sonnet-5-5",
+  "acc": 80.0,
+  "ci": [
+   60.0,
+   95.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 3.2,
+  "think": 6,
+  "chance": 50.0,
+  "loose": null
+ },
+ "d3/haiku": {
+  "model": "claude-haiku-5-5",
+  "acc": 75.0,
+  "ci": [
+   55.0,
+   95.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 2.6,
+  "think": 40,
+  "chance": null,
+  "loose": null
+ },
+ "d3/sonnet": {
+  "model": "claude-sonnet-5-5",
+  "acc": 80.0,
+  "ci": [
+   60.0,
+   95.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 2.8,
+  "think": 18,
+  "chance": null,
+  "loose": null
+ },
+ "d4/haiku": {
+  "model": "claude-haiku-5-5",
+  "acc": 20.0,
+  "ci": [
+   5.0,
+   40.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 2.4,
+  "think": 26,
+  "chance": null,
+  "loose": 25.0
+ },
+ "d4/sonnet": {
+  "model": "claude-sonnet-5-5",
+  "acc": 20.0,
+  "ci": [
+   5.0,
+   40.0
+  ],
+  "n": 20,
+  "no_answer": 0,
+  "sec": 3.1,
+  "think": 15,
+  "chance": null,
+  "loose": 40.0
+ }
+}

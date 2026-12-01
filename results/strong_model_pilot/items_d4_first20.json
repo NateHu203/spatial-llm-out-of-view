@@ -1,0 +1,302 @@
+[
+{
+"id": "gqa_cot:2359591.jpg:30013",
+"group": "2359591.jpg",
+"kind": "open",
+"question": "What animal is eating the hay?",
+"label": "horse",
+"image": "2359591.jpg",
+"box": [
+205,
+153,
+326,
+218
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2417284.jpg:23985",
+"group": "2417284.jpg",
+"kind": "open",
+"question": "Who is looking at the sky?",
+"label": "man",
+"image": "2417284.jpg",
+"box": [
+105,
+368,
+138,
+440
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2338775.jpg:24399",
+"group": "2338775.jpg",
+"kind": "open",
+"question": "Who is sitting?",
+"label": "man",
+"image": "2338775.jpg",
+"box": [
+9,
+104,
+46,
+159
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2346340.jpg:23018",
+"group": "2346340.jpg",
+"kind": "open",
+"question": "What is the dessert that the person that is to the right of the can is holding?",
+"label": "cake",
+"image": "2346340.jpg",
+"box": [
+228,
+193,
+355,
+244
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2359910.jpg:25725",
+"group": "2359910.jpg",
+"kind": "open",
+"question": "What is the person to the right of the soccer ball wearing?",
+"label": "jeans",
+"image": "2359910.jpg",
+"box": [
+151,
+37,
+207,
+145
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:497919.jpg:15340",
+"group": "497919.jpg",
+"kind": "open",
+"question": "Who is walking with the purse?",
+"label": "woman",
+"image": "497919.jpg",
+"box": [
+20,
+44,
+126,
+341
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2335570.jpg:19242",
+"group": "2335570.jpg",
+"kind": "open",
+"question": "What's the policeman on?",
+"label": "bike",
+"image": "2335570.jpg",
+"box": [
+327,
+288,
+366,
+380
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2354641.jpg:40151",
+"group": "2354641.jpg",
+"kind": "open",
+"question": "What is the woman that is to the left of the bottle wearing?",
+"label": "eye glasses",
+"image": "2354641.jpg",
+"box": [
+230,
+92,
+272,
+99
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2321006.jpg:36918",
+"group": "2321006.jpg",
+"kind": "open",
+"question": "Who is on the bicycle on the left side?",
+"label": "cyclist",
+"image": "2321006.jpg",
+"box": [
+28,
+219,
+48,
+259
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2600.jpg:12489",
+"group": "2600.jpg",
+"kind": "open",
+"question": "What's in front of the van?",
+"label": "barn",
+"image": "2600.jpg",
+"box": [
+628,
+388,
+714,
+424
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2395047.jpg:23095",
+"group": "2395047.jpg",
+"kind": "open",
+"question": "What does the person that to the right of the backpack wear?",
+"label": "glasses",
+"image": "2395047.jpg",
+"box": [
+55,
+331,
+80,
+345
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2386180.jpg:8820",
+"group": "2386180.jpg",
+"kind": "open",
+"question": "How is the fruit to the right of the banana on the left of the picture called?",
+"label": "apple",
+"image": "2386180.jpg",
+"box": [
+119,
+259,
+162,
+298
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2342471.jpg:22774",
+"group": "2342471.jpg",
+"kind": "open",
+"question": "What is the person that is walking wearing?",
+"label": "belt",
+"image": "2342471.jpg",
+"box": [
+455,
+185,
+484,
+192
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2377093.jpg:11709",
+"group": "2377093.jpg",
+"kind": "open",
+"question": "What is on the table?",
+"label": "onion",
+"image": "2377093.jpg",
+"box": [
+168,
+240,
+213,
+273
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2395996.jpg:22869",
+"group": "2395996.jpg",
+"kind": "open",
+"question": "What is in the bowl that is in the top of the image?",
+"label": "sauce",
+"image": "2395996.jpg",
+"box": [
+393,
+115,
+457,
+136
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2376211.jpg:18539",
+"group": "2376211.jpg",
+"kind": "open",
+"question": "What is the woman to the left of the man wearing?",
+"label": "hat",
+"image": "2376211.jpg",
+"box": [
+55,
+23,
+73,
+33
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2315479.jpg:20716",
+"group": "2315479.jpg",
+"kind": "open",
+"question": "What's the dome on?",
+"label": "tower",
+"image": "2315479.jpg",
+"box": [
+277,
+329,
+316,
+396
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2320844.jpg:26998",
+"group": "2320844.jpg",
+"kind": "open",
+"question": "What does the man wear?",
+"label": "jacket",
+"image": "2320844.jpg",
+"box": [
+228,
+124,
+285,
+164
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2338627.jpg:30267",
+"group": "2338627.jpg",
+"kind": "open",
+"question": "What is the lady wearing?",
+"label": "pants",
+"image": "2338627.jpg",
+"box": [
+337,
+305,
+402,
+375
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2406845.jpg:19111",
+"group": "2406845.jpg",
+"kind": "open",
+"question": "What are the mountains covered by?",
+"label": "trees",
+"image": "2406845.jpg",
+"box": [
+57,
+49,
+60,
+52
+],
+"part": "score"
+}
+]

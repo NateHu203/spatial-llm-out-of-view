@@ -1,0 +1,103 @@
+{
+ "model": "sonnet",
+ "backend": "claude_cli",
+ "split": "eval9",
+ "scale": 1,
+ "label_frames": false,
+ "effort": "",
+ "summary": {
+  "twin": {
+   "acc": 18.2,
+   "ci": [
+    0.0,
+    33.3
+   ],
+   "n": 22
+  },
+  "n_calls": 44,
+  "plain_acc": 50.0,
+  "no_answer": 0,
+  "same_answer_both_twins": 63.6,
+  "follows_last_seen": 40.9,
+  "by_qtype": {
+   "closer": {
+    "acc": 6.7,
+    "ci": [
+     0.0,
+     25.0
+    ],
+    "n": 15
+   },
+   "leftright": {
+    "acc": 42.9,
+    "ci": [
+     0.0,
+     100.0
+    ],
+    "n": 7
+   }
+  },
+  "by_time": {
+   "7": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 5
+   },
+   "8": {
+    "acc": 28.6,
+    "ci": [
+     0.0,
+     62.5
+    ],
+    "n": 7
+   },
+   "9": {
+    "acc": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 4
+   },
+   "10": {
+    "acc": 33.3,
+    "ci": [
+     0.0,
+     50.0
+    ],
+    "n": 6
+   }
+  },
+  "by_mode": {
+   "stop": {
+    "acc": 25.0,
+    "ci": [
+     0.0,
+     75.0
+    ],
+    "n": 4
+   },
+   "reloc": {
+    "acc": 14.3,
+    "ci": [
+     0.0,
+     50.0
+    ],
+    "n": 7
+   },
+   "turn": {
+    "acc": 18.2,
+    "ci": [
+     0.0,
+     25.0
+    ],
+    "n": 11
+   }
+  },
+  "tok_in": 97210,
+  "tok_out": 32367
+ }
+}
