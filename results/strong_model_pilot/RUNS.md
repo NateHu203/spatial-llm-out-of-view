@@ -25,6 +25,7 @@ system prompt, no tools, images inline, default thinking on. Served models: `cla
 | 16 | 12-01 | Twin test, Sonnet, extended from 10 to 40 pairs (120 new calls) | `api_twin_eval.py --backend claude_cli --model sonnet --limit_pairs 40` | `twin_claude_sonnet.jsonl` | 15.9 [8.6, 22.9], 82 questions | yes |
 | 17 | 12-01 | Hosted Qwen3-VL-8B answering alone on the same 100 questions of d1 to d4 (d1 repeats run 13's `none` arm with 64 tokens of room: 54 again) | `strong_pilot.py run --backend openai --model qwen/qwen3-vl-8b-instruct --n 100` | `d<k>_api_qwen3_vl_8b.jsonl` | video 54, photo 90, chart 69, small detail 48 | yes |
 | 18 | 12-01 | The two shuffled controls left open in run 13 (186 calls) | `notes_to_student.py api --n 100 --arms timeline:shuf,obs:shuf --max_usd 0.40` | `d1_student_api_qwen3_vl_8b.json` | timeline:shuf 50, obs:shuf 56; total spend of runs 13, 14, 18: $0.37 | yes |
+| 19 | 12-01 | Sonnet's 12 wrong photo answers looked at one by one | analysis only, no calls | README section "Sonnet's 12 photo errors" | 3 clear Sonnet errors, 2 probable, 7 debatable references | yes |
 
 Why run 4's chart and small-detail files were replaced: without the extra line the model wrote out its working
 ("68/26 ≈ 2.6 ... **2.6**"), the saved reply was cut at 300 characters, and the parser read the whole reply as the

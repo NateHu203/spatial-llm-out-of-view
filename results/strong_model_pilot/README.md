@@ -48,6 +48,30 @@ each set only (video 55, photo 60, chart 75, small detail 20; twin test 13.6 on 
 - 248 calls on 11-30 (about $1.59 at list prices) and 180 on 12-01 (about $4.42: 80 answers, 100 notes). All were
   charged to the subscription, not paid per call.
 
+## Sonnet's 12 photo errors, looked at one by one (2026-12-01, no new calls)
+
+Judged from the photos by the assistant that ran these experiments (a Claude model, so possibly inclined to read a
+picture the way Sonnet does; a person should look at them too). Images: `workspace/pilot/d2/img/`.
+
+| # | Statement (reference) | Sonnet | 8B | What the photo shows | Verdict |
+|---|---|---|---|---|---|
+| 1 | The pizza is above the dog (true) | false | right | pizza held beside the dog's face, at eye level | debatable |
+| 2 | The banana is at the right side of the person (true) | false | wrong | baby holds the banana to its mouth, in the middle | debatable |
+| 3 | The cup is behind the cake (false) | true | wrong | cup to the left of the cake and a little farther from the camera | debatable |
+| 4 | The person is on top of the bed (true) | false | right | person lying on the bed under a blanket | **Sonnet wrong** |
+| 5 | The bus is behind the dining table (true) | false | right | a vehicle with dealer lettering behind the window, behind the table | Sonnet wrong if the vehicle counts as a bus |
+| 6 | The person is at the left side of the sink (false) | true | wrong | an arm reaches in from the upper left, above the sink | debatable |
+| 7 | The bird is above the book (false) | true | wrong | bird on a hand in front; books on shelves in the dark background | debatable |
+| 8 | The dining table is at the right side of the teddy bear (false) | true | right | teddy on a doll's lap at the table's left edge; the table extends to its right | debatable |
+| 9 | The fire hydrant is below the tv (true) | false | right | a smashed TV sits on top of the hydrant | **Sonnet wrong** |
+| 10 | The dog is beneath the cat (false) | true | right | two photos stacked: the dog's on top, the cat's below | **Sonnet wrong** |
+| 11 | The cat is inside the suitcase (false) | true | wrong | cat lying on an open suitcase | debatable |
+| 12 | The person is behind the cow (false) | true | right | person standing beside the cow, holding its halter | Sonnet probably wrong |
+
+Count: 3 clear Sonnet errors, 2 probable, 7 where the reference is one of two defensible readings. So on these 100
+photo questions roughly 5 errors are Sonnet's own and about 7 sit at the level of label ambiguity; a score near 90 is
+close to what this set can show. The 3 clear errors are simple ones, so Sonnet is not flawless here either.
+
 ## Notes written by Sonnet for the 100 video questions (2026-12-01)
 
 For the next step (which kind of information fixes the 3B's answer), Sonnet wrote the same reading of each video at
