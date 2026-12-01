@@ -97,6 +97,33 @@ machine), so this section only describes the notes.
 | containment | 32 | 69 | 62 |
 | change detection | 25 | 84 | 84 |
 
+## The 3B reading Sonnet's notes (our model, Colab T4, 2026-12-01)
+
+This is the run the notes were written for: **Qwen2.5-VL-3B, untrained**, 16 frames as one video, answer from the
+option logits, as in E6a (`src/notes_to_student.py run`). All 100 questions; ranges from resampling videos.
+
+| What the 3B gets | Right % | Minus the question alone | Minus the same note of another video |
+|---|---|---|---|
+| frames + question | 36.0 [26.5, 45.5] | | |
+| frames + `observations` note | 48.0 | +12.0 [+2.0, +22.4] | +10.0 [-2.0, +21.6] |
+| frames + `timeline` note | 57.0 | **+21.0 [+9.6, +32.7]** | **+15.0 [+3.0, +27.3]** |
+| frames + `fact` note | 58.0 | **+22.0 [+11.2, +32.4]** | **+19.0 [+7.8, +30.6]** |
+| `observations` / `timeline` / `fact` note, no frames | 46.0 / 58.0 / 66.0 | +10.0 / +22.0 / +30.0 | |
+
+- By the rule fixed before the run, `timeline` and `fact` help and `observations` does not (its range against the
+  shuffled note includes 0). **The lowest level that helps the 3B is the timeline: the same result as for the 8B.**
+- With a timeline note the 3B scores 57%, against 36% alone on these questions (43.0% alone and 42.5% for the 7B in
+  E6a's 400-question runs, 54% for the hosted 8B alone on these same 100).
+- The 3B reads the note; the frames do not add to it. With the `fact` note it is better without the frames (66.0) than
+  with them (58.0).
+- A wrong note does not help: on the 35 questions Sonnet missed, no arm is above the question alone (34.3%). On the 65
+  it got right in both runs, the `fact` note alone takes the 3B to 86.2% with no answer broken.
+- The 3B alone is 36% here and 43.0% in E6a. Both ranges overlap ([26.5, 45.5] on 100 questions); the 100 are a part
+  of E6a's 300 scoring questions as far as the copied selection code reproduces them.
+
+Limits: one run, 100 questions, an untrained student. The tables are copied from the Colab output
+(`d1_student_3b_report.md`); the file with every answer is on the Colab user's Drive and still has to be added here.
+
 ## Qwen3-VL-8B reading Sonnet's notes (hosted model, 2026-12-01)
 
 A quick look while the 3B run was still going on a slow GPU. The student here is **Qwen3-VL-8B through OpenRouter, not
@@ -160,6 +187,11 @@ Same 100 video questions, same 16 frames, no larger model: the 8B writes the not
 - Why, from reading the notes: within 4 frames usually nothing moves, so each piece's note says "objects remain
   stationary", and the change that happened between pieces is never written down. Sonnet's timeline states exactly
   that comparison ("the spoon sits in the pot before the camera looks away; it is not on the table after").
+- Checked that this is the notes and not a fault in the procedure: every piece has its own 4 frames; the single
+  note from all 16 frames and another video's notes both leave the score where it was (53 and 51), so adding a note
+  does not by itself break the answer; 336 of the 400 piece notes say that nothing moved; on the 17 "what changed
+  while the camera looked away" count questions the 8B answers "0" on 9 with its piece notes and on 3 without them,
+  and 0 is never the reference.
 - Reading: what helps is a correct account of what happened to the objects over time, and the 8B cannot write that
   account itself with these prompts. One prompt design, one run; a different way of writing the notes (for example
   comparing the first and last frames directly) was not tried.
@@ -189,12 +221,10 @@ The 26 questions Sonnet got wrong with the plain question, by kind of question:
   `fact` or `timeline` line), it is usually wrong: 2 of 10 right, against 68 of 90 for the other notes. The word list
   was written after reading the errors, so this needs a check on new questions before it is used for anything.
 
-**Not done yet.** Feeding each level to the 3B (alone, and after training it to read notes), with a shuffled-note
-control. The untrained part is written and waits for a GPU: `src/notes_to_student.py`, run from
-`notebooks/08_colab_notes_to_student.ipynb`. Its model path has not been executed yet (no GPU here); only the note
-pairing, the prompt text and the report were checked, the report on synthetic answers.
+**Done since:** the untrained 3B on each level (section "The 3B reading Sonnet's notes" above), run from
+`notebooks/08_colab_notes_to_student.ipynb`. **Not done:** the same after training the 3B to read notes.
 
-**Also written, not run:** `src/segment_notes.py`, a harness with no larger model. The 3B looks at the same 16 frames
+**Also written:** `src/segment_notes.py`, a harness with no larger model (run on the hosted 8B only, see above; not on the 3B). The 3B looks at the same 16 frames
 in four pieces, writes one line per piece, and answers with its four lines (controls: one note from all 16 frames,
 notes without the frames, another video's notes). It is worth running only if a note below the `fact` level helps the
 3B in the run above. Section 5b of the notebook runs it. The final comparison must be reported on all 100 questions, not only on the 65.
