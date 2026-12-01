@@ -19,6 +19,7 @@ system prompt, no tools, images inline, default thinking on. Served models: `cla
 | 10 | 12-01 | Same, extended to 100 (80 new calls) | `strong_pilot.py notes --model sonnet --n 100` | `d1_notes_sonnet.jsonl` | 100 of 100 in format; note's answer right 70 | yes |
 | 11 | 12-01 | Scoring fix, no new calls: an option letter alone on the last line is read as the answer | `strong_pilot.py report` | `d1_claude_sonnet.jsonl` re-scored | 73 → 74 of 100, [64, 82] | yes |
 | 12 | 12-01 | Reading of Sonnet's 26 wrong video answers; two videos checked against their frames | analysis only, no calls | README section "Where Sonnet is wrong on video" | cup game 59%, counting 60%, other kinds 76 to 92%; both checked references are right | yes |
+| 13 | 12-01 | Qwen3-VL-8B (OpenRouter) as the student reading Sonnet's notes; 6-question test first, then all 100; stopped by the $0.26 limit | `notes_to_student.py api --n 100 --arms none,fact,timeline,obs,fact:novideo,timeline:novideo,obs:novideo,fact:shuf,timeline:shuf,obs:shuf --max_usd 0.26` | `d1_student_api_qwen3_vl_8b.json` | none 54, obs 63, timeline 69, fact 68, fact:shuf 52; `timeline:shuf` 14 of 100 done, `obs:shuf` not started | yes |
 
 Why run 4's chart and small-detail files were replaced: without the extra line the model wrote out its working
 ("68/26 ≈ 2.6 ... **2.6**"), the saved reply was cut at 300 characters, and the parser read the whole reply as the

@@ -69,6 +69,34 @@ machine), so this section only describes the notes.
 | containment | 32 | 69 | 62 |
 | change detection | 25 | 84 | 84 |
 
+## Qwen3-VL-8B reading Sonnet's notes (hosted model, 2026-12-01)
+
+A quick look while the 3B run was still going on a slow GPU. The student here is **Qwen3-VL-8B through OpenRouter, not
+our 3B**: a newer and larger model, given the 16 frames as 16 images, its answer read from the reply text. All 100
+questions; ranges from resampling videos.
+
+| What the 8B gets | Right % | Minus the question alone |
+|---|---|---|
+| frames + question | 54.0 [44.6, 63.6] | |
+| + `observations` note | 63.0 | +9.0 [-1.0, +19.2] |
+| + `timeline` note | 69.0 | **+15.0 [+6.0, +24.2]** |
+| + `fact` note | 68.0 | **+14.0 [+4.0, +24.0]** |
+| + `fact` note of another video | 52.0 | -2.0 [-10.0, +5.9] |
+| `observations` / `timeline` / `fact` note, no frames | 51.0 / 48.0 / 56.0 | -3.0 / -6.0 / +2.0 |
+
+- `fact` passes both parts of the rule fixed before the run (above the question alone, and above its shuffled note:
+  +16.0 [+5.1, +27.0]).
+- `timeline` is as good as `fact` although it does not state the conclusion. Its shuffled control was not finished
+  (the API credit ran out after 14 of 100), so by the rule it is not yet established. `observations` is not: its range
+  includes 0.
+- The notes alone, without the frames, do not help (48 to 56%). The gain needs both the note and the frames.
+- A wrong note hurts: on the 35 questions where Sonnet was not right in both runs, `fact` takes the 8B from 40.0% to
+  28.6% (8 answers broken, 4 fixed). On the other 65 it goes from 61.5% to 89.2% with no answer broken.
+- With the `timeline` note the 8B (69%) is within reach of Sonnet answering alone (74%).
+
+Limits: one model, one run, 100 questions; not the 3B; `timeline:shuf` and `obs:shuf` missing; cost $0.26 of API
+credit. Files: `d1_student_api_qwen3_vl_8b.json` (every answer), `..._report.md` (all three tables).
+
 ## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
 
 The 26 questions Sonnet got wrong with the plain question, by kind of question:

@@ -23,7 +23,8 @@ Reading, fixed before the run:
   both of its runs (the note's reading is then right); the all-100 number is the one to quote.
 Commands (from src/):
   python notes_to_student.py run [--n 100] [--also Qwen/Qwen2.5-VL-7B-Instruct]   # GPU; frames are fetched on first use
-  python notes_to_student.py report                                             # CPU; reads the saved answers
+  python notes_to_student.py api --api_model qwen/qwen3-vl-8b-instruct [--max_usd 0.25]   # a hosted student, no GPU
+  python notes_to_student.py report [--file <name>]                              # CPU; reads the saved answers
 Outputs: <work>/pilot/d1/student_notes.json (+ report printed and saved as student_notes_report.md).
 """
 import argparse, json, os, sys, time
@@ -136,6 +137,82 @@ def cmd_run(a):
     cmd_report(a)
 
 
+def ask_api(a, key, frames, text):
+    """One answer from an OpenAI-compatible endpoint: the frames as separate JPEG images, then the text."""
+    import base64, io, urllib.error, urllib.request
+    from PIL import Image
+    content = []
+    for f in (frames if frames is not None else []):
+        b = io.BytesIO(); Image.fromarray(f).save(b, 'JPEG', quality=92)
+        content.append({'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()}})
+    content.append({'type': 'text', 'text': text})
+    body = dict(model=a.api_model, max_tokens=8, temperature=0, messages=[{'role': 'user', 'content': content}])
+    req = urllib.request.Request(a.base_url.rstrip('/') + '/chat/completions', data=json.dumps(body).encode(),
+                                 headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                r = json.load(resp)
+            ch, u = r['choices'][0], r.get('usage') or {}
+            return ch['message'].get('content') or '', u.get('prompt_tokens') or 0, u.get('completion_tokens') or 0
+        except urllib.error.HTTPError as e:
+            if e.code not in (408, 409, 429) and e.code < 500 or attempt == 5:
+                raise RuntimeError(f'HTTP {e.code}: {e.read()[:300]!r}')
+        except (OSError, KeyError, ValueError):
+            if attempt == 5:
+                raise RuntimeError('no usable reply')
+        time.sleep(min(60, 2 ** attempt))
+
+
+def cmd_api(a):
+    """The same arms with a hosted model as the student (no GPU). The frames go in as 16 images, not as one video, and the
+    answer is read from the reply text, not from option logits, so this is not the same measurement as `run`.
+    Arms are done one after another in the order of --arms; the run stops before the spend passes --max_usd."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    key = os.environ.get(a.key_env) or sys.exit(f'set {a.key_env} first')
+    its, notes, _ = load(); its = its[:a.n]; part = partner(its)
+    name = 'student_notes_api_' + ''.join(c if c.isalnum() else '_' for c in a.api_model)
+    out = os.path.join(S.ddir('d1'), name + '.json')
+    res = json.load(open(out)) if os.path.exists(out) else dict(rows={}, models={a.api_model: dict(via=a.base_url, note='frames as 16 images; answer parsed from text')}, usd=0.0)
+    lock = threading.Lock(); keys = dict(LEVELS)
+
+    def text_for(arm, k):
+        it = its[k]
+        if arm == 'none':
+            return S.question_text('d1', it)
+        lev = arm.split(':')[0]; src = its[part[k]] if arm.endswith(':shuf') else it
+        return with_note(notes[src['id']][keys[lev]], it)
+
+    for arm in a.arms.split(','):
+        todo = [k for k, it in enumerate(its) if arm not in res['rows'].get(it['id'], {})]
+        print(f'{arm}: {len(todo)} to do, spent so far ${res["usd"]:.3f}', flush=True)
+
+        def one(k):
+            it = its[k]
+            with lock:
+                if res['usd'] >= a.max_usd:
+                    return
+            frames = None if arm.endswith(':novideo') else S.frames_d1(it)
+            lead = 'These are 16 frames of a video, in order.\n' if frames is not None else ''
+            try:
+                text, pt, ct = ask_api(a, key, frames, lead + text_for(arm, k))
+            except RuntimeError as e:
+                print(f'  failed {it["id"]} {arm}: {str(e)[:160]}', flush=True); return
+            pred = S.parse(it, text)
+            with lock:
+                res['rows'].setdefault(it['id'], {})[arm] = dict(pred=pred, conf=None, tokens=pt, text=text[:80], correct=int(pred == it['label']))
+                res['usd'] += (pt * a.price_in + ct * a.price_out) / 1e6
+
+        with ThreadPoolExecutor(a.workers) as ex:
+            list(ex.map(one, todo))
+        json.dump(res, open(out, 'w'))
+        if res['usd'] >= a.max_usd:
+            print(f'stopped: spend ${res["usd"]:.3f} reached the limit ${a.max_usd}', flush=True); break
+    print(f'spent ${res["usd"]:.3f} (from token counts at ${a.price_in}/M in, ${a.price_out}/M out)')
+    a.file = name; cmd_report(a)
+
+
 def boot(groups, x, y=None, n=10000):
     """Mean of x (or of x - y) in %, with a 95% range from resampling groups (videos)."""
     d = np.asarray(x, float) - (0 if y is None else np.asarray(y, float))
@@ -149,11 +226,14 @@ def boot(groups, x, y=None, n=10000):
 
 def cmd_report(a):
     its, notes, plain = load()
-    res = json.load(open(os.path.join(S.ddir('d1'), 'student_notes.json')))
+    name = getattr(a, 'file', '') or 'student_notes'
+    res = json.load(open(os.path.join(S.ddir('d1'), name + '.json')))
+    order = ['none'] + [x + y for x, _ in LEVELS for y in ('', ':shuf', ':novideo')]
+    full = [x for x in order if all(x in res['rows'].get(it['id'], {}) for it in its if 'none' in res['rows'].get(it['id'], {}))]
     its = [it for it in its if it['id'] in res['rows'] and 'none' in res['rows'][it['id']]]
     good = {it['id'] for it in its if plain[it['id']]['correct'] and notes[it['id']]['correct']}
-    arms = [x for x in res['rows'][its[0]['id']]]
-    L = [f'# 3B with Sonnet\'s notes, Perception Test video ({len(its)} questions)\n',
+    arms = full + [x for x in res['rows'][its[0]['id']] if x not in order]   # arms answered for every question, then 'alone:<model>'
+    L = [f'# Student with Sonnet\'s notes, Perception Test video ({len(its)} questions)\n',
          f"Models and versions: {json.dumps(res['models'])}\n"]
     for title, sub in (('All questions', its), (f'Questions Sonnet got right in both runs', [it for it in its if it['id'] in good]),
                        ('The other questions', [it for it in its if it['id'] not in good])):
@@ -168,18 +248,23 @@ def cmd_report(a):
             sh = arm + ':shuf'
             ds = '{:+.1f} [{:+.1f}, {:+.1f}]'.format(*boot(g, c, col(sh))) if sh in arms else ''
             fb = '' if arm == 'none' else f"{sum(x and not y for x, y in zip(c, base))} / {sum(y and not x for x, y in zip(c, base))}"
-            tok = int(np.median([res['rows'][it['id']][arm]['tokens'] for it in sub]))
+            tok = int(np.median([res['rows'][it['id']][arm]['tokens'] or 0 for it in sub]))
             L.append(f'| {arm} | {m:.1f} [{lo:.1f}, {hi:.1f}] | {dn} | {ds} | {fb} | {tok} |')
     L.append(f"\nSonnet on the same {len(its)}: plain answer {100 * np.mean([plain[it['id']]['correct'] for it in its]):.1f}%, "
              f"the answer inside its note {100 * np.mean([notes[it['id']]['correct'] for it in its]):.1f}%.")
     txt = '\n'.join(L); print(txt)
-    open(os.path.join(S.ddir('d1'), 'student_notes_report.md'), 'w').write(txt + '\n')
+    open(os.path.join(S.ddir('d1'), name + '_report.md'), 'w').write(txt + '\n')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('run', 'report'))
+    ap.add_argument('cmd', choices=('run', 'api', 'report'))
+    ap.add_argument('--file', default='', help='report: the result file name without .json (default student_notes)')
+    ap.add_argument('--api_model', default='qwen/qwen3-vl-8b-instruct'); ap.add_argument('--base_url', default='https://openrouter.ai/api/v1')
+    ap.add_argument('--key_env', default='OPENROUTER_API_KEY'); ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--arms', default='none,fact,timeline,obs,fact:shuf,timeline:shuf,obs:shuf,fact:novideo,timeline:novideo,obs:novideo')
+    ap.add_argument('--max_usd', type=float, default=0.25); ap.add_argument('--price_in', type=float, default=0.25); ap.add_argument('--price_out', type=float, default=0.75)
     ap.add_argument('--n', type=int, default=100); ap.add_argument('--student', default=STUDENT)
     ap.add_argument('--also', default='', help='a second model that answers alone on the same questions, e.g. Qwen/Qwen2.5-VL-7B-Instruct')
     a = ap.parse_args()
-    dict(run=cmd_run, report=cmd_report)[a.cmd](a)
+    dict(run=cmd_run, api=cmd_api, report=cmd_report)[a.cmd](a)
