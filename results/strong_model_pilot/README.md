@@ -69,6 +69,29 @@ machine), so this section only describes the notes.
 | containment | 32 | 69 | 62 |
 | change detection | 25 | 84 | 84 |
 
+## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
+
+The 26 questions Sonnet got wrong with the plain question, by kind of question:
+
+| Kind of question | n | Sonnet right (plain) | Right (answer in the note) |
+|---|---|---|---|
+| Cup game: where is the hidden object at the end | 22 | 13 (59%) | 14 |
+| Counting objects put into / taken out of a bag | 20 | 12 (60%) | 12 |
+| Was the hidden object moved while covered | 16 | 13 (81%) | 12 |
+| What changed while the camera looked away | 17 | 13 (76%) | 14 |
+| Everything else | 25 | 23 (92%) | 23 |
+
+- The two weak kinds both need every event to be seen: following one cup through several swaps, and counting each
+  object as it goes in. With 16 frames per video some events fall between frames. The counting errors go both ways
+  (4 too low, 4 too high), so this is not one fixed bias.
+- Two disputed-looking cases were checked against the 16 frames (`video_4265`: "taken out" answered 2, reference 0;
+  `video_8158`: "moved while covered" answered yes, reference no). In both the reference is right and Sonnet is
+  wrong: it counted objects left outside the bag as taken out, and it read hands near the cups as moving them.
+  Unlike the photo set, the labels here look reliable (2 cases only).
+- When the note itself says it is unsure ("best guess", "hard to track", "never shown", and similar words in the
+  `fact` or `timeline` line), it is usually wrong: 2 of 10 right, against 68 of 90 for the other notes. The word list
+  was written after reading the errors, so this needs a check on new questions before it is used for anything.
+
 **Not done yet.** Feeding each level to the 3B (alone, and after training it to read notes), with a shuffled-note
 control. The untrained part is written and waits for a GPU: `src/notes_to_student.py`, run from
 `notebooks/08_colab_notes_to_student.ipynb`. Its model path has not been executed yet (no GPU here); only the note
