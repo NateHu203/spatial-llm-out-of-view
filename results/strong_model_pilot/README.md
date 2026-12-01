@@ -70,7 +70,9 @@ machine), so this section only describes the notes.
 | change detection | 25 | 84 | 84 |
 
 **Not done yet.** Feeding each level to the 3B (alone, and after training it to read notes), with a shuffled-note
-control. The final comparison must be reported on all 100 questions, not only on the 65.
+control. The untrained part is written and waits for a GPU: `src/notes_to_student.py`, run from
+`notebooks/08_colab_notes_to_student.ipynb`. Its model path has not been executed yet (no GPU here); only the note
+pairing, the prompt text and the report were checked, the report on synthetic answers. The final comparison must be reported on all 100 questions, not only on the 65.
 
 **Files.** `<set>_claude_<model>.jsonl`: one row per question with the reply, the parsed answer, time and tokens.
 `d1_notes_sonnet.jsonl`: the three-level notes with the full reply.

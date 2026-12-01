@@ -1,0 +1,171 @@
+"""Which kind of information fixes the 3B's answer on real video? (follow-up to strong_pilot.py; needs a GPU)
+
+Plain: Claude Sonnet answers 74 of 100 Perception Test questions; the 3B answers about 43 of 100. Sonnet wrote down
+its reading of each video at three levels: what was seen (observations), what happened to the objects (timeline), and
+the one fact that decides the question (fact). Here the 3B answers every question again with each of those notes in
+front of it. The first level at which its answers get better shows which step it cannot do by itself.
+
+Technical:
+  items    results/strong_model_pilot/items_d1_first100.json (the first 100 E6a scoring items of d1)
+  notes    results/strong_model_pilot/d1_notes_sonnet.jsonl (observations / timeline / fact, one reply per question)
+  student  Qwen2.5-VL-3B, untrained, as in e6a.py: 16 frames (long side 448), the option with the highest first-token
+           logit among A/B/C, "Note from a helper: <note>" placed before the question
+  arms     none                               the question alone (should repeat E6a's 3B-alone number)
+           obs | timeline | fact              the question's own note at that level
+           obs:shuf | timeline:shuf | fact:shuf   the same level's note from another video (control: is it the content?)
+           obs:novideo | timeline:novideo | fact:novideo   the note without the frames (does the student only read?)
+  --also   a second model answering alone on the same 100 (e.g. the 7B), for a paired baseline
+Reading, fixed before the run:
+  - a level helps if (level - none) has a 95% lower bound above 0 AND (level - level:shuf) does too;
+  - the step the 3B is missing is the lowest level that helps (obs < timeline < fact);
+  - if a level scores about the same with and without the frames, the student is reading the note, not combining it.
+  Ranges: paired bootstrap over videos, 10,000 resamples. Reported on all 100 and on the questions Sonnet got right in
+  both of its runs (the note's reading is then right); the all-100 number is the one to quote.
+Commands (from src/):
+  python notes_to_student.py run [--n 100] [--also Qwen/Qwen2.5-VL-7B-Instruct]   # GPU; frames are fetched on first use
+  python notes_to_student.py report                                             # CPU; reads the saved answers
+Outputs: <work>/pilot/d1/student_notes.json (+ report printed and saved as student_notes_report.md).
+"""
+import argparse, json, os, sys, time
+import numpy as np
+
+import strong_pilot as S
+
+RES = os.path.join(S.ROOT, 'results', 'strong_model_pilot')
+STUDENT = 'Qwen/Qwen2.5-VL-3B-Instruct'
+LEVELS = [('obs', 'observations'), ('timeline', 'timeline'), ('fact', 'fact')]
+SEED = 6
+
+
+def load():
+    its = json.load(open(os.path.join(RES, 'items_d1_first100.json')))
+    notes = {r['id']: r for r in map(json.loads, open(os.path.join(RES, 'd1_notes_sonnet.jsonl')))}
+    plain = {r['id']: r for r in map(json.loads, open(os.path.join(RES, 'd1_claude_sonnet.jsonl')))}
+    return its, notes, plain
+
+
+def partner(its):
+    """For each item, another item's index from a different video (fixed by the seed): the source of its shuffled note."""
+    rng = np.random.default_rng(SEED); n = len(its)
+    for _ in range(1000):
+        p = rng.permutation(n)
+        if all(its[i]['video'] != its[int(p[i])]['video'] for i in range(n)):
+            return [int(x) for x in p]
+    raise RuntimeError('no derangement found')
+
+
+def with_note(note, it):
+    return f"Note from a helper: {note.strip()}\n" + S.question_text('d1', it)
+
+
+class VLM:
+    """Loading and answering as in e6a.py (VLM.enc / VLM.answer for kind 'mc')."""
+
+    def __init__(self, path):
+        import torch
+        from transformers import AutoProcessor, AutoModelForImageTextToText
+        self.torch = torch
+        self.model = AutoModelForImageTextToText.from_pretrained(path, device_map='cuda', dtype=torch.bfloat16).eval()
+        self.proc = AutoProcessor.from_pretrained(path)
+        tok = self.proc.tokenizer
+        self.ids = [tok.encode(w, add_special_tokens=False)[0] for w in ('A', 'B', 'C')]
+
+    def answer(self, video, text):
+        torch = self.torch
+        content = ([{'type': 'video'}] if video is not None else []) + [{'type': 'text', 'text': text}]
+        t = self.proc.apply_chat_template([{'role': 'user', 'content': content}], add_generation_prompt=True, tokenize=False)
+        kw = dict(text=[t], return_tensors='pt')
+        if video is not None:
+            kw['videos'] = [np.stack(video)]; kw['videos_kwargs'] = dict(do_sample_frames=False)
+        e = {k: v.to('cuda') for k, v in self.proc(**kw).items()}
+        with torch.no_grad():
+            lg = self.model(**e, logits_to_keep=1).logits[0, -1].float()
+        p = torch.softmax(lg[self.ids], 0)
+        return int(p.argmax()), float(p.max()), int(e['input_ids'].shape[1])
+
+
+def cmd_run(a):
+    import torch
+    its, notes, _ = load(); its = its[:a.n]; part = partner(its)
+    out = os.path.join(S.ddir('d1'), 'student_notes.json')
+    res = json.load(open(out)) if os.path.exists(out) else dict(rows={}, models={})
+    t0 = time.time()
+    for k, it in enumerate(its):   # frames first, so a download problem shows before the model is loaded
+        S.frames_d1(it)
+        if (k + 1) % 20 == 0:
+            print(f'frames {k + 1}/{len(its)} {time.time() - t0:.0f}s', flush=True)
+    for path in [a.student] + ([a.also] if a.also else []):
+        solo = path != a.student   # a second model answers alone only
+        m = VLM(path); t0 = time.time()
+        res['models'][path] = dict(transformers=__import__('transformers').__version__, torch=torch.__version__, gpu=torch.cuda.get_device_name(0))
+        for k, it in enumerate(its):
+            row = res['rows'].setdefault(it['id'], {})
+            vid = S.frames_d1(it); src = its[part[k]]
+            arms = {'none': (vid, S.question_text('d1', it))}
+            if not solo:
+                for short, key in LEVELS:
+                    arms[short] = (vid, with_note(notes[it['id']][key], it))
+                    arms[short + ':shuf'] = (vid, with_note(notes[src['id']][key], it))
+                    arms[short + ':novideo'] = (None, with_note(notes[it['id']][key], it))
+            for arm, (v, text) in arms.items():
+                name = arm if not solo else f'alone:{path}'
+                if name in row:
+                    continue
+                pred, conf, ntok = m.answer(v, text)
+                row[name] = dict(pred=pred, conf=round(conf, 4), tokens=ntok, correct=int(pred == it['label']))
+            if (k + 1) % 10 == 0:
+                json.dump(res, open(out, 'w'))
+                print(f'{path} {k + 1}/{len(its)} {time.time() - t0:.0f}s', flush=True)
+        res['models'][path]['peak_gb'] = round(torch.cuda.max_memory_allocated() / 2**30, 2)
+        json.dump(res, open(out, 'w'))
+        del m; torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
+    cmd_report(a)
+
+
+def boot(groups, x, y=None, n=10000):
+    """Mean of x (or of x - y) in %, with a 95% range from resampling groups (videos)."""
+    d = np.asarray(x, float) - (0 if y is None else np.asarray(y, float))
+    g = sorted(set(groups)); idx = {v: [i for i, q in enumerate(groups) if q == v] for v in g}
+    rng = np.random.default_rng(0); bs = []
+    for _ in range(n):
+        pick = [i for v in rng.choice(g, len(g)) for i in idx[v]]
+        bs.append(d[pick].mean())
+    return 100 * d.mean(), 100 * float(np.percentile(bs, 2.5)), 100 * float(np.percentile(bs, 97.5))
+
+
+def cmd_report(a):
+    its, notes, plain = load()
+    res = json.load(open(os.path.join(S.ddir('d1'), 'student_notes.json')))
+    its = [it for it in its if it['id'] in res['rows'] and 'none' in res['rows'][it['id']]]
+    good = {it['id'] for it in its if plain[it['id']]['correct'] and notes[it['id']]['correct']}
+    arms = [x for x in res['rows'][its[0]['id']]]
+    L = [f'# 3B with Sonnet\'s notes, Perception Test video ({len(its)} questions)\n',
+         f"Models and versions: {json.dumps(res['models'])}\n"]
+    for title, sub in (('All questions', its), (f'Questions Sonnet got right in both runs', [it for it in its if it['id'] in good]),
+                       ('The other questions', [it for it in its if it['id'] not in good])):
+        if not sub:
+            continue
+        g = [it['video'] for it in sub]; col = lambda arm: [res['rows'][it['id']][arm]['correct'] for it in sub]
+        L += [f'\n## {title} (n = {len(sub)})\n', '| arm | right % [95% range] | minus none | minus its shuffled note | fixed / broken vs none | prompt tokens |', '|---|---|---|---|---|---|']
+        base = col('none')
+        for arm in arms:
+            c = col(arm); m, lo, hi = boot(g, c)
+            dn = '' if arm == 'none' else '{:+.1f} [{:+.1f}, {:+.1f}]'.format(*boot(g, c, base))
+            sh = arm + ':shuf'
+            ds = '{:+.1f} [{:+.1f}, {:+.1f}]'.format(*boot(g, c, col(sh))) if sh in arms else ''
+            fb = '' if arm == 'none' else f"{sum(x and not y for x, y in zip(c, base))} / {sum(y and not x for x, y in zip(c, base))}"
+            tok = int(np.median([res['rows'][it['id']][arm]['tokens'] for it in sub]))
+            L.append(f'| {arm} | {m:.1f} [{lo:.1f}, {hi:.1f}] | {dn} | {ds} | {fb} | {tok} |')
+    L.append(f"\nSonnet on the same {len(its)}: plain answer {100 * np.mean([plain[it['id']]['correct'] for it in its]):.1f}%, "
+             f"the answer inside its note {100 * np.mean([notes[it['id']]['correct'] for it in its]):.1f}%.")
+    txt = '\n'.join(L); print(txt)
+    open(os.path.join(S.ddir('d1'), 'student_notes_report.md'), 'w').write(txt + '\n')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('cmd', choices=('run', 'report'))
+    ap.add_argument('--n', type=int, default=100); ap.add_argument('--student', default=STUDENT)
+    ap.add_argument('--also', default='', help='a second model that answers alone on the same questions, e.g. Qwen/Qwen2.5-VL-7B-Instruct')
+    a = ap.parse_args()
+    dict(run=cmd_run, report=cmd_report)[a.cmd](a)
