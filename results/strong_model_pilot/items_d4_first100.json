@@ -1,0 +1,1502 @@
+[
+{
+"id": "gqa_cot:2359591.jpg:30013",
+"group": "2359591.jpg",
+"kind": "open",
+"question": "What animal is eating the hay?",
+"label": "horse",
+"image": "2359591.jpg",
+"box": [
+205,
+153,
+326,
+218
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2417284.jpg:23985",
+"group": "2417284.jpg",
+"kind": "open",
+"question": "Who is looking at the sky?",
+"label": "man",
+"image": "2417284.jpg",
+"box": [
+105,
+368,
+138,
+440
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2338775.jpg:24399",
+"group": "2338775.jpg",
+"kind": "open",
+"question": "Who is sitting?",
+"label": "man",
+"image": "2338775.jpg",
+"box": [
+9,
+104,
+46,
+159
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2346340.jpg:23018",
+"group": "2346340.jpg",
+"kind": "open",
+"question": "What is the dessert that the person that is to the right of the can is holding?",
+"label": "cake",
+"image": "2346340.jpg",
+"box": [
+228,
+193,
+355,
+244
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2359910.jpg:25725",
+"group": "2359910.jpg",
+"kind": "open",
+"question": "What is the person to the right of the soccer ball wearing?",
+"label": "jeans",
+"image": "2359910.jpg",
+"box": [
+151,
+37,
+207,
+145
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:497919.jpg:15340",
+"group": "497919.jpg",
+"kind": "open",
+"question": "Who is walking with the purse?",
+"label": "woman",
+"image": "497919.jpg",
+"box": [
+20,
+44,
+126,
+341
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2335570.jpg:19242",
+"group": "2335570.jpg",
+"kind": "open",
+"question": "What's the policeman on?",
+"label": "bike",
+"image": "2335570.jpg",
+"box": [
+327,
+288,
+366,
+380
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2354641.jpg:40151",
+"group": "2354641.jpg",
+"kind": "open",
+"question": "What is the woman that is to the left of the bottle wearing?",
+"label": "eye glasses",
+"image": "2354641.jpg",
+"box": [
+230,
+92,
+272,
+99
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2321006.jpg:36918",
+"group": "2321006.jpg",
+"kind": "open",
+"question": "Who is on the bicycle on the left side?",
+"label": "cyclist",
+"image": "2321006.jpg",
+"box": [
+28,
+219,
+48,
+259
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2600.jpg:12489",
+"group": "2600.jpg",
+"kind": "open",
+"question": "What's in front of the van?",
+"label": "barn",
+"image": "2600.jpg",
+"box": [
+628,
+388,
+714,
+424
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2395047.jpg:23095",
+"group": "2395047.jpg",
+"kind": "open",
+"question": "What does the person that to the right of the backpack wear?",
+"label": "glasses",
+"image": "2395047.jpg",
+"box": [
+55,
+331,
+80,
+345
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2386180.jpg:8820",
+"group": "2386180.jpg",
+"kind": "open",
+"question": "How is the fruit to the right of the banana on the left of the picture called?",
+"label": "apple",
+"image": "2386180.jpg",
+"box": [
+119,
+259,
+162,
+298
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2342471.jpg:22774",
+"group": "2342471.jpg",
+"kind": "open",
+"question": "What is the person that is walking wearing?",
+"label": "belt",
+"image": "2342471.jpg",
+"box": [
+455,
+185,
+484,
+192
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2377093.jpg:11709",
+"group": "2377093.jpg",
+"kind": "open",
+"question": "What is on the table?",
+"label": "onion",
+"image": "2377093.jpg",
+"box": [
+168,
+240,
+213,
+273
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2395996.jpg:22869",
+"group": "2395996.jpg",
+"kind": "open",
+"question": "What is in the bowl that is in the top of the image?",
+"label": "sauce",
+"image": "2395996.jpg",
+"box": [
+393,
+115,
+457,
+136
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2376211.jpg:18539",
+"group": "2376211.jpg",
+"kind": "open",
+"question": "What is the woman to the left of the man wearing?",
+"label": "hat",
+"image": "2376211.jpg",
+"box": [
+55,
+23,
+73,
+33
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2315479.jpg:20716",
+"group": "2315479.jpg",
+"kind": "open",
+"question": "What's the dome on?",
+"label": "tower",
+"image": "2315479.jpg",
+"box": [
+277,
+329,
+316,
+396
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2320844.jpg:26998",
+"group": "2320844.jpg",
+"kind": "open",
+"question": "What does the man wear?",
+"label": "jacket",
+"image": "2320844.jpg",
+"box": [
+228,
+124,
+285,
+164
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2338627.jpg:30267",
+"group": "2338627.jpg",
+"kind": "open",
+"question": "What is the lady wearing?",
+"label": "pants",
+"image": "2338627.jpg",
+"box": [
+337,
+305,
+402,
+375
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2406845.jpg:19111",
+"group": "2406845.jpg",
+"kind": "open",
+"question": "What are the mountains covered by?",
+"label": "trees",
+"image": "2406845.jpg",
+"box": [
+57,
+49,
+60,
+52
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2384745.jpg:33585",
+"group": "2384745.jpg",
+"kind": "open",
+"question": "The person that is to the left of the chair is carrying what?",
+"label": "kite",
+"image": "2384745.jpg",
+"box": [
+0,
+189,
+33,
+221
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2367681.jpg:27114",
+"group": "2367681.jpg",
+"kind": "open",
+"question": "What kind of watercraft is carrying the people?",
+"label": "boat",
+"image": "2367681.jpg",
+"box": [
+330,
+167,
+400,
+177
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2396369.jpg:35772",
+"group": "2396369.jpg",
+"kind": "open",
+"question": "What is the device to the left of the man that is holding the tennis racket?",
+"label": "camera",
+"image": "2396369.jpg",
+"box": [
+60,
+185,
+86,
+208
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2330113.jpg:30196",
+"group": "2330113.jpg",
+"kind": "open",
+"question": "Who is holding the bag on the left of the picture?",
+"label": "woman",
+"image": "2330113.jpg",
+"box": [
+112,
+180,
+152,
+363
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2338151.jpg:14094",
+"group": "2338151.jpg",
+"kind": "open",
+"question": "What is on the appliance near the wall?",
+"label": "magnets",
+"image": "2338151.jpg",
+"box": [
+287,
+117,
+297,
+152
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2329002.jpg:37744",
+"group": "2329002.jpg",
+"kind": "open",
+"question": "What is wrapped around the utensil on the right?",
+"label": "napkin",
+"image": "2329002.jpg",
+"box": [
+226,
+138,
+252,
+178
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2400731.jpg:34163",
+"group": "2400731.jpg",
+"kind": "open",
+"question": "Who stands on top of the boat?",
+"label": "man",
+"image": "2400731.jpg",
+"box": [
+172,
+84,
+217,
+133
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2382501.jpg:40022",
+"group": "2382501.jpg",
+"kind": "open",
+"question": "What food is not rectangular?",
+"label": "fruit",
+"image": "2382501.jpg",
+"box": [
+25,
+266,
+93,
+332
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2336285.jpg:14526",
+"group": "2336285.jpg",
+"kind": "open",
+"question": "Who is sitting at the table made of wood?",
+"label": "girl",
+"image": "2336285.jpg",
+"box": [
+80,
+181,
+121,
+247
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2345730.jpg:455",
+"group": "2345730.jpg",
+"kind": "open",
+"question": "What is the child on?",
+"label": "sign",
+"image": "2345730.jpg",
+"box": [
+190,
+124,
+237,
+172
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:519.jpg:8963",
+"group": "519.jpg",
+"kind": "open",
+"question": "What is under the picture in this image?",
+"label": "shelf",
+"image": "519.jpg",
+"box": [
+245,
+181,
+431,
+196
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2360925.jpg:35155",
+"group": "2360925.jpg",
+"kind": "open",
+"question": "The person to the right of the person is sitting on what?",
+"label": "bike",
+"image": "2360925.jpg",
+"box": [
+342,
+266,
+363,
+294
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2350629.jpg:33252",
+"group": "2350629.jpg",
+"kind": "open",
+"question": "Who is wearing the name tag?",
+"label": "man",
+"image": "2350629.jpg",
+"box": [
+107,
+157,
+154,
+260
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2402611.jpg:10392",
+"group": "2402611.jpg",
+"kind": "open",
+"question": "Who is holding the bag on the left?",
+"label": "lady",
+"image": "2402611.jpg",
+"box": [
+55,
+197,
+82,
+260
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2392796.jpg:5206",
+"group": "2392796.jpg",
+"kind": "open",
+"question": "What is under the television?",
+"label": "cabinets",
+"image": "2392796.jpg",
+"box": [
+269,
+338,
+288,
+400
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2369538.jpg:12302",
+"group": "2369538.jpg",
+"kind": "open",
+"question": "What is the man to the left of the tennis racket hitting?",
+"label": "ball",
+"image": "2369538.jpg",
+"box": [
+239,
+161,
+251,
+175
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2318437.jpg:25496",
+"group": "2318437.jpg",
+"kind": "open",
+"question": "What is the person to the right of the man holding?",
+"label": "bat",
+"image": "2318437.jpg",
+"box": [
+264,
+61,
+327,
+144
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2367474.jpg:24538",
+"group": "2367474.jpg",
+"kind": "open",
+"question": "What do you think is located on top of the post?",
+"label": "lamp",
+"image": "2367474.jpg",
+"box": [
+84,
+196,
+106,
+246
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2378880.jpg:392",
+"group": "2378880.jpg",
+"kind": "open",
+"question": "What is in front of the sky?",
+"label": "clouds",
+"image": "2378880.jpg",
+"box": [
+429,
+214,
+499,
+303
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2366972.jpg:1777",
+"group": "2366972.jpg",
+"kind": "open",
+"question": "What type of sauce are the fries to the right of the plate covered in?",
+"label": "ketchup",
+"image": "2366972.jpg",
+"box": [
+321,
+103,
+338,
+129
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2413206.jpg:5259",
+"group": "2413206.jpg",
+"kind": "open",
+"question": "Which kind of vehicle is on the road?",
+"label": "car",
+"image": "2413206.jpg",
+"box": [
+153,
+126,
+205,
+162
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2388732.jpg:17764",
+"group": "2388732.jpg",
+"kind": "open",
+"question": "What is located on top of the clear container that is to the right of the spoon?",
+"label": "dough",
+"image": "2388732.jpg",
+"box": [
+129,
+438,
+147,
+464
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2361824.jpg:33341",
+"group": "2361824.jpg",
+"kind": "open",
+"question": "What does the guy wear?",
+"label": "shirt",
+"image": "2361824.jpg",
+"box": [
+260,
+235,
+303,
+276
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2385000.jpg:14198",
+"group": "2385000.jpg",
+"kind": "open",
+"question": "What fruits are to the right of the lettuce?",
+"label": "apples",
+"image": "2385000.jpg",
+"box": [
+272,
+127,
+335,
+187
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:713743.jpg:2728",
+"group": "713743.jpg",
+"kind": "open",
+"question": "What is on the wall?",
+"label": "poster",
+"image": "713743.jpg",
+"box": [
+651,
+179,
+790,
+319
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2374159.jpg:38059",
+"group": "2374159.jpg",
+"kind": "open",
+"question": "What is covered by the snow?",
+"label": "tree",
+"image": "2374159.jpg",
+"box": [
+469,
+102,
+498,
+264
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2332745.jpg:2900",
+"group": "2332745.jpg",
+"kind": "open",
+"question": "What animal is sitting on the step?",
+"label": "dog",
+"image": "2332745.jpg",
+"box": [
+0,
+74,
+49,
+125
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2334743.jpg:7607",
+"group": "2334743.jpg",
+"kind": "open",
+"question": "What is the train on?",
+"label": "train tracks",
+"image": "2334743.jpg",
+"box": [
+311,
+272,
+391,
+332
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2361250.jpg:2997",
+"group": "2361250.jpg",
+"kind": "open",
+"question": "Who is wearing a helmet?",
+"label": "man",
+"image": "2361250.jpg",
+"box": [
+190,
+150,
+213,
+176
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:1592471.jpg:35388",
+"group": "1592471.jpg",
+"kind": "open",
+"question": "What is on the tree?",
+"label": "sign",
+"image": "1592471.jpg",
+"box": [
+422,
+507,
+480,
+557
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2417875.jpg:24586",
+"group": "2417875.jpg",
+"kind": "open",
+"question": "What is the name of the animal to the left of the bird on the book?",
+"label": "panda",
+"image": "2417875.jpg",
+"box": [
+65,
+341,
+91,
+368
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2348722.jpg:11133",
+"group": "2348722.jpg",
+"kind": "open",
+"question": "Who is wearing trousers?",
+"label": "batter",
+"image": "2348722.jpg",
+"box": [
+224,
+148,
+273,
+237
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2328661.jpg:22626",
+"group": "2328661.jpg",
+"kind": "open",
+"question": "The shrubs are in front of what?",
+"label": "pine tree",
+"image": "2328661.jpg",
+"box": [
+311,
+15,
+367,
+106
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2375671.jpg:2642",
+"group": "2375671.jpg",
+"kind": "open",
+"question": "What toy is to the left of the laptop?",
+"label": "stuffed animal",
+"image": "2375671.jpg",
+"box": [
+31,
+149,
+171,
+198
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2385053.jpg:16398",
+"group": "2385053.jpg",
+"kind": "open",
+"question": "What is in front of the chair on the right?",
+"label": "shoe",
+"image": "2385053.jpg",
+"box": [
+321,
+346,
+340,
+372
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:4157.jpg:9414",
+"group": "4157.jpg",
+"kind": "open",
+"question": "What kind of animal is to the right of the ladder?",
+"label": "chickens",
+"image": "4157.jpg",
+"box": [
+216,
+287,
+285,
+351
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2417470.jpg:16531",
+"group": "2417470.jpg",
+"kind": "open",
+"question": "What device is hanging on the wall that is presented in this picture?",
+"label": "computer monitor",
+"image": "2417470.jpg",
+"box": [
+251,
+162,
+279,
+314
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2360065.jpg:12360",
+"group": "2360065.jpg",
+"kind": "open",
+"question": "What is the clock on?",
+"label": "wall",
+"image": "2360065.jpg",
+"box": [
+110,
+27,
+327,
+63
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:713376.jpg:33677",
+"group": "713376.jpg",
+"kind": "open",
+"question": "What is the man wearing?",
+"label": "shirt",
+"image": "713376.jpg",
+"box": [
+275,
+414,
+312,
+456
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:71.jpg:5868",
+"group": "71.jpg",
+"kind": "open",
+"question": "What is sitting on the desk?",
+"label": "bowl",
+"image": "71.jpg",
+"box": [
+302,
+277,
+339,
+299
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2353629.jpg:27357",
+"group": "2353629.jpg",
+"kind": "open",
+"question": "Who is in the cockpit?",
+"label": "pilot",
+"image": "2353629.jpg",
+"box": [
+280,
+155,
+301,
+181
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2340408.jpg:39891",
+"group": "2340408.jpg",
+"kind": "open",
+"question": "What is the person holding?",
+"label": "pole",
+"image": "2340408.jpg",
+"box": [
+153,
+212,
+191,
+223
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2401377.jpg:8950",
+"group": "2401377.jpg",
+"kind": "open",
+"question": "What is that cat sitting on?",
+"label": "laptop",
+"image": "2401377.jpg",
+"box": [
+252,
+140,
+377,
+181
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2341863.jpg:20451",
+"group": "2341863.jpg",
+"kind": "open",
+"question": "What device is to the left of the keyboard?",
+"label": "screen",
+"image": "2341863.jpg",
+"box": [
+12,
+244,
+82,
+316
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:1999.jpg:30600",
+"group": "1999.jpg",
+"kind": "open",
+"question": "What is on the drawer?",
+"label": "paper",
+"image": "1999.jpg",
+"box": [
+362,
+381,
+518,
+456
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2396790.jpg:40134",
+"group": "2396790.jpg",
+"kind": "open",
+"question": "What does the bottle contain?",
+"label": "beer",
+"image": "2396790.jpg",
+"box": [
+152,
+338,
+193,
+413
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2417375.jpg:21137",
+"group": "2417375.jpg",
+"kind": "open",
+"question": "What does the person that to the left of the boy ride?",
+"label": "bike",
+"image": "2417375.jpg",
+"box": [
+12,
+181,
+64,
+251
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:1592334.jpg:31827",
+"group": "1592334.jpg",
+"kind": "open",
+"question": "Who is wearing a jacket?",
+"label": "man",
+"image": "1592334.jpg",
+"box": [
+71,
+222,
+161,
+452
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2329529.jpg:18018",
+"group": "2329529.jpg",
+"kind": "open",
+"question": "What is the toy to the left of the bear on the shelf called?",
+"label": "teddy bear",
+"image": "2329529.jpg",
+"box": [
+279,
+0,
+304,
+30
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2382488.jpg:23268",
+"group": "2382488.jpg",
+"kind": "open",
+"question": "What kind of food is not melted?",
+"label": "meat",
+"image": "2382488.jpg",
+"box": [
+153,
+134,
+214,
+204
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2354943.jpg:34883",
+"group": "2354943.jpg",
+"kind": "open",
+"question": "Which kind of animal is standing by the wall?",
+"label": "zebra",
+"image": "2354943.jpg",
+"box": [
+64,
+217,
+120,
+296
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2361510.jpg:8675",
+"group": "2361510.jpg",
+"kind": "open",
+"question": "What is under the table?",
+"label": "sandal",
+"image": "2361510.jpg",
+"box": [
+388,
+103,
+448,
+129
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2352508.jpg:22937",
+"group": "2352508.jpg",
+"kind": "open",
+"question": "Who is wearing trousers?",
+"label": "girl",
+"image": "2352508.jpg",
+"box": [
+157,
+66,
+179,
+132
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2370959.jpg:33446",
+"group": "2370959.jpg",
+"kind": "open",
+"question": "Who is riding the bicycle?",
+"label": "woman",
+"image": "2370959.jpg",
+"box": [
+351,
+207,
+364,
+238
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2402164.jpg:24392",
+"group": "2402164.jpg",
+"kind": "open",
+"question": "Who in the image is walking?",
+"label": "woman",
+"image": "2402164.jpg",
+"box": [
+270,
+146,
+296,
+225
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2373143.jpg:25594",
+"group": "2373143.jpg",
+"kind": "open",
+"question": "What animal is to the right of the bench?",
+"label": "duck",
+"image": "2373143.jpg",
+"box": [
+424,
+196,
+459,
+250
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2368959.jpg:11180",
+"group": "2368959.jpg",
+"kind": "open",
+"question": "What does the man that to the right of the woman hold?",
+"label": "camera",
+"image": "2368959.jpg",
+"box": [
+276,
+154,
+305,
+166
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2326782.jpg:32266",
+"group": "2326782.jpg",
+"kind": "open",
+"question": "What is hanging from the ceiling?",
+"label": "chandelier",
+"image": "2326782.jpg",
+"box": [
+196,
+95,
+233,
+145
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2337245.jpg:34401",
+"group": "2337245.jpg",
+"kind": "open",
+"question": "What do you think is standing on the ground?",
+"label": "cone",
+"image": "2337245.jpg",
+"box": [
+463,
+278,
+477,
+303
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2377580.jpg:41158",
+"group": "2377580.jpg",
+"kind": "open",
+"question": "What is in front of the toy?",
+"label": "door",
+"image": "2377580.jpg",
+"box": [
+373,
+164,
+420,
+240
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2359768.jpg:2639",
+"group": "2359768.jpg",
+"kind": "open",
+"question": "What is the man in front of?",
+"label": "pole",
+"image": "2359768.jpg",
+"box": [
+339,
+0,
+356,
+171
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2360743.jpg:23896",
+"group": "2360743.jpg",
+"kind": "open",
+"question": "Which kind of food is to the right of the flag?",
+"label": "mexican food",
+"image": "2360743.jpg",
+"box": [
+283,
+96,
+332,
+214
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2328556.jpg:27524",
+"group": "2328556.jpg",
+"kind": "open",
+"question": "What's on the apartment?",
+"label": "sign",
+"image": "2328556.jpg",
+"box": [
+330,
+179,
+375,
+237
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2392456.jpg:17302",
+"group": "2392456.jpg",
+"kind": "open",
+"question": "What is on the island?",
+"label": "trees",
+"image": "2392456.jpg",
+"box": [
+63,
+248,
+129,
+303
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:107941.jpg:740",
+"group": "107941.jpg",
+"kind": "open",
+"question": "What type of device is he holding?",
+"label": "cell phone",
+"image": "107941.jpg",
+"box": [
+247,
+86,
+270,
+117
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2414530.jpg:8851",
+"group": "2414530.jpg",
+"kind": "open",
+"question": "What type of furniture is the bottle on?",
+"label": "table",
+"image": "2414530.jpg",
+"box": [
+262,
+127,
+328,
+174
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2399776.jpg:23348",
+"group": "2399776.jpg",
+"kind": "open",
+"question": "What is on the small canoe?",
+"label": "flag",
+"image": "2399776.jpg",
+"box": [
+126,
+49,
+150,
+104
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2351991.jpg:30395",
+"group": "2351991.jpg",
+"kind": "open",
+"question": "What is the name of the animal that the dog to the left of the man watches?",
+"label": "sheep",
+"image": "2351991.jpg",
+"box": [
+305,
+109,
+399,
+190
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2412842.jpg:4105",
+"group": "2412842.jpg",
+"kind": "open",
+"question": "What is under the donut the sugar is on?",
+"label": "tray",
+"image": "2412842.jpg",
+"box": [
+57,
+20,
+104,
+185
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2412970.jpg:15787",
+"group": "2412970.jpg",
+"kind": "open",
+"question": "What is in the plate?",
+"label": "pancakes",
+"image": "2412970.jpg",
+"box": [
+71,
+204,
+122,
+231
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2331854.jpg:28586",
+"group": "2331854.jpg",
+"kind": "open",
+"question": "What is on the water?",
+"label": "surfboard",
+"image": "2331854.jpg",
+"box": [
+73,
+164,
+241,
+197
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2361893.jpg:27910",
+"group": "2361893.jpg",
+"kind": "open",
+"question": "What kind of animal is the fence in front of?",
+"label": "cow",
+"image": "2361893.jpg",
+"box": [
+46,
+268,
+56,
+279
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2400232.jpg:34688",
+"group": "2400232.jpg",
+"kind": "open",
+"question": "Where are the people?",
+"label": "beach",
+"image": "2400232.jpg",
+"box": [
+61,
+289,
+93,
+317
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2382796.jpg:9977",
+"group": "2382796.jpg",
+"kind": "open",
+"question": "Who lies on the ground?",
+"label": "man",
+"image": "2382796.jpg",
+"box": [
+283,
+120,
+397,
+159
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2392778.jpg:9947",
+"group": "2392778.jpg",
+"kind": "open",
+"question": "What is that woman wearing?",
+"label": "shoe",
+"image": "2392778.jpg",
+"box": [
+282,
+298,
+336,
+321
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2382949.jpg:26589",
+"group": "2382949.jpg",
+"kind": "open",
+"question": "What type of appliance is on top of the countertop?",
+"label": "microwave",
+"image": "2382949.jpg",
+"box": [
+206,
+153,
+244,
+175
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:713232.jpg:25347",
+"group": "713232.jpg",
+"kind": "open",
+"question": "What is the man to the left of the backpack wearing?",
+"label": "hat",
+"image": "713232.jpg",
+"box": [
+343,
+52,
+386,
+87
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2402523.jpg:792",
+"group": "2402523.jpg",
+"kind": "open",
+"question": "What is the character wearing?",
+"label": "shorts",
+"image": "2402523.jpg",
+"box": [
+274,
+5,
+311,
+33
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2324641.jpg:27045",
+"group": "2324641.jpg",
+"kind": "open",
+"question": "What is that man serving?",
+"label": "tennis ball",
+"image": "2324641.jpg",
+"box": [
+46,
+272,
+57,
+277
+],
+"part": "score"
+},
+{
+"id": "gqa_cot:2340674.jpg:13688",
+"group": "2340674.jpg",
+"kind": "open",
+"question": "What kind of device is to the left of the instrument that the girl is to the right of?",
+"label": "camera",
+"image": "2340674.jpg",
+"box": [
+102,
+242,
+124,
+305
+],
+"part": "score"
+}
+]

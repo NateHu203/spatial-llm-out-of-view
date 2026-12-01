@@ -1,5 +1,19 @@
 {
- "d1/haiku": {
+ "d1/api_qwen_qwen3_vl_8b_instruct": {
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "acc": 54.0,
+  "ci": [
+   44.0,
+   64.0
+  ],
+  "n": 100,
+  "no_answer": 0,
+  "sec": 1.6,
+  "think": 0,
+  "chance": 33.3,
+  "loose": null
+ },
+ "d1/claude_haiku": {
   "model": "claude-haiku-5-5",
   "acc": 55.0,
   "ci": [
@@ -13,12 +27,12 @@
   "chance": 33.3,
   "loose": null
  },
- "d1/sonnet": {
+ "d1/claude_sonnet": {
   "model": "claude-sonnet-5-5",
   "acc": 74.0,
   "ci": [
-   64.0,
-   82.0
+   65.0,
+   83.0
   ],
   "n": 100,
   "no_answer": 0,
@@ -27,7 +41,21 @@
   "chance": 33.3,
   "loose": null
  },
- "d2/haiku": {
+ "d2/api_qwen_qwen3_vl_8b_instruct": {
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "acc": 90.0,
+  "ci": [
+   84.0,
+   95.0
+  ],
+  "n": 100,
+  "no_answer": 0,
+  "sec": 0.8,
+  "think": 0,
+  "chance": 50.0,
+  "loose": null
+ },
+ "d2/claude_haiku": {
   "model": "claude-haiku-5-5",
   "acc": 60.0,
   "ci": [
@@ -41,21 +69,35 @@
   "chance": 50.0,
   "loose": null
  },
- "d2/sonnet": {
+ "d2/claude_sonnet": {
   "model": "claude-sonnet-5-5",
-  "acc": 80.0,
+  "acc": 88.0,
   "ci": [
-   60.0,
-   95.0
+   81.0,
+   94.0
   ],
-  "n": 20,
+  "n": 100,
   "no_answer": 0,
-  "sec": 3.2,
-  "think": 6,
+  "sec": 3.1,
+  "think": 4,
   "chance": 50.0,
   "loose": null
  },
- "d3/haiku": {
+ "d3/api_qwen_qwen3_vl_8b_instruct": {
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "acc": 69.0,
+  "ci": [
+   60.0,
+   78.0
+  ],
+  "n": 100,
+  "no_answer": 0,
+  "sec": 0.8,
+  "think": 0,
+  "chance": null,
+  "loose": null
+ },
+ "d3/claude_haiku": {
   "model": "claude-haiku-5-5",
   "acc": 75.0,
   "ci": [
@@ -69,21 +111,35 @@
   "chance": null,
   "loose": null
  },
- "d3/sonnet": {
+ "d3/claude_sonnet": {
   "model": "claude-sonnet-5-5",
-  "acc": 80.0,
+  "acc": 78.0,
   "ci": [
-   60.0,
-   95.0
+   70.0,
+   86.0
   ],
-  "n": 20,
+  "n": 100,
   "no_answer": 0,
-  "sec": 2.8,
-  "think": 18,
+  "sec": 2.6,
+  "think": 10,
   "chance": null,
   "loose": null
  },
- "d4/haiku": {
+ "d4/api_qwen_qwen3_vl_8b_instruct": {
+  "model": "qwen/qwen3-vl-8b-instruct",
+  "acc": 48.0,
+  "ci": [
+   39.0,
+   58.0
+  ],
+  "n": 100,
+  "no_answer": 0,
+  "sec": 0.8,
+  "think": 0,
+  "chance": null,
+  "loose": 48.0
+ },
+ "d4/claude_haiku": {
   "model": "claude-haiku-5-5",
   "acc": 20.0,
   "ci": [
@@ -97,18 +153,18 @@
   "chance": null,
   "loose": 25.0
  },
- "d4/sonnet": {
+ "d4/claude_sonnet": {
   "model": "claude-sonnet-5-5",
-  "acc": 20.0,
+  "acc": 34.0,
   "ci": [
-   5.0,
-   40.0
+   25.0,
+   43.0
   ],
-  "n": 20,
+  "n": 100,
   "no_answer": 0,
-  "sec": 3.1,
-  "think": 15,
+  "sec": 2.7,
+  "think": 9,
   "chance": null,
-  "loose": 40.0
+  "loose": 47.0
  }
 }

@@ -1,42 +1,46 @@
 # Pilot: can a strong model answer these questions by itself? (2026-11-30, video extended 2026-12-01)
 
 **Why.** We want to use a strong model to find out what the 3B model is missing. That only makes sense on questions
-the strong model gets right itself. This is a small first look: 20 questions per set, two Claude models; video was then extended to 100 questions for
-Sonnet. Every run is listed in `RUNS.md`.
+the strong model gets right itself. First a 20-question look per set with two Claude models (11-30); then 100 questions per set for Sonnet, with a
+hosted Qwen3-VL-8B on the same questions for a paired comparison (12-01). Every run is listed in `RUNS.md`.
 
 **Setup.** Claude Haiku 5.5 and Claude Sonnet 5.5, asked through `claude -p` on a subscription account
 (`src/api_twin_eval.py: ask_claude_cli`): our own one-line system prompt, no tools, images sent inline, the model's
 default thinking left on. Each model sees what the 3B saw in E6a: the same question wording, 16 video frames (long side
 448) or the picture at E6a's size limit. Nothing is trained.
 
-| Question set | Haiku 5.5 | Sonnet 5.5 | 3B alone (E6a/E6d, 400 questions) | 7B alone (400) | Guessing |
-|---|---|---|---|---|---|
-| Twin test, eval9, first 10 pairs (22 questions) | 13.6 [0, 25] | 18.2 [0, 33] | 4.9 (695 questions) | not run | 25 |
-| Video, Perception Test (Haiku 20, Sonnet 100) | 55 [35, 75] | **74 [64, 82]** | 43.0 | 42.5 | 33 |
-| Photo, VSR (20) | 60 [40, 80] | 80 [60, 95] | 86.5 | 89.8 | 50 |
-| Chart, ChartQA (20) | 75 [55, 95] | 80 [60, 95] | 74.2 | 79.8 | – |
-| Small detail, Visual CoT GQA (20), exact match | 20 [5, 40] | 20 [5, 40] | 41.0 | 41.8 | – |
-| same, reference words contained in the reply | 25 | 40 | – | – | – |
+| Question set | Sonnet 5.5 | Qwen3-VL-8B, same questions | Sonnet minus 8B (paired) | 3B alone (E6a/E6d, 400 other-sample questions) | 7B alone (400) | Guessing |
+|---|---|---|---|---|---|---|
+| Video, Perception Test (100) | **74 [64, 82]** | 54 [44, 64] | **+20 [+8, +31]** | 43.0 | 42.5 | 33 |
+| Photo, VSR (100) | 88 [81, 94] | 90 [84, 95] | -2 [-9, +5] | 86.5 | 89.8 | 50 |
+| Chart, ChartQA (100) | 78 [70, 86] | 69 [60, 78] | +9 [0, +18] | 74.2 | 79.8 | – |
+| Small detail, Visual CoT GQA (100), exact match | 34 [25, 43] | 48 [39, 58] | -14 [-23, -4] | 41.0 | 41.8 | – |
+| same, reference words contained in the reply | 47 | 48 | -1 [-10, +8] | – | – | – |
+| Twin test, eval9, first 40 pairs (82 questions) | 15.9 [8.6, 22.9] | not run | | 4.9 (695 questions) | not run | 25 |
 
-Ranges are 95% from resampling questions (pairs for the twin test).
+Ranges are 95% from resampling questions (pairs for the twin test). Haiku 5.5 was run on the first 20 questions of
+each set only (video 55, photo 60, chart 75, small detail 20; twin test 13.6 on 22 questions).
 
-**Reading (20 questions per cell; treat as a first look, not a result).**
-- Real video is the one set where a Claude model is clearly ahead of both Qwen models: Sonnet 74% on 100 questions
-  (80% on the first 20) against 43%. So Sonnet can serve as the reference model there.
-- On the twin test both Claude models are at or below guessing, like the other large models we tested
-  (`results/api_larger_models/`). No strong reference exists for it; the exact tracks already play that role.
-- On photos and charts Sonnet is level with the 7B, not above it. There is little a stronger model could teach here.
-- Small details: the score is low mostly because of the scoring. The references are single GQA words ("man",
-  "belt"); a true longer reply ("the man on the rooftop") fails exact match, and several references are one of many
-  valid answers ("What is the lady wearing?" → "pants"). The 3B scores higher because it tends to reply with one
-  common word. This set does not measure what we need.
+**Reading.**
+- **Real video is the one set where the strong model is clearly ahead.** Sonnet 74% against 54% for the 8B on the
+  same 100 questions (+20 [+8, +31]) and about 43% for the 3B and 7B. Sonnet can serve as the reference model there.
+- **Photos: a tie near the top of what the set allows.** Sonnet 88, the 8B 90, the 7B 89.8, the 3B 86.5. The first
+  20-question look (Sonnet 80) was noise. Sonnet has no yes/no bias (it says Yes on 51%; right on 90% of the true
+  statements and 86% of the false ones). Of its 12 errors, 5 are also errors of the 8B, and several references are
+  debatable (a pizza held beside a dog's face counted as "above the dog").
+- **Charts:** Sonnet 78, level with the 7B (79.8) and 9 points above the 8B, with a range that touches 0.
+- **Small details: the exact-match score measures answer style.** The references are single GQA words. Sonnet's longer
+  true replies fail exact match (34); counting a reply that contains the reference words, Sonnet and the 8B are level
+  (47 and 48). The 8B's exact and word-match scores are the same because it replies with single words.
+- **Twin test:** Sonnet 15.9% on 82 questions, below guessing, like the other large models on the same 40 pairs
+  (Qwen2.5-VL-72B 1.2, Qwen3-VL-235B 8.5, GPT-6.2 Sol 34.1; `results/api_larger_models/`).
 
 **Limits.**
-- 20 questions per set (22 for the twin test), except Sonnet on video (100). The 20-question ranges are 35 to 40
-  points wide.
-- The 3B and 7B numbers are from the 400-question runs, not from these same 20 questions, so the columns are not a
-  paired comparison. The 20 are the first 20 scoring items produced by E6a's selection code and seed, copied into
-  `src/strong_pilot.py`; they were not checked against the item files of the original E6a run.
+- 100 questions per set for Sonnet and the 8B (82 for the twin test): ranges are still 15 to 20 points wide.
+- The 3B and 7B numbers are from the 400-question runs, not from these same 100 questions, so those two columns are
+  not a paired comparison. The 100 are the first 100 scoring items produced by E6a's selection code and seed, copied
+  into `src/strong_pilot.py`; they were not checked against the item files of the original E6a run.
+- The 8B is a hosted Qwen3-VL-8B (OpenRouter), not a model of ours; video goes in as 16 separate images.
 - Thinking was on (twin test: about 750 thinking tokens per question; video: about 330 for Sonnet, 560 for Haiku).
 - For open answers the instruction "Reply with only the final answer, nothing else." was added after a first run in
   which the model wrote out its working; the chart and small-detail numbers are from the second run. Bold option
@@ -79,7 +83,9 @@ questions; ranges from resampling videos.
 |---|---|---|
 | frames + question | 54.0 [44.6, 63.6] | |
 | frames + `observations` note | 63.0 | +9.0 [-1.0, +19.2] |
+| frames + `observations` note of another video | 56.0 | +2.0 [-6.0, +10.0] |
 | frames + `timeline` note | 69.0 | **+15.0 [+6.0, +24.2]** |
+| frames + `timeline` note of another video | 50.0 | -4.0 [-13.7, +5.9] |
 | frames + `fact` note | 68.0 | **+14.0 [+4.0, +24.0]** |
 | frames + `fact` note of another video | 52.0 | -2.0 [-10.0, +5.9] |
 | `fact` note, no frames | 68.0 | +14.0 [+3.0, +25.3] |
@@ -88,9 +94,9 @@ questions; ranges from resampling videos.
 
 - `fact` passes both parts of the rule fixed before the run (above the question alone, and above its shuffled note:
   +16.0 [+5.1, +27.0]).
-- `timeline` is as good as `fact` although it does not state the conclusion. Its shuffled control was not finished
-  (the API credit ran out after 14 of 100), so by the rule it is not yet established. `observations` is not: its range
-  includes 0.
+- `timeline` passes both parts too (over its shuffled note: +19.0 [+7.1, +30.4]) and is as good as `fact`, although
+  it does not state the conclusion. `observations` does not pass: +9.0 [-1.0, +19.2] over the question alone and
+  +7.0 [-3.0, +17.0] over its shuffled note. So the lowest level that helps the 8B is the timeline.
 - **The 8B mostly reads the note; the frames add little.** With the `fact` note it scores 68.0 with the frames and
   68.0 without them; with the `timeline` note 69.0 and at least 65.0.
 - A wrong note hurts: on the 35 questions where Sonnet was not right in both runs, `fact` takes the 8B from 40.0% to
@@ -104,8 +110,8 @@ with room for 220 tokens and the final letter was read; 24 still end without an 
 more" above). Among the replies that do give an answer, the no-frame scores are 68.7 (`fact`), 72.2 (`timeline`) and
 64.4 (`observations`). The arms with frames were not affected: all 500 of their replies were read.
 
-Limits: one model, one run, 100 questions; not the 3B; `timeline:shuf` and `obs:shuf` missing; the no-frame arms mix
-two reply lengths; cost $0.28 of API credit. Files: `d1_student_api_qwen3_vl_8b.json` (every answer),
+Limits: one model, one run, 100 questions; not the 3B; the no-frame arms mix two reply lengths; $0.37 of API credit
+for this table (the two remaining shuffled controls were added after more credit was bought). Files: `d1_student_api_qwen3_vl_8b.json` (every answer),
 `..._report.md` (all three tables).
 
 ## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
@@ -143,7 +149,7 @@ notes without the frames, another video's notes). It is worth running only if a 
 
 **Files.** `<set>_claude_<model>.jsonl`: one row per question with the reply, the parsed answer, time and tokens.
 `d1_notes_sonnet.jsonl`: the three-level notes with the full reply.
-`items_<set>_first20.json` (`items_d1_first100.json` for video): the questions. `twin_claude_<model>_summary.json`, `pilot_summary.json`: the tables.
+`<set>_api_qwen3_vl_8b.jsonl`: the hosted 8B on the same questions. `items_<set>_first100.json`: the questions. `twin_claude_<model>_summary.json`, `pilot_summary.json`: the tables.
 
 **Run again** (from `src/`; needs numpy, pillow, requests, pyarrow, av; downloads about 125 MB of question files and
 reads about 0.5 GB out of the two large remote archives):

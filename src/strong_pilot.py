@@ -17,6 +17,7 @@ Technical:
 Commands (from src/):
   python strong_pilot.py prepare --n 20            # items + media for the first 20 scoring items of each domain
   python strong_pilot.py run --model sonnet --n 20 [--domains d1,d2,d3,d4] [--workers 4]
+  python strong_pilot.py run --backend openai --model qwen/qwen3-vl-8b-instruct --n 100   # a hosted model on the same items
   python strong_pilot.py notes --model sonnet --n 100                  # video: three levels of note + answer
   python strong_pilot.py report
 Needs: numpy, pillow, requests, pyarrow, av. Outputs: <work>/pilot/.
@@ -335,12 +336,40 @@ def cmd_prepare(a):
         print(f'{d}: {len(its)} items ready ({NAMES[d]}); read from the remote archives so far: {mb:.0f} MB', flush=True)
 
 
+def ask_hosted(a, imgs, q):
+    """One question to an OpenAI-compatible endpoint (--backend openai): images inline, room for 64 tokens so a short
+    lead-in before the answer is not cut off."""
+    import urllib.error, urllib.request
+    key = os.environ.get(a.key_env) or sys.exit(f'set {a.key_env} first')
+    content = [{'type': 'image_url', 'image_url': {'url': f'data:{mt};base64,{b}'}} for mt, b in imgs] + [{'type': 'text', 'text': q}]
+    body = dict(model=a.model, max_tokens=64, temperature=0, messages=[{'role': 'user', 'content': content}])
+    req = urllib.request.Request(a.base_url.rstrip('/') + '/chat/completions', data=json.dumps(body).encode(),
+                                 headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
+    for attempt in range(6):
+        try:
+            t0 = time.time()
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                r = json.load(resp)
+            u = r.get('usage') or {}
+            return r['choices'][0]['message'].get('content') or '', dict(served_model=r.get('model'), sec=round(time.time() - t0, 1),
+                                                                         tok_in=u.get('prompt_tokens'), tok_out=u.get('completion_tokens'), tok_think=0)
+        except urllib.error.HTTPError as e:
+            if e.code not in (408, 409, 429) and e.code < 500 or attempt == 5:
+                raise RuntimeError(f'HTTP {e.code}: {e.read()[:300]!r}')
+        except (OSError, KeyError, ValueError):
+            if attempt == 5:
+                raise RuntimeError('no usable reply')
+        time.sleep(min(60, 2 ** attempt))
+
+
 def cmd_run(a):
     from api_twin_eval import ask_claude_cli
+    hosted = a.backend == 'openai'
+    stem = ('api_' + re.sub(r'[^A-Za-z0-9]+', '_', a.model)) if hosted else f'claude_{a.model}'
     lock = threading.Lock()
     for d in a.domains.split(','):
         its = load_items(d, a.n)
-        out = os.path.join(ddir(d), f'claude_{a.model}.jsonl')
+        out = os.path.join(ddir(d), stem + '.jsonl')
         done = {json.loads(l)['id'] for l in open(out)} if os.path.exists(out) else set()
         todo = [it for it in its if it['id'] not in done]
         print(f'{d}: {len(its)} items, {len(done)} done, {len(todo)} to do -> {out}', flush=True)
@@ -351,7 +380,7 @@ def cmd_run(a):
             if it['kind'] == 'open':   # added after the first pilot run: without it the model wrote out its working
                 q += ' Reply with only the final answer, nothing else.'
             try:
-                text, info = ask_claude_cli(a.model, imgs, q)
+                text, info = ask_hosted(a, imgs, q) if hosted else ask_claude_cli(a.model, imgs, q)
             except (RuntimeError, OSError) as e:
                 print(f'  failed {it["id"]}: {str(e)[:160]}', flush=True); return
             pred = parse(it, text)
@@ -424,7 +453,7 @@ def cmd_report(a):
     print('\n| domain | model | right % [95% range] | n | no answer | s per question | thinking tokens per question |\n|---|---|---|---|---|---|---|')
     for d in ('d1', 'd2', 'd3', 'd4'):
         for f in sorted(os.listdir(ddir(d))):
-            if not (f.startswith('claude_') and f.endswith('.jsonl')):
+            if not (f.startswith(('claude_', 'api_')) and f.endswith('.jsonl')):
                 continue
             rows = [json.loads(l) for l in open(os.path.join(ddir(d), f))]
             by_id = {it['id']: it for it in json.load(open(os.path.join(ddir(d), f'items_{d}.json')))}
@@ -438,7 +467,7 @@ def cmd_report(a):
                      ci=[round(100 * float(np.percentile(bs, q)), 1) for q in (2.5, 97.5)], n=len(c), no_answer=int(sum(r['no_answer'] for r in rows)),
                      sec=round(float(np.mean([r['sec'] for r in rows])), 1), think=round(float(np.mean([r.get('tok_think') or 0 for r in rows]))),
                      chance=CHANCE[d], loose=round(100 * float(np.mean([r['loose'] for r in rows])), 1) if d == 'd4' else None)
-            res[f'{d}/{f[7:-6]}'] = s
+            res[f'{d}/{f[:-6]}'] = s
             print(f"| {NAMES[d]} | {s['model']} | {s['acc']} [{s['ci'][0]}, {s['ci'][1]}] | {s['n']} | {s['no_answer']} | {s['sec']} | {s['think']} |"
                   + (f"  (word-match: {s['loose']})" if d == 'd4' else ''))
     json.dump(res, open(os.path.join(OUT, 'pilot_summary.json'), 'w'), indent=1)
@@ -448,6 +477,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=('prepare', 'run', 'notes', 'report'))
     ap.add_argument('--n', type=int, default=20, help='first n scoring items of each domain')
+    ap.add_argument('--backend', choices=('claude_cli', 'openai'), default='claude_cli')
+    ap.add_argument('--base_url', default='https://openrouter.ai/api/v1'); ap.add_argument('--key_env', default='OPENROUTER_API_KEY')
     ap.add_argument('--domains', default='d1,d2,d3,d4'); ap.add_argument('--model', default='sonnet'); ap.add_argument('--workers', type=int, default=4)
     a = ap.parse_args()
     dict(prepare=cmd_prepare, run=cmd_run, notes=cmd_notes, report=cmd_report)[a.cmd](a)
