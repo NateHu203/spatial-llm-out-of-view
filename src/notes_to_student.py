@@ -83,6 +83,20 @@ class VLM:
         p = torch.softmax(lg[self.ids], 0)
         return int(p.argmax()), float(p.max()), int(e['input_ids'].shape[1])
 
+    def write(self, video, text, max_new=64):
+        """Greedy text for a prompt about some frames -> (text, prompt tokens, new tokens)."""
+        torch = self.torch
+        content = ([{'type': 'video'}] if video is not None else []) + [{'type': 'text', 'text': text}]
+        t = self.proc.apply_chat_template([{'role': 'user', 'content': content}], add_generation_prompt=True, tokenize=False)
+        kw = dict(text=[t], return_tensors='pt')
+        if video is not None:
+            kw['videos'] = [np.stack(video)]; kw['videos_kwargs'] = dict(do_sample_frames=False)
+        e = {k: v.to('cuda') for k, v in self.proc(**kw).items()}
+        with torch.no_grad():
+            g = self.model.generate(**e, max_new_tokens=max_new, do_sample=False)
+        new = g[0, e['input_ids'].shape[1]:]
+        return self.proc.tokenizer.decode(new, skip_special_tokens=True).strip(), int(e['input_ids'].shape[1]), int(len(new))
+
 
 def cmd_run(a):
     import torch

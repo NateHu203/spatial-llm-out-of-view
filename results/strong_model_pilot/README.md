@@ -95,7 +95,12 @@ The 26 questions Sonnet got wrong with the plain question, by kind of question:
 **Not done yet.** Feeding each level to the 3B (alone, and after training it to read notes), with a shuffled-note
 control. The untrained part is written and waits for a GPU: `src/notes_to_student.py`, run from
 `notebooks/08_colab_notes_to_student.ipynb`. Its model path has not been executed yet (no GPU here); only the note
-pairing, the prompt text and the report were checked, the report on synthetic answers. The final comparison must be reported on all 100 questions, not only on the 65.
+pairing, the prompt text and the report were checked, the report on synthetic answers.
+
+**Also written, not run:** `src/segment_notes.py`, a harness with no larger model. The 3B looks at the same 16 frames
+in four pieces, writes one line per piece, and answers with its four lines (controls: one note from all 16 frames,
+notes without the frames, another video's notes). It is worth running only if a note below the `fact` level helps the
+3B in the run above. Section 5b of the notebook runs it. The final comparison must be reported on all 100 questions, not only on the 65.
 
 **Files.** `<set>_claude_<model>.jsonl`: one row per question with the reply, the parsed answer, time and tokens.
 `d1_notes_sonnet.jsonl`: the three-level notes with the full reply.
