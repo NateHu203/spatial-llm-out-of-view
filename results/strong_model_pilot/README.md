@@ -1,7 +1,8 @@
-# Pilot: can a strong model answer these questions by itself? (2026-11-30)
+# Pilot: can a strong model answer these questions by itself? (2026-11-30, video extended 2026-12-01)
 
 **Why.** We want to use a strong model to find out what the 3B model is missing. That only makes sense on questions
-the strong model gets right itself. This is a small first look: 20 questions per set, two Claude models.
+the strong model gets right itself. This is a small first look: 20 questions per set, two Claude models; video was then extended to 100 questions for
+Sonnet. Every run is listed in `RUNS.md`.
 
 **Setup.** Claude Haiku 5.5 and Claude Sonnet 5.5, asked through `claude -p` on a subscription account
 (`src/api_twin_eval.py: ask_claude_cli`): our own one-line system prompt, no tools, images sent inline, the model's
@@ -11,7 +12,7 @@ default thinking left on. Each model sees what the 3B saw in E6a: the same quest
 | Question set | Haiku 5.5 | Sonnet 5.5 | 3B alone (E6a/E6d, 400 questions) | 7B alone (400) | Guessing |
 |---|---|---|---|---|---|
 | Twin test, eval9, first 10 pairs (22 questions) | 13.6 [0, 25] | 18.2 [0, 33] | 4.9 (695 questions) | not run | 25 |
-| Video, Perception Test (20) | 55 [35, 75] | **80 [60, 95]** | 43.0 | 42.5 | 33 |
+| Video, Perception Test (Haiku 20, Sonnet 100) | 55 [35, 75] | **74 [64, 82]** | 43.0 | 42.5 | 33 |
 | Photo, VSR (20) | 60 [40, 80] | 80 [60, 95] | 86.5 | 89.8 | 50 |
 | Chart, ChartQA (20) | 75 [55, 95] | 80 [60, 95] | 74.2 | 79.8 | – |
 | Small detail, Visual CoT GQA (20), exact match | 20 [5, 40] | 20 [5, 40] | 41.0 | 41.8 | – |
@@ -20,8 +21,8 @@ default thinking left on. Each model sees what the 3B saw in E6a: the same quest
 Ranges are 95% from resampling questions (pairs for the twin test).
 
 **Reading (20 questions per cell; treat as a first look, not a result).**
-- Real video is the one set where a Claude model is clearly ahead of both Qwen models: Sonnet 80% against 43%. So
-  Sonnet can serve as the reference model there.
+- Real video is the one set where a Claude model is clearly ahead of both Qwen models: Sonnet 74% on 100 questions
+  (80% on the first 20) against 43%. So Sonnet can serve as the reference model there.
 - On the twin test both Claude models are at or below guessing, like the other large models we tested
   (`results/api_larger_models/`). No strong reference exists for it; the exact tracks already play that role.
 - On photos and charts Sonnet is level with the 7B, not above it. There is little a stronger model could teach here.
@@ -31,7 +32,8 @@ Ranges are 95% from resampling questions (pairs for the twin test).
   common word. This set does not measure what we need.
 
 **Limits.**
-- 20 questions per set (22 for the twin test). Every range is 35 to 40 points wide.
+- 20 questions per set (22 for the twin test), except Sonnet on video (100). The 20-question ranges are 35 to 40
+  points wide.
 - The 3B and 7B numbers are from the 400-question runs, not from these same 20 questions, so the columns are not a
   paired comparison. The 20 are the first 20 scoring items produced by E6a's selection code and seed, copied into
   `src/strong_pilot.py`; they were not checked against the item files of the original E6a run.
@@ -39,14 +41,46 @@ Ranges are 95% from resampling questions (pairs for the twin test).
 - For open answers the instruction "Reply with only the final answer, nothing else." was added after a first run in
   which the model wrote out its working; the chart and small-detail numbers are from the second run. Bold option
   letters (`**A**`) are parsed as answers; the first version of the parser missed them.
-- 248 calls in all; about $1.59 at list prices (charged to the subscription, not paid per call).
+- 248 calls on 11-30 (about $1.59 at list prices) and 180 on 12-01 (about $4.25: 80 answers, 100 notes). All were
+  charged to the subscription, not paid per call.
+
+## Notes written by Sonnet for the 100 video questions (2026-12-01)
+
+For the next step (which kind of information fixes the 3B's answer), Sonnet wrote the same reading of each video at
+three levels of processing, in one reply, plus its answer. The 3B has not been run on them yet (no GPU on this
+machine), so this section only describes the notes.
+
+| Level | What it holds | Limit asked | Median words (max) |
+|---|---|---|---|
+| `observations` | only what is visible, frame by frame; nothing about hidden objects, no conclusion | 80 | 67 (96) |
+| `timeline` | what happened to the asked objects in order, including where they are while hidden; no answer | 50 | 40 (56) |
+| `fact` | the one fact that decides the question, as a plain statement; no option letter | 25 | 22 (37) |
+
+- Format: 100 of 100 replies have all four labelled lines. No `fact` names an option letter (checked by pattern).
+  The word limits were exceeded in some replies (see the maxima); nothing was cut.
+- The answer inside the note reply is right on 70 of 100; Sonnet answering with the plain E6a question is right on
+  74. The two runs give the same answer on 84, and both are right on 65: those 65 are the questions to use for
+  the diagnosis, since there the reference model's reading is right both times.
+
+| Question type (a question can have several) | n | Plain answer right % | Note's answer right % |
+|---|---|---|---|
+| object permanence | 43 | 72 | 67 |
+| occlusion | 43 | 72 | 67 |
+| containment | 32 | 69 | 62 |
+| change detection | 25 | 84 | 84 |
+
+**Not done yet.** Feeding each level to the 3B (alone, and after training it to read notes), with a shuffled-note
+control. The final comparison must be reported on all 100 questions, not only on the 65.
 
 **Files.** `<set>_claude_<model>.jsonl`: one row per question with the reply, the parsed answer, time and tokens.
-`items_<set>_first20.json`: the questions. `twin_claude_<model>_summary.json`, `pilot_summary.json`: the tables.
+`d1_notes_sonnet.jsonl`: the three-level notes with the full reply.
+`items_<set>_first20.json` (`items_d1_first100.json` for video): the questions. `twin_claude_<model>_summary.json`, `pilot_summary.json`: the tables.
 
 **Run again** (from `src/`; needs numpy, pillow, requests, pyarrow, av; downloads about 125 MB of question files and
 reads about 0.5 GB out of the two large remote archives):
 
     python strong_pilot.py prepare --n 20
     python strong_pilot.py run --model sonnet --n 20
+    python strong_pilot.py prepare --n 100 --domains d1 && python strong_pilot.py run --model sonnet --n 100 --domains d1
+    python strong_pilot.py notes --model sonnet --n 100
     python api_twin_eval.py --backend claude_cli --model sonnet --limit_pairs 10

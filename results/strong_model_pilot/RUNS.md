@@ -1,0 +1,29 @@
+# Run log: strong-model pilot
+
+Every run made for this folder, in order, including the ones whose output was replaced. Times are local (Mac).
+All Claude calls go through `claude -p` on a subscription account (`src/api_twin_eval.py: ask_claude_cli`): our own
+system prompt, no tools, images inline, default thinking on. Served models: `claude-haiku-5-5`, `claude-sonnet-5-5`.
+"Sets": d1 video (Perception Test), d2 photo (VSR), d3 chart (ChartQA), d4 small detail (Visual CoT GQA).
+
+| # | Date | What | Command (from `src/`) | Output | Result | Kept? |
+|---|---|---|---|---|---|---|
+| 1 | 11-30 | One twin question to Haiku, to test the `claude -p` route | scratch script | none | answered in 8 s, 2,611 input tokens | no (test) |
+| 2 | 11-30 | Twin test, eval9, first 10 pairs, Haiku | `api_twin_eval.py --backend claude_cli --model haiku --limit_pairs 10` | `twin_claude_haiku.jsonl` | 13.6 [0, 25], 22 questions | yes |
+| 3 | 11-30 | Same, Sonnet | `... --model sonnet --limit_pairs 10` | `twin_claude_sonnet.jsonl` | 18.2 [0, 33], 22 questions | yes |
+| 4 | 11-30 | d2, d3, d4, Sonnet, 20 questions each, first prompt (no "only the final answer" line) | `strong_pilot.py run --model sonnet --n 20 --domains d2,d3,d4` | d3 and d4 files deleted before run 5 | d2 80, d3 65, d4 15 | d2 yes; d3, d4 **replaced by run 5** |
+| 5 | 11-30 | d1 to d4, Sonnet, 20 each. d3 and d4 asked again with "Reply with only the final answer, nothing else." | `strong_pilot.py run --model sonnet --n 20` | `d<k>_claude_sonnet.jsonl` | d1 80, d2 80 (from run 4), d3 80, d4 20 (word match 40) | yes |
+| 6 | 11-30 | d1 to d4, Haiku, 20 each | `strong_pilot.py run --model haiku --n 20` | `d<k>_claude_haiku.jsonl` | d1 55, d2 60, d3 75, d4 20 (word match 25) | yes |
+| 7 | 11-30 | Scoring fix, no new calls: bold option letters (`**A**`) are read as answers | `strong_pilot.py report` | same files, re-scored | d1 Sonnet 70 → 80, Haiku 45 → 55 | yes |
+| 8 | 12-01 | d1, Sonnet, extended from 20 to 100 questions (80 new calls) | `strong_pilot.py prepare --n 100 --domains d1`, `strong_pilot.py run --model sonnet --n 100 --domains d1` | `d1_claude_sonnet.jsonl` | 73 of 100 as first scored | yes |
+| 9 | 12-01 | d1, Sonnet writes three-level notes + answer, first 20 (format check) | `strong_pilot.py notes --model sonnet --n 20` | `d1_notes_sonnet.jsonl` | 20 of 20 in format; note's answer right 14 of 20 | yes (part of run 10) |
+| 10 | 12-01 | Same, extended to 100 (80 new calls) | `strong_pilot.py notes --model sonnet --n 100` | `d1_notes_sonnet.jsonl` | 100 of 100 in format; note's answer right 70 | yes |
+| 11 | 12-01 | Scoring fix, no new calls: an option letter alone on the last line is read as the answer | `strong_pilot.py report` | `d1_claude_sonnet.jsonl` re-scored | 73 → 74 of 100, [64, 82] | yes |
+
+Why run 4's chart and small-detail files were replaced: without the extra line the model wrote out its working
+("68/26 ≈ 2.6 ... **2.6**"), the saved reply was cut at 300 characters, and the parser read the whole reply as the
+answer. The 65 and 15 above are that run's printed scores; its files no longer exist.
+
+Downloads made by `strong_pilot.py prepare` (into `data/public/` and `workspace/pilot/`, both outside git):
+question files 0.3 + 47.9 + 75.3 MB (VSR dev, ChartQA val, Visual CoT GQA metadata), 20 COCO photos by URL, 20 GQA
+photos read out of the 22 GB archive with Range requests (95 MB read), Perception Test annotations and the 98 videos of
+the 100-question sample read out of the 28 GB archive the same way (`workspace/pilot` is 515 MB in all). Python packages installed for this: `pyarrow`, `av`.

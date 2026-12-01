@@ -17,6 +17,7 @@ Technical:
 Commands (from src/):
   python strong_pilot.py prepare --n 20            # items + media for the first 20 scoring items of each domain
   python strong_pilot.py run --model sonnet --n 20 [--domains d1,d2,d3,d4] [--workers 4]
+  python strong_pilot.py notes --model sonnet --n 100                  # video: three levels of note + answer
   python strong_pilot.py report
 Needs: numpy, pillow, requests, pyarrow, av. Outputs: <work>/pilot/.
 """
@@ -288,7 +289,8 @@ def parse(it, text):
         m = re.search(r'\b(yes|no|true|false)\b', s, re.I)
         return None if not m else int(m.group(1).lower() in ('yes', 'true'))
     if it['kind'] == 'mc':
-        m = re.match(r'\(?([ABC])\)?(?![A-Za-z])', s) or re.search(r'\(([ABC])\)', s)
+        last = ([l.strip() for l in s.splitlines() if l.strip()] or [''])[-1]   # the letter alone on the last line, after some working
+        m = re.match(r'\(?([ABC])\)?(?![A-Za-z])', s) or re.fullmatch(r'\(?([ABC])\)?\.?', last) or re.search(r'\(([ABC])\)', s)
         if m:
             return LET.index(m.group(1))
         hit = [k for k, o in enumerate(it['options']) if _norm(o) and _norm(o) in _norm(s)]
@@ -363,6 +365,60 @@ def cmd_run(a):
     cmd_report(a)
 
 
+NOTE_SYSTEM = 'You write short notes about videos for another model that will answer a question. Follow the requested format exactly.'
+NOTE_PROMPT = """These are 16 frames of a video, in order.
+{q}
+
+Write four labelled lines, in this order and with nothing else:
+OBSERVATIONS: <at most 80 words. Only what can be seen in the frames, frame by frame where it matters for the question. No guesses about anything that is hidden or out of view, and no conclusion.>
+TIMELINE: <at most 50 words. What happened to the objects the question is about, in order, including where each one is while it is hidden or out of view. Do not answer the question.>
+FACT: <at most 25 words. The one fact that decides the question, as a plain statement. Do not name an option letter.>
+ANSWER: <the letter of the correct option>"""
+LEVELS = ('OBSERVATIONS', 'TIMELINE', 'FACT', 'ANSWER')
+
+
+def parse_note(text):
+    """The four labelled lines of a note reply -> dict (None for a missing line)."""
+    t = text.replace('*', '')
+    out = {}
+    for k, lab in enumerate(LEVELS):
+        nxt = '|'.join(LEVELS[k + 1:]) or '$^'
+        m = re.search(rf'{lab}\s*:\s*(.*?)(?=\n\s*(?:{nxt})\s*:|\Z)', t, re.S)
+        out[lab.lower()] = m.group(1).strip() if m else None
+    return out
+
+
+def cmd_notes(a):
+    """Video only: the strong model writes the same facts at three levels of processing (what was seen, what happened
+    to the objects, the deciding fact) plus its answer, in one reply, so the three levels come from one reading."""
+    from api_twin_eval import ask_claude_cli
+    d = 'd1'; its = load_items(d, a.n); lock = threading.Lock()
+    out = os.path.join(ddir(d), f'notes_{a.model}.jsonl')
+    done = {json.loads(l)['id'] for l in open(out)} if os.path.exists(out) else set()
+    todo = [it for it in its if it['id'] not in done]
+    print(f'{d}: {len(its)} items, {len(done)} done, {len(todo)} to do -> {out}', flush=True)
+
+    def one(it):
+        try:
+            text, info = ask_claude_cli(a.model, media_b64(d, it), NOTE_PROMPT.format(q=question_text(d, it)), system=NOTE_SYSTEM)
+        except (RuntimeError, OSError) as e:
+            print(f'  failed {it["id"]}: {str(e)[:160]}', flush=True); return
+        n = parse_note(text); pred = parse(it, n['answer'] or '')
+        row = dict(id=it['id'], domain=d, model=a.model, video=it['video'], tags=it.get('tags'), question=it['question'], options=it['options'],
+                   label=it['label'], reply=text, **{k: n[k] for k in ('observations', 'timeline', 'fact')}, pred=pred,
+                   correct=correct(d, it, pred), format_ok=int(all(n[k] for k in n)),
+                   words={k: len((n[k] or '').split()) for k in ('observations', 'timeline', 'fact')}, **info)
+        with lock:
+            open(out, 'a').write(json.dumps(row) + '\n')
+
+    with ThreadPoolExecutor(a.workers) as ex:
+        list(ex.map(one, todo))
+    rows = [json.loads(l) for l in open(out)]
+    print(f"notes: {len(rows)} written, format ok {sum(r['format_ok'] for r in rows)}, the note's own answer right "
+          f"{100 * np.mean([r['correct'] for r in rows]):.1f}%, median words " +
+          ', '.join(f"{k} {int(np.median([r['words'][k] for r in rows]))}" for k in ('observations', 'timeline', 'fact')))
+
+
 def cmd_report(a):
     rng = np.random.default_rng(0); res = {}
     print('\n| domain | model | right % [95% range] | n | no answer | s per question | thinking tokens per question |\n|---|---|---|---|---|---|---|')
@@ -390,8 +446,8 @@ def cmd_report(a):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('prepare', 'run', 'report'))
+    ap.add_argument('cmd', choices=('prepare', 'run', 'notes', 'report'))
     ap.add_argument('--n', type=int, default=20, help='first n scoring items of each domain')
     ap.add_argument('--domains', default='d1,d2,d3,d4'); ap.add_argument('--model', default='sonnet'); ap.add_argument('--workers', type=int, default=4)
     a = ap.parse_args()
-    dict(prepare=cmd_prepare, run=cmd_run, report=cmd_report)[a.cmd](a)
+    dict(prepare=cmd_prepare, run=cmd_run, notes=cmd_notes, report=cmd_report)[a.cmd](a)
