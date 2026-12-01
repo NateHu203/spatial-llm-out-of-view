@@ -41,7 +41,7 @@ Ranges are 95% from resampling questions (pairs for the twin test).
 - For open answers the instruction "Reply with only the final answer, nothing else." was added after a first run in
   which the model wrote out its working; the chart and small-detail numbers are from the second run. Bold option
   letters (`**A**`) are parsed as answers; the first version of the parser missed them.
-- 248 calls on 11-30 (about $1.59 at list prices) and 180 on 12-01 (about $4.25: 80 answers, 100 notes). All were
+- 248 calls on 11-30 (about $1.59 at list prices) and 180 on 12-01 (about $4.42: 80 answers, 100 notes). All were
   charged to the subscription, not paid per call.
 
 ## Notes written by Sonnet for the 100 video questions (2026-12-01)
