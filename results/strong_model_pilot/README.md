@@ -138,6 +138,34 @@ Limits: one model, one run, 100 questions; not the 3B; the no-frame arms mix two
 for this table (the two remaining shuffled controls were added after more credit was bought). Files: `d1_student_api_qwen3_vl_8b.json` (every answer),
 `..._report.md` (all three tables).
 
+## The 8B writing its own notes (hosted model, 2026-12-01): it does not work
+
+Same 100 video questions, same 16 frames, no larger model: the 8B writes the note itself, then answers with it
+(`src/segment_notes.py api`).
+
+| What the 8B gets | Right % | Minus the question alone |
+|---|---|---|
+| frames + question | 54.0 | |
+| + its own note written from all 16 frames (`whole`) | 53.0 | -1.0 [-11.0, +9.0] |
+| + its own four notes, one per 4 frames (`seg`) | 39.0 | **-15.0 [-26.5, -4.0]** |
+| + another video's four notes (`seg:shuf`) | 51.0 | -3.0 [-12.2, +6.1] |
+| its own four notes, no frames | 32.0 (16 replies without an answer) | -22.0 |
+| for comparison: + Sonnet's `timeline` note | 69.0 | +15.0 [+6.0, +24.2] |
+
+- Its own single note changes nothing; its own notes written piece by piece make it worse, and worse than another
+  video's notes (-12.0 [-22.1, -2.0]). So it trusts its notes, and they mislead it.
+- By kind of question (right out of n; question alone / own pieces / Sonnet's timeline): changes while the camera
+  looked away 12 / 4 / 16 of 17; moved while covered 13 / 5 / 13 of 16; counting 5 / 6 / 11 of 20; cup game
+  8 / 9 / 10 of 22; other 16 / 15 / 19 of 25.
+- Why, from reading the notes: within 4 frames usually nothing moves, so each piece's note says "objects remain
+  stationary", and the change that happened between pieces is never written down. Sonnet's timeline states exactly
+  that comparison ("the spoon sits in the pot before the camera looks away; it is not on the table after").
+- Reading: what helps is a correct account of what happened to the objects over time, and the 8B cannot write that
+  account itself with these prompts. One prompt design, one run; a different way of writing the notes (for example
+  comparing the first and last frames directly) was not tried.
+
+Cost: $0.28 of API credit. Files: `d1_segment_notes_api_qwen3_vl_8b.json` (the notes and every answer), `..._report.md`.
+
 ## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
 
 The 26 questions Sonnet got wrong with the plain question, by kind of question:

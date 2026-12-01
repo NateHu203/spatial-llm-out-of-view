@@ -23,7 +23,8 @@ Reading, fixed before the run:
   (timeline or observations) helps the 3B there.
 Commands (from src/):
   python segment_notes.py run [--n 100]      # GPU
-  python segment_notes.py report             # CPU
+  python segment_notes.py api [--api_model qwen/qwen3-vl-8b-instruct]   # a hosted model, no GPU
+  python segment_notes.py report [--file <name>]   # CPU
 Outputs: <work>/pilot/d1/segment_notes.json, segment_notes_report.md.
 """
 import argparse, json, os, time
@@ -89,19 +90,87 @@ def cmd_run(a):
     cmd_report(a)
 
 
+def cmd_api(a):
+    """The same harness with a hosted model writing and reading its own notes (no GPU). Frames go in as images and the
+    answer is read from the reply text. 'none' is taken from the model's earlier run on these questions when it exists."""
+    import sys, threading
+    from concurrent.futures import ThreadPoolExecutor
+    key = os.environ.get(a.key_env) or sys.exit(f'set {a.key_env} first')
+    its, _, _ = N.load(); its = its[:a.n]; part = N.partner(its)
+    tag = ''.join(c if c.isalnum() else '_' for c in a.api_model)
+    name = 'segment_notes_api_' + tag; out = os.path.join(S.ddir('d1'), name + '.json')
+    res = json.load(open(out)) if os.path.exists(out) else dict(rows={}, models={a.api_model: dict(via=a.base_url, note='frames as images; answer parsed from text')}, usd=0.0)
+    prior = os.path.join(S.ddir('d1'), f'student_notes_api_{tag}.json')
+    prior = json.load(open(prior))['rows'] if os.path.exists(prior) else {}
+    lock = threading.Lock()
+
+    def call(frames, text, max_tokens):
+        a.max_tokens = max_tokens
+        t, pt, ct = N.ask_api(a, key, frames, text)
+        with lock:
+            res['usd'] += (pt * a.price_in + ct * a.price_out) / 1e6
+        return t, pt, ct
+
+    def write(it):
+        row = res['rows'].setdefault(it['id'], {})
+        if 'notes' in row or res['usd'] >= a.max_usd:
+            return
+        vid = S.frames_d1(it); segs, cost = [], []
+        try:
+            for j in range(N_SEG):
+                prev = ('Notes on the earlier frames: ' + seg_text(segs) + '\n') if segs else ''
+                t, pt, ct = call(vid[4 * j:4 * j + 4], SEG_PROMPT.format(a=4 * j + 1, b=4 * j + 4, q=it['question'], prev=prev), 48)
+                segs.append(' '.join(t.split())); cost.append([pt, ct])
+            whole, pt, ct = call(vid, WHOLE_PROMPT.format(q=it['question']), 96)
+        except RuntimeError as e:
+            print(f'  failed notes {it["id"]}: {str(e)[:160]}', flush=True); return
+        row['notes'] = dict(seg=segs, whole=' '.join(whole.split()), seg_cost=cost, whole_cost=[pt, ct])
+
+    with ThreadPoolExecutor(a.workers) as ex:
+        list(ex.map(write, its))
+    json.dump(res, open(out, 'w')); print(f'notes written for {sum("notes" in r for r in res["rows"].values())} questions, spent ${res["usd"]:.3f}', flush=True)
+
+    def answer(k):
+        it = its[k]; row = res['rows'].get(it['id'], {}); src = res['rows'].get(its[part[k]]['id'], {})
+        if 'notes' not in row or 'notes' not in src:
+            return
+        vid = S.frames_d1(it); own, other = seg_text(row['notes']['seg']), seg_text(src['notes']['seg'])
+        lead = 'These are 16 frames of a video, in order.\n'
+        arms = {'none': (vid, lead + S.question_text('d1', it)), 'whole': (vid, lead + N.with_note(row['notes']['whole'], it)),
+                'seg': (vid, lead + N.with_note(own, it)), 'seg:novideo': (None, N.with_note(own, it)), 'seg:shuf': (vid, lead + N.with_note(other, it))}
+        for arm, (v, text) in arms.items():
+            if arm in row or res['usd'] >= a.max_usd:
+                continue
+            if arm == 'none' and 'none' in prior.get(it['id'], {}):
+                row[arm] = prior[it['id']]['none']; continue
+            try:
+                t, pt, ct = call(v, text, 220)   # room for a lead-in, so a reply that reasons first is not cut off
+            except RuntimeError as e:
+                print(f'  failed {it["id"]} {arm}: {str(e)[:160]}', flush=True); continue
+            pred = S.parse(it, t) if len(t.strip()) <= 12 else N.parse_long(t)
+            row[arm] = dict(pred=pred, conf=None, tokens=pt, text=t[-300:], correct=int(pred == it['label']))
+
+    with ThreadPoolExecutor(a.workers) as ex:
+        list(ex.map(answer, range(len(its))))
+    json.dump(res, open(out, 'w')); print(f'spent ${res["usd"]:.3f}', flush=True)
+    a.file = name; cmd_report(a)
+
+
 def cmd_report(a):
     its, _, _ = N.load()
-    res = json.load(open(os.path.join(S.ddir('d1'), 'segment_notes.json')))
-    its = [it for it in its if 'seg' in res['rows'].get(it['id'], {})]
+    name = getattr(a, 'file', '') or 'segment_notes'
+    res = json.load(open(os.path.join(S.ddir('d1'), name + '.json')))
+    its = [it for it in its if all(x in res['rows'].get(it['id'], {}) for x in ('none', 'whole', 'seg', 'seg:novideo', 'seg:shuf'))]
     g = [it['video'] for it in its]; col = lambda arm: [res['rows'][it['id']][arm]['correct'] for it in its]
     f = lambda t: '{:+.1f} [{:+.1f}, {:+.1f}]'.format(*t)
-    L = [f'# 3B with its own notes, Perception Test video ({len(its)} questions)\n', f"Models and versions: {json.dumps(res['models'])}\n",
+    L = [f'# A model with its own notes, Perception Test video ({len(its)} questions)\n', f"Models and versions: {json.dumps(res['models'])}\n",
          '| arm | right % [95% range] | minus none | fixed / broken vs none | answer prompt tokens |', '|---|---|---|---|---|']
     base = col('none')
     for arm in ('none', 'whole', 'seg', 'seg:novideo', 'seg:shuf'):
         c = col(arm); mm, lo, hi = N.boot(g, c)
         fb = '' if arm == 'none' else f"{sum(x and not y for x, y in zip(c, base))} / {sum(y and not x for x, y in zip(c, base))}"
-        tok = int(np.median([res['rows'][it['id']][arm]['tokens'] for it in its]))
+        tok = int(np.median([res['rows'][it['id']][arm]['tokens'] or 0 for it in its]))
+        fb += f"  (no answer: {sum(res['rows'][it['id']][arm]['pred'] is None for it in its)})" if arm != 'none' else ''
         L.append(f"| {arm} | {mm:.1f} [{lo:.1f}, {hi:.1f}] | {'' if arm == 'none' else f(N.boot(g, c, base))} | {fb} | {tok} |")
     L += ['', f"seg minus seg:shuf: {f(N.boot(g, col('seg'), col('seg:shuf')))}", f"seg minus whole: {f(N.boot(g, col('seg'), col('whole')))}"]
     nt = [res['rows'][it['id']]['notes'] for it in its]
@@ -111,12 +180,16 @@ def cmd_report(a):
           f"Notes cut off at the token limit: seg {sum(c[1] >= 48 for n in nt for c in n['seg_cost'])} of {N_SEG * len(nt)}, "
           f"whole {sum(n['whole_cost'][1] >= 96 for n in nt)} of {len(nt)}."]
     txt = '\n'.join(L); print(txt)
-    open(os.path.join(S.ddir('d1'), 'segment_notes_report.md'), 'w').write(txt + '\n')
+    open(os.path.join(S.ddir('d1'), name + '_report.md'), 'w').write(txt + '\n')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('run', 'report'))
+    ap.add_argument('cmd', choices=('run', 'api', 'report'))
+    ap.add_argument('--file', default=''); ap.add_argument('--api_model', default='qwen/qwen3-vl-8b-instruct')
+    ap.add_argument('--base_url', default='https://openrouter.ai/api/v1'); ap.add_argument('--key_env', default='OPENROUTER_API_KEY')
+    ap.add_argument('--workers', type=int, default=8); ap.add_argument('--max_usd', type=float, default=0.45)
+    ap.add_argument('--price_in', type=float, default=0.25); ap.add_argument('--price_out', type=float, default=0.75)
     ap.add_argument('--n', type=int, default=100); ap.add_argument('--student', default=N.STUDENT)
     a = ap.parse_args()
-    dict(run=cmd_run, report=cmd_report)[a.cmd](a)
+    dict(run=cmd_run, api=cmd_api, report=cmd_report)[a.cmd](a)
