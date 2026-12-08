@@ -1,0 +1,18 @@
+# CPU test environment for the WHOLE suite (python -m pytest tests -q), team and historical tests.
+# PROVISIONAL (2026-12-07): versions copied from YiTong's working environment; accepted only after a clean venv
+# installs this file and runs the suite green (INSTRUCTIONS_v2 section 5.0). Python 3.13.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+torchvision==0.29.1        # needed by the Qwen2.5-VL processor (found by the clean-venv install, 2026-12-08)
+transformers==5.19.0
+numpy==2.5.2
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.0.5
+pyarrow==26.0.1
+pillow==12.3.0
+huggingface_hub==2.2.0
+safetensors==0.8.0
+accelerate==1.16.0          # a required runtime pin (protocol_v1.json required_pins); review v0.9 S3
+pytest==9.1.1
+av==19.0.2                  # imported lazily by src/e6a.py video paths

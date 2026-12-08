@@ -21,3 +21,17 @@ Thumbs.db
 
 # datasets (downloaded locally; never upload)
 /data/
+
+# team release (INSTRUCTIONS_v2 section 5.0): private records, weights, bundles, secrets, temporary exports
+artifacts/
+approvals/
+configs/team/identities.local.json
+*.safetensors
+*.ckpt
+.venv/
+.env
+.env.*
+*.pem
+*.tmp-*
+results/**/raw/
+results/**/private*/
