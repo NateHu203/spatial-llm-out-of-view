@@ -1,0 +1,1 @@
+Year | Series A | Series B <0x0A> 2019 | 10 | 20.5 <0x0A> 2020 | 12 | nan <0x0A> 2021 | -3 | 25%

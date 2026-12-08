@@ -1,0 +1,180 @@
+{
+ "schema_version": "team-v1",
+ "protocol": "protocol_v1",
+ "models": {
+  "student": {
+   "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+   "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+   "dtype": "bfloat16",
+   "size": "large"
+  },
+  "helper": {
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "dtype": "bfloat16",
+   "size": "large"
+  },
+  "chart_table": {
+   "repo": "google/deplot",
+   "revision": "6e76d62430da16986be3426bae32301fb9115397",
+   "local_dir": "models/deplot",
+   "dtype": "bfloat16",
+   "size": "small",
+   "sha256": {
+    "model.safetensors": "ab90055611f42fee327d9ecf3c9cdac63e847bd19a0ac8ea86b0e8134fe0711b"
+   }
+  },
+  "detector": {
+   "repo": "IDEA-Research/grounding-dino-tiny",
+   "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+   "local_dir": "models/grounding-dino-tiny",
+   "dtype": "float32",
+   "size": "small",
+   "sha256": {
+    "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+   }
+  }
+ },
+ "generation": {
+  "greedy": true,
+  "note_max_new": 48,
+  "action_max_new": 64,
+  "answer_open_max_new": 16,
+  "table_max_new": 512,
+  "note_prefill": "Fact:"
+ },
+ "budgets": {
+  "max_tool_calls": 1,
+  "max_fallbacks": 1,
+  "max_pixels": {
+   "d1": null,
+   "d2": 200704,
+   "d3": 802816,
+   "d4": 802816
+  },
+  "crop_max_pixels": 802816,
+  "n_frames": 16,
+  "frame_long_side": 448,
+  "worker_heartbeat_s": 120,
+  "per_call_wall_s": 600
+ },
+ "statuses": [
+  "ok",
+  "unknown",
+  "invalid",
+  "failed"
+ ],
+ "row_statuses": [
+  "ok",
+  "failed",
+  "aborted"
+ ],
+ "routes": [
+  "focused"
+ ],
+ "arms": [
+  "3b_direct",
+  "7b_direct",
+  "note_skip",
+  "note_shuffled",
+  "note_forced_tool",
+  "note_selective",
+  "d1_7b_facts_then_7b_answer"
+ ],
+ "oracle_arms": [
+  "table_note_gold",
+  "crop_gold"
+ ],
+ "media_word": {
+  "d1": "video",
+  "d2": "photo",
+  "d3": "chart",
+  "d4": "photo"
+ },
+ "prompts": {
+  "answer_yn": "Statement: {question}\nIs the statement true for the photo? Answer Yes or No.",
+  "answer_mc": "Question: {question}\nOptions:\n{options}\nAnswer with the letter of the correct option.",
+  "answer_open": "Question: {question}\nAnswer with a single word or number.",
+  "with_note": "Note from a helper: {note}\n{question_block}",
+  "note_skip": "A smaller model is answering this question about the {media}.\nThe question:\n{question_block}\n\nIn at most 25 words of plain statements, state only the fact in the {media} that decides the answer to this question.{extra}",
+  "note_tool": "A smaller model is answering this question about the {media}.\n{observation}\n\nThe question:\n{question_block}\n\nIn at most 25 words of plain statements, state only the fact in the {media} that decides the answer to this question.{extra}",
+  "action": "A smaller model is answering this question about the {media}. You may use one tool before writing it a short note.\nTool: {tool_name}: {tool_help}\nThe question:\n{question_block}\n\nReply with JSON only, either {{\"action\": \"skip\"}} or {{\"action\": \"{tool_name}\", \"arguments\": {arg_example}}}.",
+  "facts_then_answer_facts": "List, in at most 40 words of plain statements, the facts in the {media} needed to answer this question.\n{question_block}",
+  "facts_then_answer_answer": "Facts you wrote about the {media}: {facts}\n{question_block}",
+  "extra_d3": " If the answer needs arithmetic, do it and state the result."
+ },
+ "tools": {
+  "chart_table": {
+   "help": "extracts the chart's data table from its pixels (it may contain errors)",
+   "arg_example": "{}",
+   "observation": "A data table extracted from the chart by a tool (it may contain errors):\n{table}"
+  },
+  "crop": {
+   "help": "zooms into one region of the photo",
+   "arg_example": "{\"bbox_2d\": [x1, y1, x2, y2]}",
+   "observation": "The second image is a zoomed view of the region you selected."
+  },
+  "spatial": {
+   "help": "measures whether one object is left of, right of, above or below another from detected boxes",
+   "arg_example": "{\"object_a\": \"cup\", \"object_b\": \"plate\", \"relation\": \"left_of\"}",
+   "observation": "Detector result: {result}"
+  },
+  "timeline": {
+   "help": "lists the ordered events visible in the frames up to the cut",
+   "arg_example": "{\"query\": \"ball\"}",
+   "observation": "Timeline of what the frames show:\n{events}"
+  }
+ },
+ "readiness_states": {
+  "production": "smoke-passed and released; the only state usable by --release runs",
+  "candidate": "usable by --candidate runs only",
+  "fixture_only": "test backends; usable only with --fake (development)",
+  "failed": "tested and failed; never runnable",
+  "unavailable": "not implemented or not tested; never runnable"
+ },
+ "cost_convention": "ms_total = wall time this row experienced in the attempt's batched schedule (a schedule-dependent allocation, not a deployment cost). cost_components separate load/switch from inference and tool time; warm per-arm cost = inference + tool. note_shuffled reuses the donor's cached note and excludes its cost (it is a control, not a deployable arm).",
+ "historical_exclusions": {
+  "d1": [
+   "b722ff6fdbfa1ee0497949b29d89fee43fb9521c786aa97e23c72e96c4030250"
+  ],
+  "d2": [
+   "79c0250a3b6838f480e1414dc42e084b8a280fbd004311f4f04c4afebd807eaf"
+  ],
+  "d3": [
+   "4aa172e469f6af89a14fec9581ca04edc0b46217f7c4ebc6e58754f72a2fa11a"
+  ],
+  "d4": [
+   "6c450be9fb105f9ed1a02e3c00f109693cfe86f9e70ffe3f8be887df91b0837e"
+  ],
+  "_note": "SHA-256 of the frozen historical-item lists a scientific dev/confirm bundle must have excluded. d1: pilot/team_exclusions/d1_perception_test_historical.json (every Perception Test video used by E6a, E6b, E6d, E6e and the strong-model pilot: 308 train + 1,130 valid; review v1.3 X1); d2: pilot/team_exclusions/d2_vsr_historical.json (every VSR dev+test photo, used by E1-D2 and E6a); d3: pilot/e6a/d3/items_d3.json (400 E6a/E6d/E6e/D3-oracle questions); d4: pilot/e6a/d4/items_d4.json (400 E6a Visual CoT GQA questions). See pilot/team_exclusions/README.md"
+ },
+ "allocation_required": [
+  "d1",
+  "d2",
+  "d4"
+ ],
+ "allocations": {
+  "d1": [
+   "f475ca71694ca46306c3b0eaf0b115ef240d90a432fa3e0ffb38eaf2e936fdb1"
+  ],
+  "d2": [
+   "a38ae9f7cf35bdd85d8e04a0e7b7595fc0ea0253a69f973d41773db805e0379d"
+  ],
+  "d4": [
+   "944fb5c3f84c51515b89a1b0027dec6bd0e0ddf1a53f46461d63265880c51172"
+  ],
+  "_note": "SHA-256 of the frozen split allocations (prepare_team_data allocate; review v1.3 X2). A d1/d2/d4 bundle supports a claim only if it is cut from one of these. Frozen 2026-12-08: d1-v1 (dev 154 = all fresh, no confirm, train 600), d2-v1 (population supported; 300/300/600), d4-v1 (300/300/600); files in pilot/team_allocations/"
+ },
+ "required_pins": [
+  "torch",
+  "torchvision",
+  "transformers",
+  "numpy",
+  "pillow",
+  "huggingface-hub",
+  "safetensors",
+  "accelerate",
+  "pandas",
+  "pyarrow"
+ ]
+}

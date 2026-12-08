@@ -1,0 +1,32 @@
+{
+ "schema": "team-runtime-inventory-v1",
+ "comment": "Explicit execution inventory (review v0.6 C1). Every listed file enters the execution digest. A static AST check in tests/test_team_artifacts.py fails if an inventory module imports a repository module that is not listed; it is a test, not the authority.",
+ "include": [
+  "agent/__init__.py",
+  "agent/team/",
+  "tools/team_run.py",
+  "tools/team_models.py",
+  "tools/prepare_team_data.py",
+  "tools/team_merge.py",
+  "configs/team/runtime_inventory.json",
+  "configs/team/protocol_v1.json",
+  "configs/team/d1_video.json",
+  "configs/team/d2_vsr.json",
+  "configs/team/d3_chartqa.json",
+  "configs/team/d4_detail.json"
+ ],
+ "platform_locks": {
+  "windows": "requirements/locks/team-windows.txt",
+  "linux": "requirements/locks/team-linux.txt"
+ },
+ "exclude": [
+  "configs/team/identities.local.json",
+  "configs/team/owners.json",
+  "approvals/",
+  "results/",
+  "artifacts/",
+  "docs/team/releases/",
+  "__pycache__/"
+ ],
+ "policy_file": "configs/team/owners.json"
+}

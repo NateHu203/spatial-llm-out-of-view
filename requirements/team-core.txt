@@ -1,0 +1,14 @@
+# Team runtime: the packages the team code imports directly (agent/team, tools/team_*.py), at the tested versions.
+# Python 3.13. PyTorch and torchvision are NOT listed here: they are platform builds (CUDA), installed through the
+# platform lock. For an official run, install the WHOLE lock instead of this file, so the environment check passes:
+#   Windows:     python -m pip install --extra-index-url https://download.pytorch.org/whl/cu130 -r requirements/locks/team-windows.txt
+#   Linux/Colab: python -m pip install --extra-index-url https://download.pytorch.org/whl/cu130 -r requirements/locks/team-linux.txt
+# D2 (detector), D3 (DePlot) and D4 (crop) need nothing beyond this file: their models run on transformers.
+transformers==5.19.0
+accelerate==1.16.0
+huggingface-hub==2.2.0
+safetensors==0.8.0
+numpy==2.5.2
+pillow==12.3.0
+pandas==3.0.5
+pyarrow==26.0.1

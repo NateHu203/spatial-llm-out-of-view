@@ -1,0 +1,5 @@
+{"item_id": "vid-1", "frames": ["f0", "f1", "f2", "f3"], "cutoff_ms": 2500,
+ "events": [{"t_ms": 0, "frame_id": "f0", "event": "ball placed under cup A", "objects": ["ball", "cup A"]},
+            {"t_ms": 1000, "frame_id": "f1", "event": "cups A and B swap", "objects": ["cup A", "cup B"]},
+            {"t_ms": 2000, "frame_id": "f2", "event": "ball is under cup B", "objects": ["ball", "cup B"], "observed": false},
+            {"t_ms": 3000, "frame_id": "f3", "event": "cup B lifted (after the cut)", "objects": ["cup B"]}]}
