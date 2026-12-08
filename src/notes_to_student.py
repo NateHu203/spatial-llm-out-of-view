@@ -25,6 +25,7 @@ Commands (from src/):
   python notes_to_student.py run [--n 100] [--also Qwen/Qwen2.5-VL-7B-Instruct]   # GPU; frames are fetched on first use
   python notes_to_student.py api --api_model qwen/qwen3-vl-8b-instruct [--max_usd 0.25]   # a hosted student, no GPU
   python notes_to_student.py report [--file <name>]                              # CPU; reads the saved answers
+  python notes_to_student.py clean [--file d1_student_3b]                        # CPU; the shuffled control without same-question videos
 Outputs: <work>/pilot/d1/student_notes.json (+ report printed and saved as student_notes_report.md).
 """
 import argparse, json, os, sys, time
@@ -36,11 +37,12 @@ RES = os.path.join(S.ROOT, 'results', 'strong_model_pilot')
 STUDENT = 'Qwen/Qwen2.5-VL-3B-Instruct'
 LEVELS = [('obs', 'observations'), ('timeline', 'timeline'), ('fact', 'fact')]
 SEED = 6
+NOTES = 'd1_notes_sonnet'   # --notes: the three-level notes the student reads (a file in results/strong_model_pilot, no .jsonl)
 
 
 def load():
     its = json.load(open(os.path.join(RES, 'items_d1_first100.json')))
-    notes = {r['id']: r for r in map(json.loads, open(os.path.join(RES, 'd1_notes_sonnet.jsonl')))}
+    notes = {r['id']: r for r in map(json.loads, open(os.path.join(RES, NOTES + '.jsonl')))}
     plain = {r['id']: r for r in map(json.loads, open(os.path.join(RES, 'd1_claude_sonnet.jsonl')))}
     return its, notes, plain
 
@@ -102,7 +104,8 @@ class VLM:
 def cmd_run(a):
     import torch
     its, notes, _ = load(); its = its[:a.n]; part = partner(its)
-    out = os.path.join(S.ddir('d1'), 'student_notes.json')
+    a.file = 'student_notes' + ('' if NOTES == 'd1_notes_sonnet' else '_' + NOTES)   # other writers get their own file
+    out = os.path.join(S.ddir('d1'), a.file + '.json')
     res = json.load(open(out)) if os.path.exists(out) else dict(rows={}, models={})
     t0 = time.time()
     for k, it in enumerate(its):   # frames first, so a download problem shows before the model is loaded
@@ -248,7 +251,7 @@ def cmd_report(a):
     its = [it for it in its if it['id'] in res['rows'] and 'none' in res['rows'][it['id']]]
     good = {it['id'] for it in its if plain[it['id']]['correct'] and notes[it['id']]['correct']}
     arms = full + [x for x in res['rows'][its[0]['id']] if x not in order]   # arms answered for every question, then 'alone:<model>'
-    L = [f'# Student with Sonnet\'s notes, Perception Test video ({len(its)} questions)\n',
+    L = [f'# Student with notes from {NOTES}, Perception Test video ({len(its)} questions)\n',
          f"Models and versions: {json.dumps(res['models'])}\n"]
     for title, sub in (('All questions', its), (f'Questions Sonnet got right in both runs', [it for it in its if it['id'] in good]),
                        ('The other questions', [it for it in its if it['id'] not in good])):
@@ -271,9 +274,26 @@ def cmd_report(a):
     open(os.path.join(S.ddir('d1'), name + '_report.md'), 'w').write(txt + '\n')
 
 
+def cmd_clean(a):
+    """The shuffled-note control again, without the questions whose control note came from a video with the same question
+    text (such a note is not unrelated to the question). No new answers: reads a saved file in results/strong_model_pilot."""
+    its, _, _ = load(); part = partner(its)
+    same = [its[i]['question'].strip().lower() == its[part[i]]['question'].strip().lower() for i in range(len(its))]
+    rows = json.load(open(os.path.join(RES, (a.file or 'd1_student_3b') + '.json')))['rows']
+    f = lambda t: '{:.1f} [{:.1f}, {:.1f}]'.format(*t); fd = lambda t: '{:+.1f} [{:+.1f}, {:+.1f}]'.format(*t)
+    for title, keep in (('control note from a video with a different question', [i for i, x in enumerate(same) if not x]),
+                        ('control note from a video with the same question', [i for i, x in enumerate(same) if x])):
+        sub = [its[i] for i in keep]; g = [it['video'] for it in sub]; col = lambda arm: [rows[it['id']][arm]['correct'] for it in sub]
+        print(f'\n## {title} (n = {len(sub)})\n\n| level | right % | its shuffled note | minus none | minus its shuffled note | shuffled minus none |\n|---|---|---|---|---|---|')
+        print(f"| none | {f(boot(g, col('none')))} | | | | |")
+        for lev, _ in LEVELS:
+            c, sh, b = col(lev), col(lev + ':shuf'), col('none')
+            print(f'| {lev} | {f(boot(g, c))} | {f(boot(g, sh))} | {fd(boot(g, c, b))} | {fd(boot(g, c, sh))} | {fd(boot(g, sh, b))} |')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('run', 'api', 'report'))
+    ap.add_argument('cmd', choices=('run', 'api', 'report', 'clean'))
     ap.add_argument('--file', default='', help='report: the result file name without .json (default student_notes)')
     ap.add_argument('--api_model', default='qwen/qwen3-vl-8b-instruct'); ap.add_argument('--base_url', default='https://openrouter.ai/api/v1')
     ap.add_argument('--key_env', default='OPENROUTER_API_KEY'); ap.add_argument('--workers', type=int, default=6)
@@ -282,5 +302,6 @@ if __name__ == '__main__':
     ap.add_argument('--max_usd', type=float, default=0.25); ap.add_argument('--price_in', type=float, default=0.25); ap.add_argument('--price_out', type=float, default=0.75)
     ap.add_argument('--n', type=int, default=100); ap.add_argument('--student', default=STUDENT)
     ap.add_argument('--also', default='', help='a second model that answers alone on the same questions, e.g. Qwen/Qwen2.5-VL-7B-Instruct')
-    a = ap.parse_args()
-    dict(run=cmd_run, api=cmd_api, report=cmd_report)[a.cmd](a)
+    ap.add_argument('--notes', default=NOTES, help='notes file in results/strong_model_pilot without .jsonl, e.g. d1_notes_api_qwen3_vl_8b')
+    a = ap.parse_args(); NOTES = a.notes
+    dict(run=cmd_run, api=cmd_api, report=cmd_report, clean=cmd_clean)[a.cmd](a)

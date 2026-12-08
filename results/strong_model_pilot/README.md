@@ -128,6 +128,29 @@ option logits, as in E6a (`src/notes_to_student.py run`). All 100 questions; ran
 Limits: one run, 100 questions, an untrained student. Files: `d1_student_3b.json` (every answer, downloaded from the
 Colab run) and `d1_student_3b_report.md`; the tables recomputed from the JSON on another machine are identical.
 
+### The shuffled control without same-question videos (2026-12-08, no new calls)
+
+Many Perception Test videos share one question text. For 17 of the 100 questions the control note came from another
+video with the same question, so that note is about the right kind of event and is not an unrelated note. The table
+keeps the other 83 (`src/notes_to_student.py clean`). This subset was chosen after seeing the results.
+
+| Level, 83 questions | 3B right % | 3B minus none | 3B minus its shuffled note | 8B right % | 8B minus none | 8B minus its shuffled note |
+|---|---|---|---|---|---|---|
+| none | 38.6 | | | 55.4 | | |
+| `observations` | 51.8 | +13.3 [+1.2, +25.3] | +14.5 [+2.4, +27.1] | 62.7 | +7.2 [-3.7, +18.1] | +7.2 [-3.7, +18.1] |
+| `timeline` | 57.8 | +19.3 [+6.1, +31.7] | +15.7 [+3.5, +28.0] | 68.7 | +13.3 [+3.6, +22.9] | +15.7 [+3.7, +27.1] |
+| `fact` | 61.4 | +22.9 [+11.0, +34.5] | +19.3 [+7.1, +31.7] | 69.9 | +14.5 [+3.6, +25.3] | +14.5 [+2.4, +26.5] |
+
+- `timeline` and `fact` pass the rule on the 83 as on the 100, for both students.
+- **For the 3B, `observations` also passes on the 83** (both lower bounds above 0, by about 1 to 2 points). On all 100
+  it did not (+10.0 [-2.0, +21.6] against its shuffled note). So "the lowest level that helps the 3B is the timeline"
+  rests on the 17 same-question controls and is not robust; what holds in both analyses is that the gain grows from
+  `observations` (+13) to `timeline` (+19) to `fact` (+23), with overlapping ranges.
+- For the 8B, `observations` does not pass in either analysis.
+- On the 83, a shuffled note leaves both students where they were (3B: -1.2, +3.6, +3.6; 8B: 0.0, -2.4, 0.0). The
+  +6 for the 3B's shuffled timeline on all 100 came mostly from the 17 same-question controls (23.5% to 41.2% there,
+  range [-11.8, +47.1]).
+
 ## Qwen3-VL-8B reading Sonnet's notes (hosted model, 2026-12-01)
 
 A quick look while the 3B run was still going on a slow GPU. The student here is **Qwen3-VL-8B through OpenRouter, not
@@ -201,6 +224,48 @@ Same 100 video questions, same 16 frames, no larger model: the 8B writes the not
   comparing the first and last frames directly) was not tried.
 
 Cost: $0.28 of API credit. Files: `d1_segment_notes_api_qwen3_vl_8b.json` (the notes and every answer), `..._report.md`.
+
+## Seeing or connecting: who writes what was seen, who connects it (hosted 8B answers, 2026-12-08)
+
+A timeline takes two steps: write down what is in the frames, then connect it over time. Each step was done by Sonnet
+or by the hosted Qwen3-VL-8B, in all four combinations, and the 8B answered with the frames and the resulting timeline
+(`src/see_link.py`; the reading rule is in the file and was fixed before the run). "Sees" is the `observations` line
+of that model's three-level note; "connects" is a text-only call that gets the question, its options and those
+observations, and no frames. Perception Test video, 3 options, chance 33%; 98 of the 100 questions (for 2 the 8B's
+own note had no timeline line). `none`, Sonnet's direct timeline and the timeline of another video are from runs 13
+and 18 on the same questions.
+
+| Timeline the 8B answers with (sees > connects) | Right % | Minus no note | Minus timeline of another video |
+|---|---|---|---|
+| no note | 55.1 [45.5, 64.9] | | |
+| Sonnet's timeline of another video | 51.0 | -4.1 [-14.0, +5.2] | |
+| Sonnet's timeline, written from the frames | 70.4 | +15.3 [+6.1, +24.7] | +19.4 [+7.3, +31.3] |
+| Sonnet > Sonnet | 69.4 | **+14.3 [+4.1, +24.5]** | **+18.4 [+7.2, +29.6]** |
+| Sonnet > 8B | 57.1 | +2.0 [-8.1, +12.0] | +6.1 [-5.1, +17.3] |
+| 8B > Sonnet | 48.0 | -7.1 [-17.7, +4.0] | -3.1 [-14.6, +9.2] |
+| 8B > 8B | 50.0 | -5.1 [-15.3, +5.1] | -1.0 [-12.9, +11.1] |
+| the 8B's timeline, written from the frames | 50.0 | -5.1 [-15.5, +5.2] | -1.0 [-13.0, +11.2] |
+
+- Only Sonnet > Sonnet helps. By the rule, **the small model lacks both steps**: its timeline is of no use when it
+  does either one.
+- Who sees matters more. With Sonnet connecting, Sonnet's observations beat the 8B's by +21.4 [+11.1, +32.0]; Sonnet
+  cannot make a useful timeline from what the 8B wrote down (48.0%). With Sonnet seeing, Sonnet connecting beats the
+  8B connecting by +12.2 [+3.1, +21.4].
+- Connecting from text loses nothing for Sonnet: 69.4% from its observations alone, 70.4% for its direct timeline. So
+  the needed information is in its 67-word observations (median), and the frames are not needed for the second step.
+- **The format is not what helps.** The 8B answering the same three-level prompt writes a timeline that leaves it at
+  50.0% (55.1% with no note); the answer inside its own note is right on 50 of 100. This agrees with run 20 (one
+  free-form note from 16 frames: 53%).
+
+Limits: one run; 98 questions; the reader and the small writer are the hosted 8B, not our 3B; the 8B's observations
+are shorter (median 35 words, Sonnet's 67), so "who sees" also changes how much is written; both writers produced
+their observations in the same reply as their conclusion; Sonnet's linked timelines have a median of 53 words (47
+from the 8B's observations) against the 50 asked for. Cost: $0.33 of API credit, plus 200 text-only Sonnet calls.
+Files: `d1_see_link.json` (the four timelines and every answer), `d1_see_link_report.md`,
+`d1_notes_api_qwen3_vl_8b.jsonl` (the 8B's three-level notes; 97 of 100 in format).
+
+**Not done:** the 3B reading the 8B's three-level notes (`python notes_to_student.py run --notes
+d1_notes_api_qwen3_vl_8b`, needs a GPU). Given the table above, a gain is not expected.
 
 ## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
 
