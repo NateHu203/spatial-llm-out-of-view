@@ -1,0 +1,1002 @@
+[
+{
+"id": "chartqa_val:954",
+"group": "multi_col_73.png",
+"kind": "open",
+"question": "Which sector has the tallest bars in all years?",
+"label": "Services",
+"imgname": "multi_col_73.png",
+"row": 954,
+"part": "score"
+},
+{
+"id": "chartqa_val:104",
+"group": "30689454000026.png",
+"kind": "open",
+"question": "Which country is indicated by the middle bar?",
+"label": "Namibia",
+"imgname": "30689454000026.png",
+"row": 104,
+"part": "score"
+},
+{
+"id": "chartqa_val:335",
+"group": "6114.png",
+"kind": "open",
+"question": "How many times good is more than bad in General Public?",
+"label": "2.62",
+"imgname": "6114.png",
+"row": 335,
+"part": "score"
+},
+{
+"id": "chartqa_val:758",
+"group": "multi_col_1346.png",
+"kind": "open",
+"question": "which age group had the highest number of yes",
+"label": "18-34 years",
+"imgname": "multi_col_1346.png",
+"row": 758,
+"part": "score"
+},
+{
+"id": "chartqa_val:261",
+"group": "1261.png",
+"kind": "open",
+"question": "What's the average of all the bars in Germany?",
+"label": "24.25",
+"imgname": "1261.png",
+"row": 261,
+"part": "score"
+},
+{
+"id": "chartqa_val:78",
+"group": "13704496008944.png",
+"kind": "open",
+"question": "What is color of the Age-standardized?",
+"label": "cyan",
+"imgname": "13704496008944.png",
+"row": 78,
+"part": "score"
+},
+{
+"id": "chartqa_val:830",
+"group": "multi_col_40134.png",
+"kind": "open",
+"question": "In which year the white members were maximum?",
+"label": "1995",
+"imgname": "multi_col_40134.png",
+"row": 830,
+"part": "score"
+},
+{
+"id": "chartqa_val:318",
+"group": "4211.png",
+"kind": "open",
+"question": "What's the color of the Rightmost bar?",
+"label": "Green",
+"imgname": "4211.png",
+"row": 318,
+"part": "score"
+},
+{
+"id": "chartqa_val:860",
+"group": "multi_col_60204.png",
+"kind": "open",
+"question": "Which device has the least traffic?",
+"label": "Tablet",
+"imgname": "multi_col_60204.png",
+"row": 860,
+"part": "score"
+},
+{
+"id": "chartqa_val:211",
+"group": "41586287014477.png",
+"kind": "open",
+"question": "Which of the following sex recorded the higher suicide rates over the years, male or female?",
+"label": "Male",
+"imgname": "41586287014477.png",
+"row": 211,
+"part": "score"
+},
+{
+"id": "chartqa_val:895",
+"group": "multi_col_60811.png",
+"kind": "open",
+"question": "What is the total value of fresh and shelf-stable vegetables?",
+"label": "42",
+"imgname": "multi_col_60811.png",
+"row": 895,
+"part": "score"
+},
+{
+"id": "chartqa_val:917",
+"group": "multi_col_80249.png",
+"kind": "open",
+"question": "What is the average all grey bar (2 to 5 hours data)?",
+"label": "12.4",
+"imgname": "multi_col_80249.png",
+"row": 917,
+"part": "score"
+},
+{
+"id": "chartqa_val:319",
+"group": "4211.png",
+"kind": "open",
+"question": "Is the add-up the value of all Green segments is greater than the sum of all Dark blue segments?",
+"label": "Yes",
+"imgname": "4211.png",
+"row": 319,
+"part": "score"
+},
+{
+"id": "chartqa_val:114",
+"group": "35422616009087.png",
+"kind": "open",
+"question": "What denotes the green color bar ??",
+"label": "Sub-Saharan Africa",
+"imgname": "35422616009087.png",
+"row": 114,
+"part": "score"
+},
+{
+"id": "chartqa_val:862",
+"group": "multi_col_60278.png",
+"kind": "open",
+"question": "How many millennial are Aware(net)?",
+"label": "91",
+"imgname": "multi_col_60278.png",
+"row": 862,
+"part": "score"
+},
+{
+"id": "chartqa_val:403",
+"group": "10223.png",
+"kind": "open",
+"question": "What is the difference between maximum and minimum values of trust and distrust respectively?",
+"label": "41",
+"imgname": "10223.png",
+"row": 403,
+"part": "score"
+},
+{
+"id": "chartqa_val:820",
+"group": "multi_col_20895.png",
+"kind": "open",
+"question": "What is the value of the highest bar in the chart ?",
+"label": "5.9",
+"imgname": "multi_col_20895.png",
+"row": 820,
+"part": "score"
+},
+{
+"id": "chartqa_val:67",
+"group": "10187447002633.png",
+"kind": "open",
+"question": "How many bars have value less then 1?",
+"label": "5",
+"imgname": "10187447002633.png",
+"row": 67,
+"part": "score"
+},
+{
+"id": "chartqa_val:171",
+"group": "08760254021671.png",
+"kind": "open",
+"question": "During which period does the line have the greatest increase?",
+"label": "1998",
+"imgname": "08760254021671.png",
+"row": 171,
+"part": "score"
+},
+{
+"id": "chartqa_val:915",
+"group": "multi_col_80183.png",
+"kind": "open",
+"question": "How much percentage points increased in services from 2014 to 2020?",
+"label": "3.4",
+"imgname": "multi_col_80183.png",
+"row": 915,
+"part": "score"
+},
+{
+"id": "chartqa_val:99",
+"group": "28295350001469.png",
+"kind": "open",
+"question": "What's the average value of first two bars in the chart??",
+"label": "0.33",
+"imgname": "28295350001469.png",
+"row": 99,
+"part": "score"
+},
+{
+"id": "chartqa_val:457",
+"group": "OECD_SOCIAL_SPENDING_ISR_NZL_000089.png",
+"kind": "open",
+"question": "Between which two years , the GDP of New Zealand is maximum?",
+"label": "2009",
+"imgname": "OECD_SOCIAL_SPENDING_ISR_NZL_000089.png",
+"row": 457,
+"part": "score"
+},
+{
+"id": "chartqa_val:286",
+"group": "2645.png",
+"kind": "open",
+"question": "How many of them say in West Germany that religion is very important in their lives?",
+"label": "27",
+"imgname": "2645.png",
+"row": 286,
+"part": "score"
+},
+{
+"id": "chartqa_val:193",
+"group": "22413620001289.png",
+"kind": "open",
+"question": "Which of the following countries has had higher access to clean fuels for cooking over the years, Latvia or Belize?",
+"label": "Latvia",
+"imgname": "22413620001289.png",
+"row": 193,
+"part": "score"
+},
+{
+"id": "chartqa_val:138",
+"group": "50959481003518.png",
+"kind": "open",
+"question": "In which country has the smallest value?",
+"label": "Angola",
+"imgname": "50959481003518.png",
+"row": 138,
+"part": "score"
+},
+{
+"id": "chartqa_val:490",
+"group": "two_col_80552.png",
+"kind": "open",
+"question": "What is the color of smallest segment?",
+"label": "Green",
+"imgname": "two_col_80552.png",
+"row": 490,
+"part": "score"
+},
+{
+"id": "chartqa_val:930",
+"group": "multi_col_100273.png",
+"kind": "open",
+"question": "What is the highest percentage recorded in Happy with current Hours?",
+"label": "69",
+"imgname": "multi_col_100273.png",
+"row": 930,
+"part": "score"
+},
+{
+"id": "chartqa_val:215",
+"group": "47413894001985.png",
+"kind": "open",
+"question": "How many years are Greece's population rate below 35%",
+"label": "1",
+"imgname": "47413894001985.png",
+"row": 215,
+"part": "score"
+},
+{
+"id": "chartqa_val:582",
+"group": "two_col_3683.png",
+"kind": "open",
+"question": "What year did Roche spend the most in?",
+"label": "2020",
+"imgname": "two_col_3683.png",
+"row": 582,
+"part": "score"
+},
+{
+"id": "chartqa_val:216",
+"group": "50000906005823.png",
+"kind": "open",
+"question": "Which country is represented by the red line?",
+"label": "Kenya",
+"imgname": "50000906005823.png",
+"row": 216,
+"part": "score"
+},
+{
+"id": "chartqa_val:956",
+"group": "multi_col_133.png",
+"kind": "open",
+"question": "Which viewer type does of the upper bar in the stacked bars represent?",
+"label": "Occasional viewers",
+"imgname": "multi_col_133.png",
+"row": 956,
+"part": "score"
+},
+{
+"id": "chartqa_val:813",
+"group": "multi_col_20648.png",
+"kind": "open",
+"question": "What is the difference between minimum dietary supplements sold over the years and maximum tonics sold over the years?",
+"label": "37.6",
+"imgname": "multi_col_20648.png",
+"row": 813,
+"part": "score"
+},
+{
+"id": "chartqa_val:663",
+"group": "two_col_41275.png",
+"kind": "open",
+"question": "How many quarters the exchange rate is above 4.5 value?",
+"label": "5",
+"imgname": "two_col_41275.png",
+"row": 663,
+"part": "score"
+},
+{
+"id": "chartqa_val:857",
+"group": "multi_col_60132.png",
+"kind": "open",
+"question": "What is the difference between the largest and the smallest navy blue bar?",
+"label": "49",
+"imgname": "multi_col_60132.png",
+"row": 857,
+"part": "score"
+},
+{
+"id": "chartqa_val:401",
+"group": "10219.png",
+"kind": "open",
+"question": "How many places in the chart have over 50% value?",
+"label": "3",
+"imgname": "10219.png",
+"row": 401,
+"part": "score"
+},
+{
+"id": "chartqa_val:879",
+"group": "multi_col_60541.png",
+"kind": "open",
+"question": "What is the average number of skin cancers in male?",
+"label": "34060",
+"imgname": "multi_col_60541.png",
+"row": 879,
+"part": "score"
+},
+{
+"id": "chartqa_val:341",
+"group": "8214.png",
+"kind": "open",
+"question": "What's the ratio of the smallest Gen X bar and second smallest Silent/Greatest bar?",
+"label": "1.00625",
+"imgname": "8214.png",
+"row": 341,
+"part": "score"
+},
+{
+"id": "chartqa_val:313",
+"group": "4327.png",
+"kind": "open",
+"question": "Is the sum of all values of \"None at all\" is greater than the largest value of the dark blue bar?",
+"label": "No",
+"imgname": "4327.png",
+"row": 313,
+"part": "score"
+},
+{
+"id": "chartqa_val:703",
+"group": "multi_col_267.png",
+"kind": "open",
+"question": "In year 2021, what is the highest percentage value shown?",
+"label": "95",
+"imgname": "multi_col_267.png",
+"row": 703,
+"part": "score"
+},
+{
+"id": "chartqa_val:606",
+"group": "two_col_5857.png",
+"kind": "open",
+"question": "Which film genre is most popular in the United Kingdom as of October 2013?",
+"label": "Action/thriller",
+"imgname": "two_col_5857.png",
+"row": 606,
+"part": "score"
+},
+{
+"id": "chartqa_val:331",
+"group": "5509.png",
+"kind": "open",
+"question": "What is the ratio of people who have confidence in President Trump and those who don't in Venezuela?",
+"label": "0.884722222",
+"imgname": "5509.png",
+"row": 331,
+"part": "score"
+},
+{
+"id": "chartqa_val:390",
+"group": "OECD_PRIVATE_SPENDING_ON_EDUCATION_ARG_RUS_000004.png",
+"kind": "open",
+"question": "What does the red bar represent?",
+"label": "Russia",
+"imgname": "OECD_PRIVATE_SPENDING_ON_EDUCATION_ARG_RUS_000004.png",
+"row": 390,
+"part": "score"
+},
+{
+"id": "chartqa_val:406",
+"group": "10578.png",
+"kind": "open",
+"question": "How many support Euro in Spain?",
+"label": "0.71",
+"imgname": "10578.png",
+"row": 406,
+"part": "score"
+},
+{
+"id": "chartqa_val:95",
+"group": "24259131001104.png",
+"kind": "open",
+"question": "What is the difference between Industry employment percentage in Iran and Kenya??",
+"label": "26.38",
+"imgname": "24259131001104.png",
+"row": 95,
+"part": "score"
+},
+{
+"id": "chartqa_val:90",
+"group": "20822516005121.png",
+"kind": "open",
+"question": "Which country has longest bar?",
+"label": "Malta",
+"imgname": "20822516005121.png",
+"row": 90,
+"part": "score"
+},
+{
+"id": "chartqa_val:424",
+"group": "96134789000993.png",
+"kind": "open",
+"question": "Which price is represented by brown color bar?",
+"label": "Northwest Europe marker price",
+"imgname": "96134789000993.png",
+"row": 424,
+"part": "score"
+},
+{
+"id": "chartqa_val:641",
+"group": "two_col_23297.png",
+"kind": "open",
+"question": "What is the sum of Chief executives and senior officials  and Marketing and sales directors ?",
+"label": "2976.1",
+"imgname": "two_col_23297.png",
+"row": 641,
+"part": "score"
+},
+{
+"id": "chartqa_val:46",
+"group": "01676320003804.png",
+"kind": "open",
+"question": "What is the death rate in the age group 5-14 years old?",
+"label": "0.0034",
+"imgname": "01676320003804.png",
+"row": 46,
+"part": "score"
+},
+{
+"id": "chartqa_val:804",
+"group": "multi_col_20517.png",
+"kind": "open",
+"question": "what is the highest value in blue bar ?",
+"label": "47",
+"imgname": "multi_col_20517.png",
+"row": 804,
+"part": "score"
+},
+{
+"id": "chartqa_val:513",
+"group": "two_col_100022.png",
+"kind": "open",
+"question": "How many channels have higher than 5 million?",
+"label": "3",
+"imgname": "two_col_100022.png",
+"row": 513,
+"part": "score"
+},
+{
+"id": "chartqa_val:721",
+"group": "multi_col_100840.png",
+"kind": "open",
+"question": "What is the ratio between several times a day vs several times a week in male category?",
+"label": "2.576923077",
+"imgname": "multi_col_100840.png",
+"row": 721,
+"part": "score"
+},
+{
+"id": "chartqa_val:360",
+"group": "9812.png",
+"kind": "open",
+"question": "How many categories are there in the chart??",
+"label": "8",
+"imgname": "9812.png",
+"row": 360,
+"part": "score"
+},
+{
+"id": "chartqa_val:904",
+"group": "multi_col_60963.png",
+"kind": "open",
+"question": "What is the prevelance of dietary supplements in men of age group 31-50 between 2003 and 2006 in the US?",
+"label": "44",
+"imgname": "multi_col_60963.png",
+"row": 904,
+"part": "score"
+},
+{
+"id": "chartqa_val:501",
+"group": "two_col_82083.png",
+"kind": "open",
+"question": "What is the median of the three least raised biotech venture capitals?",
+"label": "12000",
+"imgname": "two_col_82083.png",
+"row": 501,
+"part": "score"
+},
+{
+"id": "chartqa_val:762",
+"group": "multi_col_830.png",
+"kind": "open",
+"question": "which year  has the highest single",
+"label": "2018",
+"imgname": "multi_col_830.png",
+"row": 762,
+"part": "score"
+},
+{
+"id": "chartqa_val:627",
+"group": "two_col_21915.png",
+"kind": "open",
+"question": "WHat is the difference between hair care and makeup?",
+"label": "6.12",
+"imgname": "two_col_21915.png",
+"row": 627,
+"part": "score"
+},
+{
+"id": "chartqa_val:736",
+"group": "multi_col_101221.png",
+"kind": "open",
+"question": "What is the percentage of Processor market share in the year end March 2018?",
+"label": "40.6",
+"imgname": "multi_col_101221.png",
+"row": 736,
+"part": "score"
+},
+{
+"id": "chartqa_val:267",
+"group": "1369.png",
+"kind": "open",
+"question": "What's the median value of the green bars?",
+"label": "19",
+"imgname": "1369.png",
+"row": 267,
+"part": "score"
+},
+{
+"id": "chartqa_val:172",
+"group": "08852562005685.png",
+"kind": "open",
+"question": "Which two countries are being compared in the given line graph?",
+"label": "[Africa, Northern America]",
+"imgname": "08852562005685.png",
+"row": 172,
+"part": "score"
+},
+{
+"id": "chartqa_val:900",
+"group": "multi_col_60854.png",
+"kind": "open",
+"question": "How much is the e commerce sales for companies under 50 employees in 2019?",
+"label": "35.6",
+"imgname": "multi_col_60854.png",
+"row": 900,
+"part": "score"
+},
+{
+"id": "chartqa_val:604",
+"group": "two_col_5836.png",
+"kind": "open",
+"question": "What is the highest value of the monthly average earnings per hour of all employees in the US  between May 2020 and May 2021?",
+"label": "30.33",
+"imgname": "two_col_5836.png",
+"row": 604,
+"part": "score"
+},
+{
+"id": "chartqa_val:550",
+"group": "two_col_102450.png",
+"kind": "open",
+"question": "Which year has the highest value?",
+"label": "2013",
+"imgname": "two_col_102450.png",
+"row": 550,
+"part": "score"
+},
+{
+"id": "chartqa_val:24",
+"group": "5975.png",
+"kind": "open",
+"question": "What is the percentage of Iraqi dependents citizen?",
+"label": "0.12",
+"imgname": "5975.png",
+"row": 24,
+"part": "score"
+},
+{
+"id": "chartqa_val:83",
+"group": "15943492005560.png",
+"kind": "open",
+"question": "How much times Madagascar greater than Central europe data?",
+"label": "32",
+"imgname": "15943492005560.png",
+"row": 83,
+"part": "score"
+},
+{
+"id": "chartqa_val:160",
+"group": "81814640000274.png",
+"kind": "open",
+"question": "What is the color of the shortest bar?",
+"label": "Gray",
+"imgname": "81814640000274.png",
+"row": 160,
+"part": "score"
+},
+{
+"id": "chartqa_val:531",
+"group": "two_col_100854.png",
+"kind": "open",
+"question": "What is the sum of cotton socks and children socks?",
+"label": "32",
+"imgname": "two_col_100854.png",
+"row": 531,
+"part": "score"
+},
+{
+"id": "chartqa_val:508",
+"group": "two_col_83441.png",
+"kind": "open",
+"question": "How many types have been considered?",
+"label": "4",
+"imgname": "two_col_83441.png",
+"row": 508,
+"part": "score"
+},
+{
+"id": "chartqa_val:563",
+"group": "two_col_1723.png",
+"kind": "open",
+"question": "What's the percentage of revenue contributes by people under 44?",
+"label": "40.3",
+"imgname": "two_col_1723.png",
+"row": 563,
+"part": "score"
+},
+{
+"id": "chartqa_val:144",
+"group": "66892584000834.png",
+"kind": "open",
+"question": "Which country has highest Pig meat yields ?",
+"label": "United States",
+"imgname": "66892584000834.png",
+"row": 144,
+"part": "score"
+},
+{
+"id": "chartqa_val:841",
+"group": "multi_col_40845.png",
+"kind": "open",
+"question": "What is the total of japan bar?",
+"label": "29",
+"imgname": "multi_col_40845.png",
+"row": 841,
+"part": "score"
+},
+{
+"id": "chartqa_val:901",
+"group": "multi_col_60854.png",
+"kind": "open",
+"question": "How much is the e commerce sales for companies under 250 employees in 2019?",
+"label": "83.4",
+"imgname": "multi_col_60854.png",
+"row": 901,
+"part": "score"
+},
+{
+"id": "chartqa_val:699",
+"group": "multi_col_203.png",
+"kind": "open",
+"question": "What is the difference between maximum number of Gucci stores operated in Emerging Countries over the years and minimum number of stores operated in Western Europe over the years?",
+"label": "123",
+"imgname": "multi_col_203.png",
+"row": 699,
+"part": "score"
+},
+{
+"id": "chartqa_val:585",
+"group": "two_col_3830.png",
+"kind": "open",
+"question": "What percentage did both wholesale and direct to consumer distribution channels account for?",
+"label": "94",
+"imgname": "two_col_3830.png",
+"row": 585,
+"part": "score"
+},
+{
+"id": "chartqa_val:560",
+"group": "two_col_2084.png",
+"kind": "open",
+"question": "Which country has the least amount of seats?",
+"label": "USA",
+"imgname": "two_col_2084.png",
+"row": 560,
+"part": "score"
+},
+{
+"id": "chartqa_val:725",
+"group": "multi_col_101089.png",
+"kind": "open",
+"question": "Which option has an increasing order of Air to hotel to car?",
+"label": "The lowest negotiable rate",
+"imgname": "multi_col_101089.png",
+"row": 725,
+"part": "score"
+},
+{
+"id": "chartqa_val:8",
+"group": "13153.png",
+"kind": "open",
+"question": "Which answer response has the highest value on this graph?",
+"label": "Disapprove",
+"imgname": "13153.png",
+"row": 8,
+"part": "score"
+},
+{
+"id": "chartqa_val:894",
+"group": "multi_col_60811.png",
+"kind": "open",
+"question": "What is the value of frozen fruits?",
+"label": "24",
+"imgname": "multi_col_60811.png",
+"row": 894,
+"part": "score"
+},
+{
+"id": "chartqa_val:712",
+"group": "multi_col_100631.png",
+"kind": "open",
+"question": "Find the missing category in the series,  Republicans, Independents, Total ?",
+"label": "Democrats",
+"imgname": "multi_col_100631.png",
+"row": 712,
+"part": "score"
+},
+{
+"id": "chartqa_val:475",
+"group": "two_col_62140.png",
+"kind": "open",
+"question": "What is the ratio between KFC vs Taco Bell?",
+"label": "2.623",
+"imgname": "two_col_62140.png",
+"row": 475,
+"part": "score"
+},
+{
+"id": "chartqa_val:651",
+"group": "two_col_24100.png",
+"kind": "open",
+"question": "What is the sum all the blue bar?",
+"label": "38",
+"imgname": "two_col_24100.png",
+"row": 651,
+"part": "score"
+},
+{
+"id": "chartqa_val:29",
+"group": "16968.png",
+"kind": "open",
+"question": "What is the percentage of both and don't know?",
+"label": "[4, 9]",
+"imgname": "16968.png",
+"row": 29,
+"part": "score"
+},
+{
+"id": "chartqa_val:694",
+"group": "two_col_60328.png",
+"kind": "open",
+"question": "Which colored segment makes a right angle?",
+"label": "blue",
+"imgname": "two_col_60328.png",
+"row": 694,
+"part": "score"
+},
+{
+"id": "chartqa_val:254",
+"group": "OECD_CRUDE_OIL_IMPORT_PRICES_PRT_000090.png",
+"kind": "open",
+"question": "Is the crude oil import price greater than 25$/barrel in 1984?",
+"label": "Yes",
+"imgname": "OECD_CRUDE_OIL_IMPORT_PRICES_PRT_000090.png",
+"row": 254,
+"part": "score"
+},
+{
+"id": "chartqa_val:183",
+"group": "16918615006273.png",
+"kind": "open",
+"question": "Which age group saw the maximum change in the death rate due to tuberculosis over the years?",
+"label": "Under-5s",
+"imgname": "16918615006273.png",
+"row": 183,
+"part": "score"
+},
+{
+"id": "chartqa_val:537",
+"group": "two_col_101081.png",
+"kind": "open",
+"question": "What is the value of the highest bar?",
+"label": "408",
+"imgname": "two_col_101081.png",
+"row": 537,
+"part": "score"
+},
+{
+"id": "chartqa_val:677",
+"group": "two_col_42904.png",
+"kind": "open",
+"question": "Which country has 0.3 difference when compared with Poland?",
+"label": "Austria",
+"imgname": "two_col_42904.png",
+"row": 677,
+"part": "score"
+},
+{
+"id": "chartqa_val:492",
+"group": "two_col_62581.png",
+"kind": "open",
+"question": "How many troughs are there in the data line?",
+"label": "4",
+"imgname": "two_col_62581.png",
+"row": 492,
+"part": "score"
+},
+{
+"id": "chartqa_val:69",
+"group": "10688218006528.png",
+"kind": "open",
+"question": "What is the difference between red and blue bar?",
+"label": "0.56",
+"imgname": "10688218006528.png",
+"row": 69,
+"part": "score"
+},
+{
+"id": "chartqa_val:123",
+"group": "40465131005314.png",
+"kind": "open",
+"question": "Is the average value of Andean Latin America and Cambodia more than the value of Thailand?",
+"label": "Yes",
+"imgname": "40465131005314.png",
+"row": 123,
+"part": "score"
+},
+{
+"id": "chartqa_val:795",
+"group": "multi_col_20326.png",
+"kind": "open",
+"question": "What is the difference in the percentage between the share share of children participating in gym, gymnastics, trampolining or climbing frame in the last 4 weeks in England among 5-10 year olds between the years 2012 and 2013?",
+"label": "2",
+"imgname": "multi_col_20326.png",
+"row": 795,
+"part": "score"
+},
+{
+"id": "chartqa_val:634",
+"group": "two_col_6389.png",
+"kind": "open",
+"question": "What is the maximum number of freelance workers?",
+"label": "59",
+"imgname": "two_col_6389.png",
+"row": 634,
+"part": "score"
+},
+{
+"id": "chartqa_val:832",
+"group": "multi_col_40524.png",
+"kind": "open",
+"question": "The shortest light blue bar minus the tallest dark blue bar yields what value?",
+"label": "17",
+"imgname": "multi_col_40524.png",
+"row": 832,
+"part": "score"
+},
+{
+"id": "chartqa_val:245",
+"group": "94762172006566.png",
+"kind": "open",
+"question": "In what year did Australia reach its peak?",
+"label": "1980",
+"imgname": "94762172006566.png",
+"row": 245,
+"part": "score"
+},
+{
+"id": "chartqa_val:80",
+"group": "15143133009400.png",
+"kind": "open",
+"question": "The value is 40.49, find the category?",
+"label": "Kidney cancer",
+"imgname": "15143133009400.png",
+"row": 80,
+"part": "score"
+},
+{
+"id": "chartqa_val:669",
+"group": "two_col_42250.png",
+"kind": "open",
+"question": "What is the value of the Yes opinion adds to the difference between No answer and No?",
+"label": "80",
+"imgname": "two_col_42250.png",
+"row": 669,
+"part": "score"
+},
+{
+"id": "chartqa_val:605",
+"group": "two_col_5836.png",
+"kind": "open",
+"question": "What is the difference in the monthly average earnings per hour of all employees in the US  between May 2020 and May 2021",
+"label": "0.59",
+"imgname": "two_col_5836.png",
+"row": 605,
+"part": "score"
+},
+{
+"id": "chartqa_val:510",
+"group": "two_col_83479.png",
+"kind": "open",
+"question": "Which has the lowest Revenue of selected home and garden products retailers in Germany in 2013?",
+"label": "Max Bahr",
+"imgname": "two_col_83479.png",
+"row": 510,
+"part": "score"
+},
+{
+"id": "chartqa_val:949",
+"group": "multi_col_80825.png",
+"kind": "open",
+"question": "What is the average of highest values of male and female?",
+"label": "70.445",
+"imgname": "multi_col_80825.png",
+"row": 949,
+"part": "score"
+},
+{
+"id": "chartqa_val:939",
+"group": "multi_col_80501.png",
+"kind": "open",
+"question": "What is the ratio of fixed broadband in the years 2018 and 2019?",
+"label": "1",
+"imgname": "multi_col_80501.png",
+"row": 939,
+"part": "score"
+},
+{
+"id": "chartqa_val:409",
+"group": "11124.png",
+"kind": "open",
+"question": "What is the ratio between  Mostly good and Mostly bad in Democrat Feb 2015?",
+"label": "3.22222",
+"imgname": "11124.png",
+"row": 409,
+"part": "score"
+}
+]
