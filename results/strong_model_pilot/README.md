@@ -267,6 +267,75 @@ Files: `d1_see_link.json` (the four timelines and every answer), `d1_see_link_re
 **Not done:** the 3B reading the 8B's three-level notes (`python notes_to_student.py run --notes
 d1_notes_api_qwen3_vl_8b`, needs a GPU). Given the table above, a gain is not expected.
 
+## Split the question, find the step by comparing with a reference (hosted 8B + Sonnet, 2026-12-08)
+
+The general version of the idea, with nothing designed for video (`src/ref_locator.py`; reading rule fixed in the file
+before the run). Sonnet splits each question into 2 to 4 steps (E6e's split prompt and examples). The hosted
+Qwen3-VL-8B answers every step; Sonnet answers every step too, without the main question or the options; Sonnet then
+judges from text whether the two answers to each step agree. The 8B answers the main question again with a note
+about one step ("About this step: ... A larger model answered: ..."), once for every step, so every way of choosing
+a step is scored from the same answers. Perception Test video, 3 options, chance 33%, all 100 questions; 334 steps,
+3.34 per question.
+
+| What the 8B gets | Right % | Minus no help |
+|---|---|---|
+| no help | 54.0 [44.6, 63.6] | |
+| a random step (mean over the steps) | 51.9 | -2.1 [-9.8, +5.6] |
+| **method: the first step where it differs from the reference** | 51.0 | -3.0 [-12.7, +6.1] |
+| control: the first step where it agrees with the reference | 49.0 | -5.0 [-14.0, +4.0] |
+| every step in one note | 58.0 | +4.0 [-7.8, +15.2] |
+| control: the chosen step's note of another question | 45.0 | -9.0 [-17.3, -1.0] |
+| best single step or no help, picked afterwards | 75.0 | +21.0 [+13.1, +29.0] |
+
+- **The locator does not work**: method minus random step -0.9 [-6.6, +4.8]; AUC of "differs from the reference" for
+  "this step's note turned a wrong answer right" 0.510.
+- **The reason is not the choice of step. A note about one step does not help, whichever step it is.** On questions
+  the 8B had wrong, a step's note fixed the answer for 24.5% of differing steps and 25.0% of agreeing steps; on
+  questions it had right, it broke 24.5% and 26.9%. So a single-step note changes about a quarter of the answers in
+  both directions, and the net effect is zero.
+- This holds where the reference is reliable: on the 74 questions Sonnet answers right, no help 60.8, random step
+  60.5, method 60.8.
+- **"Picked afterwards" is not evidence that useful help exists.** It takes the best of about 4 answers per question,
+  and those answers flip at random a quarter of the time, so it is high by construction (75.0%). The same caution
+  applies to E6e's ceiling row (56.3% on video).
+- All steps in one note: +4.0 with a range that includes 0. Sonnet's timeline note gives this same reader +15 on
+  these questions (section above). Step answers written without the main question are pieces; the timeline is the
+  whole account.
+- The judge called 58.7% of the 8B's step answers different from the reference, and 96 of 100 questions have at least
+  one such step, so "differs" separates few questions. The judge's calls were not checked by hand.
+
+### The same on photos and charts (2026-12-08)
+
+The same code on the first 100 VSR photo questions (yes / no, chance 50%) and the first 100 ChartQA questions (a number
+within 5%), `ref_locator.py all --domain d2|d3`.
+
+| What the 8B gets | Photos, right % | minus no help | Charts, right % | minus no help |
+|---|---|---|---|---|
+| no help | 90.0 | | 69.0 | |
+| a random step | 89.4 | -0.6 [-4.8, +3.6] | 69.8 | +0.7 [-3.2, +5.2] |
+| **method: first step that differs from the reference** | 86.0 | -4.0 [-9.1, +0.0] | 69.0 | +0.0 [-4.0, +4.0] |
+| control: first step that agrees | 92.0 | +2.0 [-3.0, +7.0] | 71.0 | +2.0 [-2.9, +7.1] |
+| every step in one note | 85.0 | -5.0 [-12.1, +2.0] | 74.0 | +5.0 [-3.0, +13.1] |
+| control: the chosen step's note of another question | 91.0 | +1.0 [-5.0, +7.0] | 68.0 | -1.0 [-5.1, +3.1] |
+| best single step or no help, picked afterwards | 98.0 | +8.0 [+3.0, +13.9] | 77.0 | +8.0 [+3.0, +13.7] |
+
+- Method minus random step: photos -3.4 [-7.5, +0.5], charts -0.7 [-4.8, +3.1]. AUC 0.510 and 0.530. **The locator
+  works on none of the three sets, and no single-step note is above no help on any of them.**
+- On photos the method is below the agreeing-step control (-6.0 [-11.9, -1.0]): a note on a step where the 8B differs
+  from Sonnet more often breaks a right answer (7.2% of such steps, 4.3% of agreeing steps). On this set 7 of
+  Sonnet's 12 own errors were debatable references (section above), so "differs from Sonnet" is not "wrong".
+- Steps judged different: photos 31.3% (64 questions with at least one), charts 21.5% (38 questions).
+- Cost: $0.056 (photos) and $0.088 (charts). Files: `d2_ref_locator.json`, `d3_ref_locator.json` and their reports.
+
+One judged pair read during the test run was strict: "separate, on a wooden board" against "separate, on a plate" was
+called different although the step asked only whether the two objects are separate. The judge was left unchanged so
+that the three sets use the same one.
+
+Limits: one run, 100 questions per set; the small model is the hosted 8B and the reference, splitter, judge and helper are
+all Sonnet, so this is not E6e's 3B + 7B setting; 7 of the 96 chosen steps have a reference answer that contains an
+option's text. Cost: $0.43 of API credit and about 300 Sonnet calls. Files: `d1_ref_locator.json` (steps, both
+models' answers, judgements, every answer), `d1_ref_locator_report.md`.
+
 ## Where Sonnet is wrong on video (read on 2026-12-01, no new calls)
 
 The 26 questions Sonnet got wrong with the plain question, by kind of question:
