@@ -1,0 +1,39 @@
+{
+  "schema": "team-owners-v2",
+  "default_owner": "yitong",
+  "members": {
+    "yitong": {"roles": ["member", "integrator"], "branch_prefixes": ["team/yitong-", "team/shared-"]},
+    "nate": {"roles": ["member"], "branch_prefixes": ["team/nate-"]},
+    "elaine": {"roles": ["member"], "branch_prefixes": ["team/elaine-"]}
+  },
+  "paths": [
+    ["agent/team/tools/timeline.py", "nate"],
+    ["agent/team/tools/spatial.py", "nate"],
+    ["tests/test_team_timeline.py", "nate"],
+    ["tests/test_team_spatial.py", "nate"],
+    ["tests/fixtures/team/timeline/", "nate"],
+    ["tests/fixtures/team/spatial/", "nate"],
+    ["docs/team/timeline.md", "nate"],
+    ["results/team_2026_12_09/nate/", "nate"],
+    ["agent/team/tools/chart_table.py", "elaine"],
+    ["tests/test_team_chart_table.py", "elaine"],
+    ["tests/fixtures/team/chart_table/", "elaine"],
+    ["docs/team/chart_table.md", "elaine"],
+    ["results/team_2026_12_09/elaine/", "elaine"],
+    ["results/team_2026_12_09/yitong/", "yitong"]
+  ],
+  "domains": {
+    "d1": {"submitters": ["yitong"], "tools": {"timeline": "nate"}},
+    "timeline": {"submitters": ["nate"], "kind": "tool_diagnostic", "tools": {"timeline": "nate"}},
+    "d2": {"submitters": ["nate"], "tools": {"spatial": "nate"}},
+    "d3": {"submitters": ["elaine"], "tools": {"chart_table": "elaine"}},
+    "d4": {"submitters": ["yitong"], "tools": {"crop": "yitong"}},
+    "central": {"submitters": ["yitong"], "kind": "central_replay", "requires_source_run": true, "tools": {}}
+  },
+  "tool_files": {
+    "timeline": "agent/team/tools/timeline.py",
+    "spatial": "agent/team/tools/spatial.py",
+    "crop": "agent/team/tools/crop.py",
+    "chart_table": "agent/team/tools/chart_table.py"
+  }
+}

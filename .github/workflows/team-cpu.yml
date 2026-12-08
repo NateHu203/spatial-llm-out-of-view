@@ -1,0 +1,67 @@
+# Team CPU checks (INSTRUCTIONS_v2 sections 3.2 and 5.0). Unprivileged pull_request event, no secrets.
+# Job names `tests` and `ownership` are the stable names to select as required checks in branch protection,
+# together with "Require branches to be up to date before merging" (review v0.6 section 4).
+name: team-cpu
+
+on:
+  pull_request:
+    branches: [evidence-pipeline]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # the PR merge ref: the prospective merge is what gets tested
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the CPU test environment
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements/team-ci.txt
+      - name: Full test suite
+        run: python -m pytest tests -q
+
+  ownership:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Candidate (read as data only; its code is never run)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: candidate
+      - name: Trusted policy and checker from the PR's current base commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Ownership check
+        env:
+          TEAM_IDENTITIES: ${{ vars.TEAM_IDENTITIES }}
+          BRANCH: ${{ github.head_ref }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ ! -f trusted/tools/check_ownership.py ] || [ ! -f trusted/configs/team/owners.json ]; then
+            echo '{"result": "manual-setup-review-required", "reason": "no trusted policy/checker at the base commit"}'
+            exit 1
+          fi
+          EXTRA=""
+          case "$BRANCH" in
+            team/shared-onbehalf-*) MODE=on-behalf; EXTRA="--on-behalf auto --paths auto --check-trailer" ;;
+            team/shared-*) MODE=integrator ;;
+            *) MODE=member ;;
+          esac
+          # on-behalf (review v0.7 R10): YiTong's branch team/shared-onbehalf-<member>-<topic> may only touch that
+          # member's files, and every commit must carry a Co-authored-by trailer naming the member.
+          python trusted/tools/check_ownership.py --repo candidate --mode "$MODE" --member auto $EXTRA \
+            --base "$BASE_SHA" --head "$HEAD_SHA" --policy trusted/configs/team/owners.json \
+            --branch "$BRANCH" --author "$AUTHOR" --identities /nonexistent
