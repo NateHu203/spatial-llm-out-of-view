@@ -1,6 +1,6 @@
 # Runbook v2: Elaine Zhang (D3 charts: no-tool controls, then the chart-table tool)
 
-**Tracked copy for release `team-v1`** (2026-12-08) of Elaine's runbook. Start with [README.md](README.md) for what is ready, where to run and how to install.
+**Tracked copy for release `team-v1.1`** (2026-12-09) of Elaine's runbook. Start with [README.md](README.md) for what is ready, where to run and how to install.
 
 **Assignment** (option A, confirmed; YiTong's plan §2.3):
 - **Why D3 has a tool after all.** On 2026-12-07 a check gave the 7B the chart's true data table. Its short note
@@ -43,9 +43,13 @@ python -m pip install --upgrade pip
 
 ## 2. Get the approved release [after R0]
 
+**Which release (2026-12-09):** use **`team-v1.1`** for every new attempt. It is `team-v1` plus the D2 and D4 tool arms and a forced-arm prompt without "skip". An attempt started under `team-v1` is finished and exported under `team-v1`; one attempt never mixes releases. A `team-v1` approval does not fit a `team-v1.1` job (the release is part of `spec_id`): dry-run again and send YiTong the new `spec_id`.
+
+For D3 the two releases give the same results: the chart tool runs directly and never uses the changed prompt.
+
 ```bash
 git fetch origin --tags
-git show team-v1-descriptor:docs/team/releases/team-v1.json
+git show team-v1.1-descriptor:docs/team/releases/team-v1.1.json
 git switch -c team/elaine-dec09 <executable_commit from that file>
 # the whole platform lock (Colab: requirements/locks/team-linux.txt), then check that nothing differs:
 python -m pip install --extra-index-url https://download.pytorch.org/whl/cu130 -r requirements/locks/team-linux.txt
@@ -53,7 +57,7 @@ python -m tools.team_run doctor                    # environment.mismatches must
 python -m tools.team_models check --protocol configs/team/protocol_v1.json      # offline; lists what is missing
 ```
 
-Production runs (`--release team-v1`) use the exact executable checkout (`git switch --detach
+Production runs (`--release team-v1.1`) use the exact executable checkout (`git switch --detach
 <executable_commit>`). Edits to your tool under test run with `--candidate`, and are never production (v0.6 C1).
 
 ## 3. D3 no-tool arms first [after R0; each GPU job needs an approval record from YiTong]
@@ -61,8 +65,8 @@ Production runs (`--release team-v1`) use the exact executable checkout (`git sw
 ```bash
 read -r -p "Verified D3 bundle path: " TEAM_BUNDLE
 python -m tools.team_run validate-data --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE"
-python -m tools.team_run smoke --release team-v1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --n 3 --arms no_tool --approval approvals/<smoke-id>.json
-OUT=$(python -m tools.team_run run --release team-v1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --split dev --phase frozen --arms no_tool --approval approvals/<run-id>.json) || { echo "run failed"; exit 1; }
+python -m tools.team_run smoke --release team-v1.1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --n 3 --arms no_tool --approval approvals/<smoke-id>.json
+OUT=$(python -m tools.team_run run --release team-v1.1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --split dev --phase frozen --arms no_tool --approval approvals/<run-id>.json) || { echo "run failed"; exit 1; }
 NOTOOL_RUN=$(python -c "import json,sys; print(json.loads(sys.argv[1].splitlines()[-1])['RUN_PATH'])" "$OUT")
 # if interrupted: python -m tools.team_run resume --run "$NOTOOL_RUN" --approval approvals/<same id>.json
 python -m tools.team_run export --run "$NOTOOL_RUN"          # an early, partial (four-arm) D3 release
@@ -89,12 +93,12 @@ python -m pytest tests -q
 ```
 
 **Step B: table fidelity on 100 dev charts** (one approval per backend). Both commands use the same released
-version, `team-v1`, as the step C comparison, so the table is read with the same settings in both steps (review v1.1
+version, `team-v1.1`, as the step C comparison, so the table is read with the same settings in both steps (review v1.1
 U1, U5):
 
 ```bash
-python -m tools.team_run table-fidelity --release team-v1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --backend vlm_readout --n 100 --approval approvals/<id>.json
-python -m tools.team_run table-fidelity --release team-v1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --backend deplot      --n 100 --approval approvals/<id>.json
+python -m tools.team_run table-fidelity --release team-v1.1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --backend vlm_readout --n 100 --approval approvals/<id>.json
+python -m tools.team_run table-fidelity --release team-v1.1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --backend deplot      --n 100 --approval approvals/<id>.json
 ```
 
 - **Picture size.** `vlm_readout` reads each chart at the same D3 picture size as every other 7B and 3B call:
@@ -113,7 +117,7 @@ Look at 10 tables side by side with the true ones and note systematic errors (un
 it):
 
 ```bash
-OUT=$(python -m tools.team_run run --release team-v1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --split dev --phase frozen --arms all --backend <backend YiTong picks from step B> --approval approvals/<cmp-id>.json) || { echo "run failed"; exit 1; }
+OUT=$(python -m tools.team_run run --release team-v1.1 --config configs/team/d3_chartqa.json --bundle "$TEAM_BUNDLE" --split dev --phase frozen --arms all --backend <backend YiTong picks from step B> --approval approvals/<cmp-id>.json) || { echo "run failed"; exit 1; }
 CMP_RUN=$(python -c "import json,sys; print(json.loads(sys.argv[1].splitlines()[-1])['RUN_PATH'])" "$OUT")
 # do NOT export yet: the failure audit (step D) goes into the export, and an export can never be edited afterwards
 ```

@@ -1,6 +1,6 @@
 # Runbook v2: YiTong Li (integrator: setup, shared release, D1/D4, central work)
 
-**Tracked copy for release `team-v1`** (2026-12-08) of YiTong's runbook. Start with [README.md](README.md) for what is ready, where to run and how to install.
+**Tracked copy for release `team-v1.1`** (2026-12-09) of YiTong's runbook. Start with [README.md](README.md) for what is ready, where to run and how to install.
 YiTong's private plan. The assistant writes files and runs CPU tests; **every Git action and setting below is
 yours.** Commands marked [after R0] exist once the shared code is written.
 
