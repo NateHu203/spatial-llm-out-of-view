@@ -1,0 +1,164 @@
+{
+ "accuracy": {
+  "3b_direct": 84.33333333333333,
+  "7b_direct": 86.66666666666667,
+  "note_forced_tool": 77.33333333333333,
+  "note_selective": 79.0,
+  "note_shuffled": 78.0,
+  "note_skip": 78.66666666666667
+ },
+ "bundle_items_in_split": 300,
+ "cap_hits": {
+  "3b_direct": 0,
+  "7b_direct": 0,
+  "note_forced_tool": 0,
+  "note_selective": 0,
+  "note_shuffled": 0,
+  "note_skip": 0
+ },
+ "code_status": "production",
+ "cost_convention": "ms_total = wall time this row experienced in the attempt's batched schedule (a schedule-dependent allocation, not a deployment cost). cost_components separate load/switch from inference and tool time; warm per-arm cost = inference + tool. note_shuffled reuses the donor's cached note and excludes its cost (it is a control, not a deployable arm).",
+ "domain": "d2",
+ "eligibility_assessed": "at export; central summaries re-assess against the run's own release",
+ "eligibility_reasons": [],
+ "eligible_for_claims": true,
+ "failed": {
+  "3b_direct": 0,
+  "7b_direct": 0,
+  "note_forced_tool": 0,
+  "note_selective": 0,
+  "note_shuffled": 0,
+  "note_skip": 0
+ },
+ "fallback_rate": {
+  "note_forced_tool": 0.4533333333333333,
+  "note_selective": 0.14666666666666667
+ },
+ "groups": 265,
+ "invalid_action_rate": {
+  "note_forced_tool": 0.0,
+  "note_selective": 0.0
+ },
+ "member": "nate",
+ "n_items": 300,
+ "paired": {
+  "3b_direct - note_skip": {
+   "breaks": 18,
+   "ci": [
+    1.03,
+    10.42
+   ],
+   "diff": 5.67,
+   "fixes": 35,
+   "groups": 265,
+   "n": 300
+  },
+  "7b_direct - 3b_direct": {
+   "breaks": 11,
+   "ci": [
+    -1.03,
+    5.8
+   ],
+   "diff": 2.33,
+   "fixes": 18,
+   "groups": 265,
+   "n": 300
+  },
+  "7b_direct - note_skip": {
+   "breaks": 8,
+   "ci": [
+    4.07,
+    12.05
+   ],
+   "diff": 8.0,
+   "fixes": 32,
+   "groups": 265,
+   "n": 300
+  },
+  "note_forced_tool - 3b_direct": {
+   "breaks": 38,
+   "ci": [
+    -11.8,
+    -2.33
+   ],
+   "diff": -7.0,
+   "fixes": 17,
+   "groups": 265,
+   "n": 300
+  },
+  "note_forced_tool - note_skip": {
+   "breaks": 16,
+   "ci": [
+    -4.67,
+    2.03
+   ],
+   "diff": -1.33,
+   "fixes": 12,
+   "groups": 265,
+   "n": 300
+  },
+  "note_selective - 3b_direct": {
+   "breaks": 34,
+   "ci": [
+    -10.0,
+    -0.96
+   ],
+   "diff": -5.33,
+   "fixes": 18,
+   "groups": 265,
+   "n": 300
+  },
+  "note_selective - note_skip": {
+   "breaks": 4,
+   "ci": [
+    -1.66,
+    2.33
+   ],
+   "diff": 0.33,
+   "fixes": 5,
+   "groups": 265,
+   "n": 300
+  },
+  "note_shuffled - 3b_direct": {
+   "breaks": 24,
+   "ci": [
+    -10.03,
+    -2.96
+   ],
+   "diff": -6.33,
+   "fixes": 5,
+   "groups": 265,
+   "n": 300
+  },
+  "note_shuffled - note_skip": {
+   "breaks": 25,
+   "ci": [
+    -5.12,
+    3.95
+   ],
+   "diff": -0.67,
+   "fixes": 23,
+   "groups": 265,
+   "n": 300
+  },
+  "note_skip - 3b_direct": {
+   "breaks": 35,
+   "ci": [
+    -10.42,
+    -1.03
+   ],
+   "diff": -5.67,
+   "fixes": 18,
+   "groups": 265,
+   "n": 300
+  }
+ },
+ "run_id": "nate-d2-frozen-56fbde7f41ad-20261209T073959Z-0160ad",
+ "scorer": "team-scoring-v1 (copy of src/e6a.py correct/_norm/_num, 2026-11-26)",
+ "status": "complete",
+ "tool_use_rate": {
+  "note_forced_tool": 1.0,
+  "note_selective": 0.35
+ },
+ "unavailable_arms": {}
+}
