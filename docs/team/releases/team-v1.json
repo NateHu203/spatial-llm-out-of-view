@@ -1,0 +1,90 @@
+{
+ "executable_commit": "6f05eedb2d91b4d88d3366ec9fc7847f57631b9d",
+ "execution_digest": {
+  "linux": "82ac6e853b7eec76642372a59a46040310795798a9d23103020bfe1024eaf6b0",
+  "windows": "bb3131ec6991207cbfa809427e66f7e228229f35c1b593bf2e6cba0b459bc7cf"
+ },
+ "notes": [
+  "Readiness lists only tool arms backed by a candidate GPU smoke of the same execution digest; no-tool arms of every domain need no readiness entry.",
+  "D1, D2 and D4 tool arms are not production in team-v1 (no tool smoke yet; D1 needs a production timeline backend). Their no-tool arms run on bundles cut from the frozen allocations in protocol_v1.json.",
+  "Smokes check mechanics only (completion, budgets, failures), never accuracy."
+ ],
+ "platforms": {
+  "linux": "Google Colab L4 or A100 (smoked: L4)",
+  "windows": "local NVIDIA GPU >= 24 GB (smoked: RTX 5090 Laptop)"
+ },
+ "readiness": {
+  "d3": {
+   "deplot": {
+    "note_forced_tool": "production",
+    "note_selective": "production",
+    "table_fidelity": "production"
+   },
+   "vlm_readout": {
+    "note_forced_tool": "production",
+    "note_selective": "production",
+    "table_fidelity": "production"
+   }
+  }
+ },
+ "release": "team-v1",
+ "released": "2026-12-09",
+ "smoke_evidence": [
+  {
+   "all_ok": true,
+   "arms": [
+    "3b_direct",
+    "7b_direct",
+    "note_skip",
+    "note_shuffled",
+    "note_forced_tool",
+    "note_selective"
+   ],
+   "backend": "vlm_readout",
+   "command": "smoke",
+   "rows": 60,
+   "run_id": "yitong-d3-smoke-66152d658282-20261208T233148Z-629baf"
+  },
+  {
+   "all_ok": true,
+   "arms": [
+    "note_forced_tool",
+    "note_selective"
+   ],
+   "backend": "deplot",
+   "command": "smoke",
+   "rows": 20,
+   "run_id": "yitong-d3-smoke-ccfd35da6803-20261208T233428Z-954a52"
+  },
+  {
+   "backend": "deplot",
+   "charts": 10,
+   "command": "table-fidelity",
+   "run_id": "yitong-d3-table-fidelity-b8f93efb1f0a-20261208T233702Z-333862"
+  },
+  {
+   "backend": "vlm_readout",
+   "charts": 10,
+   "command": "table-fidelity",
+   "run_id": "yitong-d3-table-fidelity-c6ac6f9abff8-20261208T233612Z-ef8901"
+  },
+  {
+   "all_ok": true,
+   "arms": [
+    "3b_direct",
+    "7b_direct",
+    "note_skip",
+    "note_shuffled",
+    "note_forced_tool",
+    "note_selective"
+   ],
+   "backend": "vlm_readout",
+   "command": "smoke",
+   "peak_gpu_mib": 16762,
+   "platform": "linux (Colab L4)",
+   "rows": 60,
+   "run_id": "yitong-d3-smoke-4922c1ec56f4 (Colab, TEAM_WORK on Drive)",
+   "spec_id": "4922c1ec56f42f6b18fcafab6f18237442cbcc8ee25b2f158f19d8f0c25d24cb"
+  }
+ ]
+}
