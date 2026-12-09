@@ -138,6 +138,10 @@ def test_cli_checks_before_any_worker(tmp_path, bundle, monkeypatch, capsys):
     def boom(*a, **k):
         raise AssertionError('worker started')
     monkeypatch.setattr(worker, 'WorkerClient', boom)
+    # the model-file preflight reads the local Hugging Face cache; CI has no weights, and this test is about the checks
+    # that come before any worker, so the preflight answers with fixed identities here
+    from tools import team_run
+    monkeypatch.setattr(team_run, 'preflight_models', lambda a, cfg, arms: {'helper': dict(role='helper', files={'x': '0' * 64})})
     base = ['--config', 'configs/team/d3_chartqa.json', '--bundle', bundle, '--member', 'elaine', '--work', str(tmp_path / 'w')]
     assert _cli('smoke', *base, '--candidate', '--n', '0') == 2
     assert _cli('smoke', *base, '--candidate', '--n', '11') == 2
