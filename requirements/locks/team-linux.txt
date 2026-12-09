@@ -1,0 +1,61 @@
+# Platform lock: linux (Google Colab, NVIDIA L4 runtime). Frozen 2026-12-08 on Python 3.13.16 from the
+# Colab GPU image after installing the required runtime packages at the tested versions. Required runtime
+# packages and their installed dependency closure, one name==version per line. Install with:
+#   python -m pip install --extra-index-url https://download.pytorch.org/whl/cu130 -r requirements/locks/team-linux.txt
+# Production runs refuse any mismatch (tools/team_run.py environment_attestation).
+accelerate==1.16.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+cuda-bindings==13.0.3
+cuda-pathfinder==1.9.1
+cuda-toolkit==13.0.3.0
+filelock==4.3.2
+fsspec==2026.6.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore2==2.17.0
+httpx2==2.17.0
+huggingface-hub==2.2.0
+idna==3.20
+jinja2==3.1.6
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mpmath==1.3.0
+networkx==3.7
+numpy==2.5.2
+nvidia-cublas==13.1.1.3
+nvidia-cuda-nvrtc==13.0.88
+nvidia-cudnn-cu13==9.24.0.43
+nvidia-cusparselt-cu13==0.8.1
+nvidia-nccl-cu13==2.30.7
+nvidia-nvshmem-cu13==3.4.5
+packaging==26.4
+pandas==3.0.5
+pillow==12.3.0
+psutil==5.9.5
+pyarrow==26.0.1
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+python-dateutil==2.9.0.post0
+pyyaml==6.0.4
+regex==2025.11.3
+rich==13.9.4
+safetensors==0.8.0
+setuptools==80.10.2
+shellingham==1.5.4
+six==1.17.0
+sympy==1.14.0
+tokenizers==0.23.3
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+tqdm==4.67.3
+transformers==5.19.0
+triton==3.8.0
+truststore==0.10.5
+typer==0.29.3
+typing-extensions==4.16.0
+typing-inspection==0.4.5

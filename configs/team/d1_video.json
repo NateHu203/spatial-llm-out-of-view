@@ -1,0 +1,22 @@
+{
+ "schema_version": "team-v1",
+ "protocol": "configs/team/protocol_v1.json",
+ "domain": "d1",
+ "media": "video",
+ "tool": "timeline",
+ "backends": [
+  "fixture"
+ ],
+ "scorer": "exact",
+ "note_extra": null,
+ "arms": {
+  "3b_direct": "applicable",
+  "7b_direct": "applicable",
+  "note_skip": "applicable",
+  "note_shuffled": "applicable",
+  "note_forced_tool": "tool",
+  "note_selective": "tool",
+  "d1_7b_facts_then_7b_answer": "applicable"
+ },
+ "comment": "arms: applicable = always available; tool = needs a ready backend for the requested (arm, backend); not_applicable = never part of this domain. Readiness is NOT stored here (it lives in the release descriptor)."
+}
