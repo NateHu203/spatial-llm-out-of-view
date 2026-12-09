@@ -33,7 +33,6 @@ from .schema import ARMS, TOOL_ARMS, ToolObservation, project
 from .tools import get_tool
 
 STAGES = ('H1', 'T', 'H2', 'S')
-FORCED_SUFFIX = '\nYou must use the tool for this question.'
 READINESS = ('production', 'candidate', 'fixture_only', 'failed', 'unavailable')
 RUNNABLE = {'production': ('production',), 'candidate': ('production', 'candidate'),
             'development': ('production', 'candidate', 'fixture_only')}
@@ -175,7 +174,7 @@ class Runner:
             return dict(action=dict(action=self.cfg['tool'], arguments={}), action_valid=True, action_reason='',
                         action_tokens=0, forced_dispatched=True)
         pin = self.pins[it.item_id]
-        prompt = helper.action_prompt(self.proto, self.cfg, pin) + (FORCED_SUFFIX if arm == 'note_forced_tool' else '')
+        prompt = helper.action_prompt(self.proto, self.cfg, pin, forced=arm == 'note_forced_tool')   # team-v1.1
         r = self._gen(prompt, pin.media_paths, self.proto['generation']['action_max_new'])
         act, why = parse_action(r['text'], self.cfg['tool'])
         out = dict(action=act, action_valid=act is not None, action_reason=why, action_tokens=r['n_tok'], forced_dispatched=False)

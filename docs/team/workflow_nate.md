@@ -84,9 +84,11 @@ Open a PR into `evidence-pipeline` and ask YiTong (or Elaine) to review.
   allocation fixes once which photo belongs to which split. `validate-data` checks every question against it.
 - **Never edit or re-export the bundle.** If you need another size or relation population, ask YiTong. It needs a new,
   reviewed allocation, and edited bundles can't support a claim.
-- **Tool arms:** `note_forced_tool` and `note_selective` with `grounding_dino` count only after a D2 tool smoke marks
-  them `production` in the release descriptor. Until then, `--release team-v1` runs the four no-tool arms, and the
-  tool arms report "unavailable". Practise the tool arms with `--candidate`; those results never count.
+- **Tool arms:** `note_forced_tool` and `note_selective` with `grounding_dino` are `production` from release
+  **`team-v1.1`** (D2 detector smoke passed on 2026-12-09). Use `--release team-v1.1` and its executable commit for
+  your frozen run, **once, with all six arms in one attempt**. In `team-v1.1` the forced arm's prompt offers only the
+  tool, and no "skip" (the team-v1 smoke showed the 7B skipping 6 of 10 forced cases). `--release team-v1` still
+  runs only the four no-tool arms.
 
 ```bash
 read -r -p "Verified D2 bundle path: " TEAM_BUNDLE
