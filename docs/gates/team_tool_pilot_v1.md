@@ -164,3 +164,13 @@ Every pilot result here is a **development** result. Oracle arms (`table_note_go
   audit/methods fingerprints, are excluded when the specification is re-hashed. They remain sealed by the artifact
   manifest. A claim needs both central rescoring and `eligible_for_claims`. An authoritative summary alone verifies
   the numbers, not eligibility.
+
+## Revised for team-v1.1 (2026-12-09, before any D2/D4 tool result is inspected)
+
+- **Forced-arm prompt:** the forced arm (`note_forced_tool`) asks the 7B for the tool call with a template that
+  offers **only** the tool form (`prompts.action_forced`). The selective arm keeps the choice between `skip` and the
+  tool. Reason: the team-v1 D2 detector smoke (10 train questions) showed the 7B replying `skip` in 6 of 10 forced
+  cases when `skip` was offered, so the forced arm mostly measured the fallback note. A skip that still comes back is
+  recorded as "declined" and handled by the one charged fallback, exactly as before.
+- **Report it:** for every tool arm, report the declined/invalid-action rate next to accuracy. A forced arm whose
+  tool ran on few questions is an estimate of the fallback, not of the tool.

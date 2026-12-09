@@ -31,10 +31,13 @@ def tool_note_prompt(proto, cfg, pin, observation_text):
                                                 question_block=question_block(proto, pin), extra=extra(proto, cfg))
 
 
-def action_prompt(proto, cfg, pin):
+def action_prompt(proto, cfg, pin, forced=False):
+    """The helper's tool decision prompt. The forced arm gets a template offering ONLY the tool form (team-v1.1): the
+    D2 smoke on team-v1 showed the 7B replying "skip" in 6 of 10 forced cases when skip was offered."""
     t = proto['tools'][cfg['tool']]
-    return proto['prompts']['action'].format(media=cfg['media'], tool_name=cfg['tool'], tool_help=t['help'],
-                                             question_block=question_block(proto, pin), arg_example=t['arg_example'])
+    return proto['prompts']['action_forced' if forced else 'action'].format(
+        media=cfg['media'], tool_name=cfg['tool'], tool_help=t['help'], question_block=question_block(proto, pin),
+        arg_example=t['arg_example'])
 
 
 def observation_text(proto, cfg, obs):

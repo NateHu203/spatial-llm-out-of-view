@@ -98,6 +98,7 @@
   "with_note": "Note from a helper: {note}\n{question_block}",
   "note_skip": "A smaller model is answering this question about the {media}.\nThe question:\n{question_block}\n\nIn at most 25 words of plain statements, state only the fact in the {media} that decides the answer to this question.{extra}",
   "note_tool": "A smaller model is answering this question about the {media}.\n{observation}\n\nThe question:\n{question_block}\n\nIn at most 25 words of plain statements, state only the fact in the {media} that decides the answer to this question.{extra}",
+  "action_forced": "A smaller model is answering this question about the {media}. Use this tool once before writing it a short note.\nTool: {tool_name}: {tool_help}\nThe question:\n{question_block}\n\nYou must use the tool for this question. Reply with JSON only, in exactly this form: {{\"action\": \"{tool_name}\", \"arguments\": {arg_example}}}.",
   "action": "A smaller model is answering this question about the {media}. You may use one tool before writing it a short note.\nTool: {tool_name}: {tool_help}\nThe question:\n{question_block}\n\nReply with JSON only, either {{\"action\": \"skip\"}} or {{\"action\": \"{tool_name}\", \"arguments\": {arg_example}}}.",
   "facts_then_answer_facts": "List, in at most 40 words of plain statements, the facts in the {media} needed to answer this question.\n{question_block}",
   "facts_then_answer_answer": "Facts you wrote about the {media}: {facts}\n{question_block}",

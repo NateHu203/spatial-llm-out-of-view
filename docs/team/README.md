@@ -24,12 +24,15 @@ These states rest on four candidate GPU smokes of the released code on Windows (
 Every row completed, and every model call recorded its picture budget. GPU memory peaked at 17.1 GB. The smokes
 check the mechanics only, not accuracy.
 | D1 video, D2 photo relations, D4 detail | no-tool arms | — | ready: bundles `team-d1-v1`, `team-d2-v1`, `team-d4-v1`, cut from frozen allocations. D1 has only 154 never-used questions, so its dev set is small and it has no confirmation set; D2 covers the relations the spatial tool measures |
-| D1, D2, D4 | tool arms | `fixture` / `grounding_dino` / `predicted_box` | not production until smoked (D1 needs Nate's production timeline backend) |
+| D2 photo relations | `note_forced_tool`, `note_selective` | `grounding_dino` | `production` from **`team-v1.1`** |
+| D4 detail | `note_forced_tool`, `note_selective` | `predicted_box` (crop) | `production` from **`team-v1.1`** |
+| D1 video | tool arms | `fixture` | not production: needs Nate's production timeline backend and its own smoke |
 | Training: `collect`, `train`, `evaluate` | — | — | **not in this release** (the commands exit 2) |
 
 The authority for every state is the release descriptor, read from its tag:
 `git show team-v1-descriptor:docs/team/releases/team-v1.json`. Only states backed by a smoke of that exact arm
-and backend are `production`.
+and backend are `production`. **`team-v1.1`** (same domains, forced-arm prompt without "skip") adds the D2 and D4
+tool arms; use the newest release for new runs.
 
 ## Where to run
 
