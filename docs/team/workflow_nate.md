@@ -1,6 +1,6 @@
 # Runbook v2: Nate Hu (timeline tool; D2 photo relations)
 
-**Tracked copy for release `team-v1`** (2026-12-08) of Nate's runbook. Start with [README.md](README.md) for what is ready, where to run and how to install.
+**Tracked copy for release `team-v1.1`** (2026-12-09) of Nate's runbook. Start with [README.md](README.md) for what is ready, where to run and how to install.
 to bottom, once. Commands marked **[after R0]** exist only after YiTong's shared release; until then, use the CPU
 steps.
 
@@ -37,9 +37,11 @@ attempts and exports on Google Drive, so a runtime reset never loses an attempt.
 
 ## 2. Get the approved release [after R0]
 
+**Which release (2026-12-09):** use **`team-v1.1`** for every new attempt. It is `team-v1` plus the D2 and D4 tool arms and a forced-arm prompt without "skip". An attempt started under `team-v1` is finished and exported under `team-v1`; one attempt never mixes releases. A `team-v1` approval does not fit a `team-v1.1` job (the release is part of `spec_id`): dry-run again and send YiTong the new `spec_id`.
+
 ```bash
 git fetch origin --tags
-git show team-v1-descriptor:docs/team/releases/team-v1.json      # read: executable_commit, digests
+git show team-v1.1-descriptor:docs/team/releases/team-v1.1.json      # read: executable_commit, digests
 git switch -c team/nate-dec09 <executable_commit from that file>
 git rev-parse HEAD
 # now install the whole platform lock (Colab/Linux: team-linux.txt; D2's detector needs nothing extra):
@@ -48,10 +50,10 @@ python -m tools.team_run doctor                    # environment.mismatches must
 ```
 
 **Two kinds of runs** (exact-checkout policy, v0.6 C1):
-- **Production** (`--release team-v1`): only from the executable commit itself (`git switch --detach
+- **Production** (`--release team-v1.1`): only from the executable commit itself (`git switch --detach
   <executable_commit>`), with no edits. These enter the tables.
 - **Your tool edits under test:** `--candidate` on your branch. These are never production. Once YiTong releases
-  your tool (`team-v1.1`), rerun production from that new executable commit.
+  your timeline tool (`team-v1.2` or later), rerun production from that new executable commit.
 
 ## 3. Timeline tool first (CPU; can start as soon as the scaffold is merged)
 
@@ -95,15 +97,15 @@ read -r -p "Verified D2 bundle path: " TEAM_BUNDLE
 python -m tools.team_run validate-data --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE"
 python -m tools.team_models check --protocol configs/team/protocol_v1.json            # offline; never downloads
 git switch --detach <executable_commit>     # production runs use the exact executable checkout
-python -m tools.team_run smoke --release team-v1 --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE" --n 3 --approval approvals/<smoke-id>.json
-python -m tools.team_run pilot --release team-v1 --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE" --split dev --limit 20 --approval approvals/<pilot-id>.json
+python -m tools.team_run smoke --release team-v1.1 --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE" --n 3 --approval approvals/<smoke-id>.json
+python -m tools.team_run pilot --release team-v1.1 --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE" --split dev --limit 20 --approval approvals/<pilot-id>.json
 ```
 
 **Full frozen run.** Use one invocation. It prints one JSON line with `RUN_PATH` and returns the real exit code; the
 log goes to your ignored workspace:
 
 ```bash
-OUT=$(python -m tools.team_run run --release team-v1 --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE" --split dev --phase frozen --approval approvals/<run-id>.json) || { echo "run failed"; exit 1; }
+OUT=$(python -m tools.team_run run --release team-v1.1 --config configs/team/d2_vsr.json --bundle "$TEAM_BUNDLE" --split dev --phase frozen --approval approvals/<run-id>.json) || { echo "run failed"; exit 1; }
 TEAM_RUN=$(python -c "import json,sys; print(json.loads(sys.argv[1].splitlines()[-1])['RUN_PATH'])" "$OUT")
 echo "$TEAM_RUN"
 ```

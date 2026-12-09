@@ -1,0 +1,111 @@
+{
+ "executable_commit": "f077ac4b4872d4c765683b0ad526614fbe32749d",
+ "execution_digest": {
+  "linux": "359f158706cfff0eb991047f39003b2e462af35c3a10669faf3529120d2b5363",
+  "windows": "16500302eaab096277b8a4a0649d7cfa0d0cea752d39ccc64d63daa55e2b3051"
+ },
+ "notes": [
+  "team-v1.1 = team-v1 plus: the forced arm's action prompt offers only the tool form (prompts.action_forced; the team-v1 D2 smoke had the 7B decline 6 of 10 forced cases, 0 of 10 after the fix), and the D2 and D4 tool arms are production.",
+  "Readiness lists only tool arms backed by a candidate GPU smoke of the same execution digest; no-tool arms of every domain need no readiness entry.",
+  "D1 tool arms are not production: the timeline tool has only its fixture backend. A production timeline backend needs its own release.",
+  "D3 results are the same under team-v1 and team-v1.1: chart_table is dispatched directly and never uses the changed prompt. One attempt never mixes releases.",
+  "Smokes check mechanics only (completion, budgets, failures), never accuracy."
+ ],
+ "platforms": {
+  "linux": "Google Colab L4 or A100 (smoked: L4)",
+  "windows": "local NVIDIA GPU >= 24 GB (smoked: RTX 5090 Laptop)"
+ },
+ "readiness": {
+  "d2": {
+   "grounding_dino": {
+    "note_forced_tool": "production",
+    "note_selective": "production"
+   }
+  },
+  "d3": {
+   "deplot": {
+    "note_forced_tool": "production",
+    "note_selective": "production",
+    "table_fidelity": "production"
+   },
+   "vlm_readout": {
+    "note_forced_tool": "production",
+    "note_selective": "production",
+    "table_fidelity": "production"
+   }
+  },
+  "d4": {
+   "predicted_box": {
+    "note_forced_tool": "production",
+    "note_selective": "production"
+   }
+  }
+ },
+ "release": "team-v1.1",
+ "released": "2026-12-09",
+ "smoke_evidence": [
+  {
+   "all_ok": true,
+   "arms": ["3b_direct", "7b_direct", "note_skip", "note_shuffled", "note_forced_tool", "note_selective"],
+   "backend": "vlm_readout",
+   "command": "smoke",
+   "domain": "d3",
+   "rows": 60,
+   "run_id": "yitong-d3-smoke-77d8c0ca616d-20261209T013213Z-13f786"
+  },
+  {
+   "all_ok": true,
+   "arms": ["note_forced_tool", "note_selective"],
+   "backend": "deplot",
+   "command": "smoke",
+   "domain": "d3",
+   "rows": 20,
+   "run_id": "yitong-d3-smoke-89def6311f65-20261209T013430Z-d5d82d"
+  },
+  {
+   "backend": "vlm_readout",
+   "charts": 10,
+   "command": "table-fidelity",
+   "domain": "d3",
+   "run_id": "yitong-d3-table-fidelity-1ad7c62935f7-20261209T013611Z-94559f"
+  },
+  {
+   "backend": "deplot",
+   "charts": 10,
+   "command": "table-fidelity",
+   "domain": "d3",
+   "run_id": "yitong-d3-table-fidelity-0e4a63ba9c70-20261209T013702Z-73c74f"
+  },
+  {
+   "all_ok": true,
+   "arms": ["note_forced_tool", "note_selective"],
+   "backend": "grounding_dino",
+   "command": "smoke",
+   "domain": "d2",
+   "forced_tool_status": {"invalid": 1, "ok": 6, "unknown": 3},
+   "forced_declined": 0,
+   "rows": 20,
+   "run_id": "yitong-d2-smoke-01151ad09eff-20261209T013733Z-d54f0c"
+  },
+  {
+   "all_ok": true,
+   "arms": ["note_forced_tool", "note_selective"],
+   "backend": "predicted_box",
+   "command": "smoke",
+   "domain": "d4",
+   "rows": 20,
+   "run_id": "yitong-d4-smoke-ce9e64247deb-20261209T013838Z-b2200b"
+  },
+  {
+   "all_ok": true,
+   "arms": ["3b_direct", "7b_direct", "note_skip", "note_shuffled", "note_forced_tool", "note_selective"],
+   "backend": "vlm_readout",
+   "command": "smoke",
+   "domain": "d3",
+   "peak_gpu_mib": 16762,
+   "platform": "linux (Colab L4)",
+   "rows": 60,
+   "run_id": "Colab smoke on linux digest 359f1587 (TEAM_WORK on Drive)"
+  }
+ ]
+}

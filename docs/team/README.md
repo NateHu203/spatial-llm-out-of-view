@@ -1,4 +1,4 @@
-# Team release `team-v1`: start here
+# Team release `team-v1.1`: start here
 
 This folder is the team's shared instructions for the R0 runner. It says what is ready, where to run it, how to
 install, and where your own runbook is. If this page and an older note disagree, this page wins.
@@ -10,7 +10,7 @@ domains have their data exporters. Their questions can be run once YiTong export
 tools count as `production` only after their own smokes, and D1's tool also needs Nate's production timeline
 backend. Training (LoRA) is not part of this release.
 
-| Domain | Arms | Tool backend | State in `team-v1` |
+| Domain | Arms | Tool backend | State |
 |---|---|---|---|
 | D3 charts (ChartQA) | `3b_direct`, `7b_direct`, `note_skip`, `note_shuffled` | — | ready (no tool) |
 | D3 charts | `note_forced_tool`, `note_selective`, and `table-fidelity` | `vlm_readout` and `deplot` | `production` |
@@ -30,7 +30,7 @@ check the mechanics only, not accuracy.
 | Training: `collect`, `train`, `evaluate` | — | — | **not in this release** (the commands exit 2) |
 
 The authority for every state is the release descriptor, read from its tag:
-`git show team-v1-descriptor:docs/team/releases/team-v1.json`. Only states backed by a smoke of that exact arm
+`git show team-v1.1-descriptor:docs/team/releases/team-v1.1.json` (the earlier card: `team-v1-descriptor`). Only states backed by a smoke of that exact arm
 and backend are `production`. **`team-v1.1`** (same domains, forced-arm prompt without "skip") adds the D2 and D4
 tool arms; use the newest release for new runs.
 
